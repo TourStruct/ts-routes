@@ -1,0 +1,4 @@
+# Runtime dependencies of the Lambda image. boto3 ships with the AWS base image.
+pyvalhalla==3.9.1
+pydantic>=2.7,<3
+tzfpy>=0.16

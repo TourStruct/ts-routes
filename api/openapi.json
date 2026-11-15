@@ -1,0 +1,3303 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "TourStruct Routes API",
+    "version": "0.1.0",
+    "description": "Journey planning on OpenStreetMap data. Every distance, duration and route comes from the Valhalla routing engine; callers never need to compute them. Each client authenticates with its own API key in the x-api-key header.",
+    "license": {
+      "name": "MIT"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://routes.tourstruct.net",
+      "description": "Your own domain (config/project.json)"
+    },
+    {
+      "url": "https://{api_id}.execute-api.{aws_region}.amazonaws.com/prod",
+      "description": "The address AWS assigns",
+      "variables": {
+        "api_id": {
+          "default": "your-api-id"
+        },
+        "aws_region": {
+          "default": "us-east-1"
+        }
+      }
+    }
+  ],
+  "security": [
+    {
+      "ApiKey": []
+    }
+  ],
+  "paths": {
+    "/v1/coverage": {
+      "get": {
+        "operationId": "get_coverage",
+        "summary": "Regions, modes, features and data versions this deployment serves.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/locations/resolve": {
+      "post": {
+        "operationId": "resolve_location",
+        "summary": "Turn a place name, address or point into location handles.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveLocationRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/journeys/plan": {
+      "post": {
+        "operationId": "plan_journey",
+        "summary": "Ranked, costed door-to-door options across every available mode.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanJourneyRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/transport-options": {
+      "post": {
+        "operationId": "get_transport_options",
+        "summary": "Unranked best candidate per available mode.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransportOptionsRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes": {
+      "post": {
+        "operationId": "get_route",
+        "summary": "Single-mode street route: walk, bicycle, car or taxi.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GetRouteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/multimodal": {
+      "post": {
+        "operationId": "get_multi_modal_route",
+        "summary": "Public-transport itineraries from the configured transit provider.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MultiModalRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/optimize": {
+      "post": {
+        "operationId": "optimize_route_for_preferences",
+        "summary": "Re-query the engine with parameters derived from preferences.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OptimizeRouteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/rank": {
+      "post": {
+        "operationId": "rank_routes",
+        "summary": "Order existing routes by generalized cost under a preference profile.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RankRoutesRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/validate": {
+      "post": {
+        "operationId": "validate_route",
+        "summary": "Check that a stored route is still current and meets constraints.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateRouteRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/routes/{route_id}": {
+      "get": {
+        "operationId": "get_route_details",
+        "summary": "Legs, maneuvers, stops and geometry of one route.",
+        "parameters": [
+          {
+            "name": "route_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "description": "Route handle from a previous response.",
+              "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+              "title": "Route Id",
+              "type": "string"
+            }
+          },
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated: maneuvers, geometry, stops."
+          },
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/costs/estimate": {
+      "post": {
+        "operationId": "estimate_trip_cost",
+        "summary": "Cost existing routes and total them.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateCostRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/places/nearby": {
+      "post": {
+        "operationId": "get_nearby_places",
+        "summary": "OpenStreetMap places near a point or along a route.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NearbyPlacesRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/elevation/profile": {
+      "post": {
+        "operationId": "get_elevation_profile",
+        "summary": "Ascent, descent and steep sections of a route.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElevationProfileRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/weather/route": {
+      "post": {
+        "operationId": "get_weather_along_route",
+        "summary": "Forecast at the times and places of existing routes.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WeatherRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/matrix": {
+      "post": {
+        "operationId": "get_travel_matrix",
+        "summary": "Many-to-many street travel times and distances.",
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "compact"
+              ]
+            },
+            "description": "compact: minutes and kilometres, no coordinates, no nulls. For token-limited callers."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Success"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_INPUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "FORBIDDEN",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LOCATION_NOT_FOUND, NOT_FOUND, NO_ROUTE_FOUND, UNKNOWN_HANDLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "ROUTE_EXPIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "CROSS_REGION_NOT_SUPPORTED, LIMIT_EXCEEDED, MODE_NOT_AVAILABLE, OUT_OF_COVERAGE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "RATE_LIMITED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "INTERNAL_ERROR",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "UPSTREAM_UNAVAILABLE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "UPSTREAM_TIMEOUT",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatrixRequest"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-api-key"
+      }
+    },
+    "schemas": {
+      "ElevationProfileRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "route_id": {
+            "description": "Route handle from a previous response.",
+            "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+            "title": "Route Id",
+            "type": "string"
+          },
+          "max_points": {
+            "default": 0,
+            "description": "Profile samples to return; 0 for the summary only.",
+            "maximum": 200,
+            "minimum": 0,
+            "title": "Max Points",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "route_id"
+        ],
+        "title": "ElevationProfileRequest",
+        "type": "object"
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "ok",
+          "error"
+        ],
+        "properties": {
+          "ok": {
+            "const": false
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "retryable",
+              "hint",
+              "details"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "CROSS_REGION_NOT_SUPPORTED",
+                  "FORBIDDEN",
+                  "INTERNAL_ERROR",
+                  "INVALID_INPUT",
+                  "LIMIT_EXCEEDED",
+                  "LOCATION_NOT_FOUND",
+                  "MODE_NOT_AVAILABLE",
+                  "NOT_FOUND",
+                  "NO_ROUTE_FOUND",
+                  "OUT_OF_COVERAGE",
+                  "RATE_LIMITED",
+                  "ROUTE_EXPIRED",
+                  "UNKNOWN_HANDLE",
+                  "UPSTREAM_TIMEOUT",
+                  "UPSTREAM_UNAVAILABLE"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              },
+              "hint": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          },
+          "meta": {
+            "type": "object"
+          }
+        }
+      },
+      "EstimateCostRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "route_ids": {
+            "description": "Routes to price.",
+            "items": {
+              "description": "Route handle from a previous response.",
+              "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Route Ids",
+            "type": "array"
+          },
+          "adults": {
+            "default": 1,
+            "description": "Used for per-person transit fares.",
+            "maximum": 9,
+            "minimum": 1,
+            "title": "Adults",
+            "type": "integer"
+          },
+          "children": {
+            "default": 0,
+            "maximum": 9,
+            "minimum": 0,
+            "title": "Children",
+            "type": "integer"
+          },
+          "fuel_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "petrol",
+                  "diesel",
+                  "hybrid",
+                  "electric"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "For car routes. Default petrol.",
+            "title": "Fuel Type"
+          },
+          "consumption_per_100km": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 60,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Litres, or kWh for electric, if the traveller knows it.",
+            "title": "Consumption Per 100Km"
+          }
+        },
+        "required": [
+          "route_ids"
+        ],
+        "title": "EstimateCostRequest",
+        "type": "object"
+      },
+      "GetRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "avoid": {
+            "description": "Things the route must not use.",
+            "items": {
+              "enum": [
+                "tolls",
+                "ferries",
+                "motorways",
+                "unpaved",
+                "stairs"
+              ],
+              "type": "string"
+            },
+            "title": "Avoid",
+            "type": "array"
+          },
+          "wheelchair": {
+            "default": false,
+            "description": "Walking routes avoid stairs where mapped. Best effort.",
+            "title": "Wheelchair",
+            "type": "boolean"
+          },
+          "walking_speed": {
+            "anyOf": [
+              {
+                "enum": [
+                  "slow",
+                  "normal",
+                  "fast"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "3.6, 5.1 or 6.2 km/h.",
+            "title": "Walking Speed"
+          },
+          "bicycle_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "road",
+                  "hybrid",
+                  "cross",
+                  "mountain"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Changes speed and which surfaces are acceptable.",
+            "title": "Bicycle Type"
+          },
+          "hill_tolerance": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How willing the walker or cyclist is to climb.",
+            "title": "Hill Tolerance"
+          },
+          "quiet_roads": {
+            "default": false,
+            "description": "Prefer minor roads, paths and tracks. A proxy for 'scenic'.",
+            "title": "Quiet Roads",
+            "type": "boolean"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip starts."
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip ends."
+          },
+          "via": {
+            "description": "Intermediate stops, in order.",
+            "items": {
+              "$ref": "#/components/schemas/Location"
+            },
+            "maxItems": 10,
+            "title": "Via",
+            "type": "array"
+          },
+          "mode": {
+            "description": "How to travel.",
+            "enum": [
+              "walk",
+              "bicycle",
+              "car",
+              "taxi"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When to leave or arrive. Leave out to depart now."
+          },
+          "alternatives": {
+            "default": 0,
+            "description": "How many extra alternative routes to ask the engine for.",
+            "maximum": 2,
+            "minimum": 0,
+            "title": "Alternatives",
+            "type": "integer"
+          },
+          "language": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Language of turn instructions, e.g. en-US.",
+            "title": "Language"
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "mode"
+        ],
+        "title": "GetRouteRequest",
+        "type": "object"
+      },
+      "Limits": {
+        "additionalProperties": false,
+        "properties": {
+          "max_walk_m": {
+            "anyOf": [
+              {
+                "maximum": 100000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most walking allowed, in metres.",
+            "title": "Max Walk M"
+          },
+          "max_transfers": {
+            "anyOf": [
+              {
+                "maximum": 6,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most changes of vehicle allowed.",
+            "title": "Max Transfers"
+          },
+          "max_duration_min": {
+            "anyOf": [
+              {
+                "maximum": 2880,
+                "minimum": 1,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Longest trip allowed, in minutes.",
+            "title": "Max Duration Min"
+          },
+          "max_cost": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "In the region's currency.",
+            "title": "Max Cost"
+          }
+        },
+        "title": "Limits",
+        "type": "object"
+      },
+      "Location": {
+        "additionalProperties": false,
+        "description": "A place, given either as a handle from this API or as raw WGS84 coordinates.",
+        "properties": {
+          "location_id": {
+            "anyOf": [
+              {
+                "pattern": "^loc_([a-z0-9]{2,8})_([a-z2-7]{21})$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Handle from resolve_location or get_nearby_places.",
+            "title": "Location Id"
+          },
+          "lat": {
+            "anyOf": [
+              {
+                "maximum": 90,
+                "minimum": -90,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lat"
+          },
+          "lon": {
+            "anyOf": [
+              {
+                "maximum": 180,
+                "minimum": -180,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Lon"
+          }
+        },
+        "title": "Location",
+        "type": "object"
+      },
+      "MatrixRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "origins": {
+            "description": "Start points (rows of the result).",
+            "items": {
+              "$ref": "#/components/schemas/Location"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Origins",
+            "type": "array"
+          },
+          "destinations": {
+            "description": "End points (columns of the result).",
+            "items": {
+              "$ref": "#/components/schemas/Location"
+            },
+            "maxItems": 25,
+            "minItems": 1,
+            "title": "Destinations",
+            "type": "array"
+          },
+          "mode": {
+            "description": "How to travel.",
+            "enum": [
+              "walk",
+              "bicycle",
+              "car"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "origins",
+          "destinations",
+          "mode"
+        ],
+        "title": "MatrixRequest",
+        "type": "object"
+      },
+      "MultiModalRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip starts."
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip ends."
+          },
+          "time": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When to leave or arrive. Leave out to depart now."
+          },
+          "max_transfers": {
+            "anyOf": [
+              {
+                "maximum": 6,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most changes of vehicle allowed.",
+            "title": "Max Transfers"
+          },
+          "max_walk_m": {
+            "anyOf": [
+              {
+                "maximum": 100000,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Most walking allowed in total.",
+            "title": "Max Walk M"
+          },
+          "wheelchair": {
+            "default": false,
+            "description": "Ask the provider for wheelchair-accessible connections.",
+            "title": "Wheelchair",
+            "type": "boolean"
+          },
+          "num_itineraries": {
+            "default": 3,
+            "description": "How many itineraries to ask for.",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Num Itineraries",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "title": "MultiModalRequest",
+        "type": "object"
+      },
+      "NearbyPlacesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "near": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search centre."
+          },
+          "along_route_id": {
+            "anyOf": [
+              {
+                "description": "Route handle from a previous response.",
+                "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Search a corridor around this route instead.",
+            "title": "Along Route Id"
+          },
+          "categories": {
+            "description": "Kinds of place to look for.",
+            "items": {
+              "enum": [
+                "transit_station",
+                "bus_stop",
+                "park_and_ride",
+                "parking",
+                "ev_charging",
+                "bicycle_parking",
+                "bike_share",
+                "taxi_rank",
+                "fuel",
+                "airport_terminal",
+                "cafe",
+                "restaurant",
+                "toilets",
+                "pharmacy",
+                "hotel",
+                "attraction",
+                "viewpoint",
+                "playground"
+              ],
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Categories",
+            "type": "array"
+          },
+          "radius_m": {
+            "default": 1000,
+            "description": "Search radius, or distance either side of the route.",
+            "maximum": 5000,
+            "minimum": 50,
+            "title": "Radius M",
+            "type": "integer"
+          },
+          "limit": {
+            "default": 5,
+            "description": "How many places to return.",
+            "maximum": 20,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "sort_by": {
+            "default": "distance",
+            "description": "travel_time asks the engine for real travel times.",
+            "enum": [
+              "distance",
+              "travel_time"
+            ],
+            "title": "Sort By",
+            "type": "string"
+          },
+          "travel_mode": {
+            "default": "walk",
+            "description": "Mode for travel_time sorting.",
+            "enum": [
+              "walk",
+              "bicycle",
+              "car"
+            ],
+            "title": "Travel Mode",
+            "type": "string"
+          },
+          "wheelchair_only": {
+            "default": false,
+            "description": "Keep only places tagged wheelchair=yes in OpenStreetMap.",
+            "title": "Wheelchair Only",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "categories"
+        ],
+        "title": "NearbyPlacesRequest",
+        "type": "object"
+      },
+      "OptimizeRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip starts."
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip ends."
+          },
+          "time": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When to leave or arrive. Leave out to depart now."
+          },
+          "modes": {
+            "description": "Modes to tune.",
+            "items": {
+              "enum": [
+                "walk",
+                "bicycle",
+                "car",
+                "taxi"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Modes",
+            "type": "array"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences",
+            "description": "What the traveller wants. See the shared objects above."
+          }
+        },
+        "required": [
+          "origin",
+          "destination",
+          "modes",
+          "preferences"
+        ],
+        "title": "OptimizeRouteRequest",
+        "type": "object"
+      },
+      "PlanJourneyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip starts."
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip ends."
+          },
+          "time": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When to leave or arrive. Leave out to depart now."
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences",
+            "description": "What the traveller wants. See the shared objects above."
+          },
+          "max_options": {
+            "default": 3,
+            "description": "How many ranked options to return.",
+            "maximum": 5,
+            "minimum": 1,
+            "title": "Max Options",
+            "type": "integer"
+          },
+          "include": {
+            "description": "Extras to compute. Default: both. Weather is used only when a provider is configured.",
+            "items": {
+              "enum": [
+                "cost",
+                "weather"
+              ],
+              "type": "string"
+            },
+            "title": "Include",
+            "type": "array"
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "title": "PlanJourneyRequest",
+        "type": "object"
+      },
+      "Preferences": {
+        "additionalProperties": false,
+        "description": "Soft priorities change ranking weights; avoid, exclude_modes and limits are hard constraints.",
+        "properties": {
+          "priorities": {
+            "description": "Most important first.",
+            "items": {
+              "enum": [
+                "fastest",
+                "cheapest",
+                "least_walking",
+                "fewest_transfers",
+                "scenic",
+                "public_transport_preferred",
+                "cycling_preferred"
+              ],
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Priorities",
+            "type": "array"
+          },
+          "avoid": {
+            "description": "Things no option may use.",
+            "items": {
+              "enum": [
+                "tolls",
+                "ferries",
+                "motorways",
+                "unpaved",
+                "stairs"
+              ],
+              "type": "string"
+            },
+            "title": "Avoid",
+            "type": "array"
+          },
+          "exclude_modes": {
+            "description": "Modes the traveller will not use.",
+            "items": {
+              "enum": [
+                "walk",
+                "bicycle",
+                "car",
+                "taxi",
+                "transit"
+              ],
+              "type": "string"
+            },
+            "title": "Exclude Modes",
+            "type": "array"
+          },
+          "limits": {
+            "$ref": "#/components/schemas/Limits",
+            "description": "Hard limits. Options that break one are removed."
+          },
+          "traveller": {
+            "$ref": "#/components/schemas/Traveller",
+            "description": "Who is travelling."
+          },
+          "vehicle": {
+            "$ref": "#/components/schemas/Vehicle",
+            "description": "The car, for cost and range checks."
+          }
+        },
+        "title": "Preferences",
+        "type": "object"
+      },
+      "RankRoutesRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "route_ids": {
+            "description": "Routes to compare.",
+            "items": {
+              "description": "Route handle from a previous response.",
+              "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+              "type": "string"
+            },
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Route Ids",
+            "type": "array"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences",
+            "description": "What the traveller wants. See the shared objects above."
+          },
+          "use_weather": {
+            "default": true,
+            "description": "Add a penalty for rain on walking and cycling options, when a weather provider is configured.",
+            "title": "Use Weather",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "route_ids"
+        ],
+        "title": "RankRoutesRequest",
+        "type": "object"
+      },
+      "ResolveLocationRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "anyOf": [
+              {
+                "maxLength": 200,
+                "minLength": 2,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Place name or address.",
+            "title": "Query"
+          },
+          "point": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Reverse lookup: describe this point and return a handle for it."
+          },
+          "near": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Location"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Bias text results towards this location."
+          },
+          "kinds": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "address",
+                    "poi",
+                    "station",
+                    "airport",
+                    "city",
+                    "street"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Only return these kinds of place.",
+            "title": "Kinds"
+          },
+          "limit": {
+            "default": 3,
+            "description": "How many candidates to return.",
+            "maximum": 10,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "title": "ResolveLocationRequest",
+        "type": "object"
+      },
+      "RouteDetailsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "route_id": {
+            "description": "Route handle from a previous response.",
+            "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+            "title": "Route Id",
+            "type": "string"
+          },
+          "include": {
+            "description": "Extra detail per leg. Geometry is an encoded polyline with precision 6.",
+            "items": {
+              "enum": [
+                "maneuvers",
+                "geometry",
+                "stops"
+              ],
+              "type": "string"
+            },
+            "title": "Include",
+            "type": "array"
+          }
+        },
+        "required": [
+          "route_id"
+        ],
+        "title": "RouteDetailsRequest",
+        "type": "object"
+      },
+      "Success": {
+        "type": "object",
+        "required": [
+          "ok",
+          "warnings"
+        ],
+        "description": "Endpoint-specific fields next to ok, warnings and meta. See docs/api-reference.md for each shape.",
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "meta": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": true
+      },
+      "TimeSpec": {
+        "additionalProperties": false,
+        "description": "Wall-clock time without an offset; the server applies the time zone of the origin.",
+        "properties": {
+          "type": {
+            "enum": [
+              "depart_at",
+              "arrive_by"
+            ],
+            "title": "Type",
+            "type": "string"
+          },
+          "local_datetime": {
+            "examples": [
+              "2026-11-16T08:30"
+            ],
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}$",
+            "title": "Local Datetime",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "local_datetime"
+        ],
+        "title": "TimeSpec",
+        "type": "object"
+      },
+      "TransportOptionsRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip starts."
+          },
+          "destination": {
+            "$ref": "#/components/schemas/Location",
+            "description": "Where the trip ends."
+          },
+          "time": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TimeSpec"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When to leave or arrive. Leave out to depart now."
+          },
+          "modes": {
+            "anyOf": [
+              {
+                "items": {
+                  "enum": [
+                    "walk",
+                    "bicycle",
+                    "car",
+                    "taxi",
+                    "transit"
+                  ],
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Default: every mode the region offers.",
+            "title": "Modes"
+          },
+          "wheelchair": {
+            "default": false,
+            "description": "Walking routes avoid stairs where mapped. Best effort.",
+            "title": "Wheelchair",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "origin",
+          "destination"
+        ],
+        "title": "TransportOptionsRequest",
+        "type": "object"
+      },
+      "Traveller": {
+        "additionalProperties": false,
+        "properties": {
+          "adults": {
+            "default": 1,
+            "maximum": 9,
+            "minimum": 1,
+            "title": "Adults",
+            "type": "integer"
+          },
+          "children": {
+            "default": 0,
+            "maximum": 9,
+            "minimum": 0,
+            "title": "Children",
+            "type": "integer"
+          },
+          "wheelchair": {
+            "default": false,
+            "description": "Avoid stairs where mapped; ask transit for accessible trips. Best effort.",
+            "title": "Wheelchair",
+            "type": "boolean"
+          },
+          "with_children": {
+            "default": false,
+            "description": "Family preset: slower walking, walking and transfers count for more.",
+            "title": "With Children",
+            "type": "boolean"
+          },
+          "heavy_luggage": {
+            "default": false,
+            "description": "Walking and transfers count for more.",
+            "title": "Heavy Luggage",
+            "type": "boolean"
+          },
+          "walking_speed": {
+            "anyOf": [
+              {
+                "enum": [
+                  "slow",
+                  "normal",
+                  "fast"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "3.6, 5.1 or 6.2 km/h.",
+            "title": "Walking Speed"
+          },
+          "bicycle_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "road",
+                  "hybrid",
+                  "cross",
+                  "mountain"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Changes speed and which surfaces are acceptable.",
+            "title": "Bicycle Type"
+          }
+        },
+        "title": "Traveller",
+        "type": "object"
+      },
+      "ValidateRouteRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "route_id": {
+            "description": "Route handle from a previous response.",
+            "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+            "title": "Route Id",
+            "type": "string"
+          },
+          "preferences": {
+            "$ref": "#/components/schemas/Preferences",
+            "description": "What the traveller wants. See the shared objects above."
+          }
+        },
+        "required": [
+          "route_id"
+        ],
+        "title": "ValidateRouteRequest",
+        "type": "object"
+      },
+      "Vehicle": {
+        "additionalProperties": false,
+        "properties": {
+          "fuel_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "petrol",
+                  "diesel",
+                  "hybrid",
+                  "electric"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Default petrol.",
+            "title": "Fuel Type"
+          },
+          "consumption_per_100km": {
+            "anyOf": [
+              {
+                "exclusiveMinimum": 0,
+                "maximum": 60,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Litres, or kWh for electric. Default from the region config.",
+            "title": "Consumption Per 100Km"
+          },
+          "ev_range_km": {
+            "anyOf": [
+              {
+                "maximum": 1000,
+                "minimum": 20,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "For electric cars: routes longer than 80% of this are removed.",
+            "title": "Ev Range Km"
+          }
+        },
+        "title": "Vehicle",
+        "type": "object"
+      },
+      "WeatherRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "route_ids": {
+            "description": "Routes to get the forecast for.",
+            "items": {
+              "description": "Route handle from a previous response.",
+              "pattern": "^rt_([a-z0-9]{2,8})_([a-z2-7]{20})$",
+              "type": "string"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Route Ids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "route_ids"
+        ],
+        "title": "WeatherRequest",
+        "type": "object"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Secrets. Never commit these.
+# .tsroutes/ holds the signing secret of each deployed region and the remembered deploy options.
+# handle-secret-* covers the same secrets when TSROUTES_STATE_DIR points somewhere inside the project.
+/.tsroutes/
+handle-secret-*
+.env
+.env.*
+!.env.example
+
+# Map data: downloaded and built on your computer, far too large for Git
+/data/
+*.osm.pbf
+
+# Python
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Deploy leftovers
+/.build/
+/cdk.out/
+.cdk.staging/
+cdk.context.json
+node_modules/
+
+# Logs, for example update.log from a scheduled update
+*.log
+
+# Your computer and your editor
+.DS_Store
+.idea/
+.vscode/

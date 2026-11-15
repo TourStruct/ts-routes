@@ -1,0 +1,12 @@
+{
+  "app": "python3 infra/app.py",
+  "watch": {
+    "include": ["infra/**", "src/**"]
+  },
+  "context": {
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-apigateway:usagePlanKeyOrderInsensitiveId": true,
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/aws-iam:minimizePolicies": true
+  }
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tourstruct-routes"
+version = "0.1.0"
+description = "TourStruct Routes: serverless journey-planning API on OpenStreetMap data, with per-client API keys and an admin console. Valhalla inside AWS Lambda, no servers to run."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+urls = { Repository = "https://github.com/TourStruct/ts-routes", Issues = "https://github.com/TourStruct/ts-routes/issues" }
+dependencies = [
+    "pyvalhalla==3.9.1",
+    "pydantic>=2.7,<3",
+    "tzfpy>=0.16",
+]
+
+[project.optional-dependencies]
+build = ["osmium>=4.0"]
+aws = ["boto3>=1.34"]
+deploy = ["aws-cdk-lib>=2.170,<3", "constructs>=10,<11"]
+dev = ["pytest>=8", "moto[dynamodb]>=5", "boto3>=1.34", "osmium>=4.0", "aws-cdk-lib>=2.170,<3", "constructs>=10,<11"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tsroutes = ["platform/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
