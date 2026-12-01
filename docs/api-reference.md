@@ -534,7 +534,7 @@ The main endpoint. Give it two places and it returns the best options across wal
 - `unavailable` lists modes that were left out and why. Here walking was left out because it would take longer than the 90 minute cut-off, and it also breaks the 3 km walking limit.
 - A car's cost is `partial` because parking prices are unknown.
 - Errors: `NO_ROUTE_FOUND` if no mode works, `OUT_OF_COVERAGE`, `UNKNOWN_HANDLE`.
-- Measured on a laptop for this example: 99 ms in total, 42 ms of it inside the routing engine.
+- Measured on a laptop for this example: 185 ms in total, 48 ms of it inside the routing engine.
 
 ## 4. get_transport_options
 
@@ -637,7 +637,7 @@ Returns the engine's route for each travel mode, without prices or ranking. Usef
 
 - Walking and cycling are left out when they would take longer than 90 and 120 minutes. The entry in `unavailable` still shows the engine's duration.
 - `transit` appears only when a public-transport provider is configured.
-- Measured on a laptop for this example: 20 ms in total, 15 ms of it inside the routing engine.
+- Measured on a laptop for this example: 19 ms in total, 14 ms of it inside the routing engine.
 
 ## 5. get_route
 
@@ -662,6 +662,7 @@ One route for one travel mode: `walk`, `bicycle`, `car` or `taxi`. You can add s
 | `time` | TimeSpec | no | When to leave or arrive. Leave out to depart now. |
 | `alternatives` | integer (from 0 to 2) | no | How many extra alternative routes to ask the engine for. Default `0`. |
 | `language` | string | no | Language of turn instructions, e.g. en-US. |
+| `include` | list of (one of: `maneuvers`, `geometry`) | no | Return the legs of each route with this detail, as get_route_details does, so no second call is needed. Geometry is an encoded polyline with precision 6. |
 
 **Example request**
 
@@ -723,7 +724,7 @@ One route for one travel mode: `walk`, `bicycle`, `car` or `taxi`. You can add s
 - `traffic_model` is `none`: car and taxi times do not include congestion.
 - Without `avoid`, the same trip uses a toll tunnel and is shorter. Compare the two to show the trade-off.
 - Errors: `NO_ROUTE_FOUND`, `LIMIT_EXCEEDED`, `OUT_OF_COVERAGE`, `UNKNOWN_HANDLE`.
-- Measured on a laptop for this example: 5 ms in total, 3 ms of it inside the routing engine.
+- Measured on a laptop for this example: 4 ms in total, 3 ms of it inside the routing engine.
 
 ## 6. get_route_details
 
@@ -1555,7 +1556,7 @@ Travel time and distance from several origins to several destinations in one cal
 
 - Rows are origins and columns are destinations. A pair with no route is `null`.
 - At most 10 origins and 25 destinations per request.
-- Measured on a laptop for this example: 5 ms in total, 4 ms of it inside the routing engine.
+- Measured on a laptop for this example: 4 ms in total, 4 ms of it inside the routing engine.
 
 ## Compact view example
 

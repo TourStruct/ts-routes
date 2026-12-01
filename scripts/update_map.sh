@@ -26,7 +26,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --all) ALL="yes"; shift ;;
     --aws-region) [ $# -ge 2 ] || fail "$1 needs a value."; COMMON+=("$1" "$2"); AWS_REGION_OPT="$2"; shift 2 ;;
-    --memory|--weather|--transit-url|--contact|--no-keep-warm) fail "$1 is not an option of update_map.sh: a region keeps the options of its last deploy. To change them, run: scripts/deploy.sh <region-id> $1 ..." ;;
+    --memory|--weather|--transit-url|--contact|--no-keep-warm|--reserved-concurrency) fail "$1 is not an option of update_map.sh: a region keeps the options of its last deploy. To change them, run: scripts/deploy.sh <region-id> $1 ..." ;;
     -*) fail "Unknown option: $1   (see scripts/update_map.sh --help)" ;;
     *) REGIONS+=("$1"); shift ;;
   esac

@@ -120,6 +120,7 @@ class GetRouteRequest(RouteOptions):
     time: TimeSpec | None = Field(None, description="When to leave or arrive. Leave out to depart now.")
     alternatives: int = Field(0, ge=0, le=2, description="How many extra alternative routes to ask the engine for.")
     language: str | None = Field(None, pattern=r"^[a-z]{2}(-[A-Z]{2})?$", description="Language of turn instructions, e.g. en-US.")
+    include: list[Literal["maneuvers", "geometry"]] = Field(default_factory=list, description="Return the legs of each route with this detail, as get_route_details does, so no second call is needed. Geometry is an encoded polyline with precision 6.")
 
 
 class MultiModalRequest(Model):

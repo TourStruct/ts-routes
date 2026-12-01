@@ -23,6 +23,10 @@ SCRIPTS = sorted(path.name for path in (ROOT / "scripts").glob("*.sh") if path.n
 AWS_STUB = r"""#!/bin/bash
 echo "aws $*" >> "$STUB_LOG"
 case "$*" in
+  *"lambda invoke"*)
+    for out; do :; done
+    printf '{"statusCode":%s,"headers":{"x-tsroutes-metrics":"{\\"engine_ms\\":3}"},"body":"{\\"ok\\":true,\\"regions\\":[]}"}' "${STUB_INVOKE_STATUS:-200}" > "$out"
+    echo '{"StatusCode": 200}' ;;
   "configure get region") echo "${STUB_REGION-eu-west-1}" ;;
   *"sts get-caller-identity"*) [ -n "${STUB_NO_LOGIN:-}" ] && exit 255; echo 111122223333 ;;
   *"describe-stacks --stack-name CDKToolkit"*) exit 0 ;;
@@ -577,9 +581,11 @@ def test_new_region_with_your_own_map_file_and_by_questions(sandbox, index):
     (("nz", "--timezone", "Pacific/Auckland", "--currency", "NZD"), "Give --country NAME"),
 ])
 def test_new_region_refuses_bad_input(sandbox, index, args, message):
+    regions = sandbox.root / "config" / "regions"
+    before = sorted(path.name for path in regions.glob("*.json"))
     result = sandbox.run("scripts/new_region.sh", *args, **index)
     assert result.returncode == 1 and message in result.stderr, result.stderr
-    assert sorted(path.name for path in (sandbox.root / "config" / "regions").glob("*.json")) == ["ad.json", "au.json", "ie.json"]
+    assert sorted(path.name for path in regions.glob("*.json")) == before, "a refused region writes no file"
 
 
 def test_list_regions(sandbox):
@@ -735,3 +741,29 @@ def test_a_pinned_account_stops_every_aws_script_on_another_account(sandbox):
 
     (state / "aws-account").write_text("111122223333\n")
     assert sandbox.run("scripts/status.sh").returncode == 0
+
+
+def test_invoke_calls_a_region_function_directly(sandbox):
+    result = sandbox.run("scripts/invoke.sh", "ad", "POST", "/v1/routes", '{"mode":"car"}', "--aws-region", "ap-southeast-1")
+    assert result.returncode == 0, result.stdout + result.stderr
+    (call,) = sandbox.calls("aws lambda invoke")
+    assert "--function-name tsroutes-ad" in call and "--cli-binary-format raw-in-base64-out" in call
+    assert "Status 200" in result.stdout and '"ok": true' in result.stdout and "engine_ms" in result.stdout
+
+    failed = sandbox.run("scripts/invoke.sh", "ad", STUB_INVOKE_STATUS="404")
+    assert failed.returncode == 1 and "Status 404" in failed.stdout
+    assert sandbox.run("scripts/invoke.sh", "ad", "POST", "/v1/routes", "{not json").returncode == 1
+    assert sandbox.run("scripts/invoke.sh", "ad", "PUT", "/v1/routes").returncode == 1
+    assert sandbox.run("scripts/invoke.sh", "ad", STUB_NO_LOGIN="1").returncode == 1
+
+
+def test_deploy_reserved_concurrency_is_passed_on_and_remembered(sandbox):
+    result = sandbox.run("scripts/deploy.sh", "ad", "--reserved-concurrency", "5")
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "-c reservedConcurrency=5" in sandbox.calls("cdk deploy")[0]
+    sandbox.run("scripts/deploy.sh", "ad")
+    assert "-c reservedConcurrency=5" in sandbox.calls("cdk deploy")[0], "remembered for the next deploy"
+    for bad in ("0", "five", "-3"):
+        refused = sandbox.run("scripts/deploy.sh", "ad", "--reserved-concurrency", bad)
+        assert refused.returncode == 1 and "whole number" in refused.stderr and sandbox.calls("cdk") == []
+    assert "not an option of update_map.sh" in sandbox.run("scripts/update_map.sh", "ad", "--reserved-concurrency", "5").stderr

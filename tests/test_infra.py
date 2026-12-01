@@ -84,6 +84,12 @@ def test_region_table_and_keep_warm(image_dir):
     region(image_dir, keep_warm=False).resource_count_is("AWS::Events::Rule", 0)
 
 
+
+def test_region_reserved_concurrency_is_optional(image_dir):
+    function = next(iter(region(image_dir).find_resources("AWS::Lambda::Function").values()))
+    assert "ReservedConcurrentExecutions" not in function["Properties"], "nothing is reserved unless asked"
+    region(image_dir, reserved_concurrency=5).has_resource_properties("AWS::Lambda::Function", {"FunctionName": "tsroutes-ad", "ReservedConcurrentExecutions": 5})
+
 # ------------------------------------------------------------------ platform stack
 
 def platform(**overrides) -> Template:

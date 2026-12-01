@@ -84,6 +84,25 @@ def test_route_details_recompute_geometry_and_maneuvers(call, places):
     assert "maneuvers" not in plain["route"]["legs"][0] and "geometry" not in plain["route"]["legs"][0]
 
 
+
+def test_routes_can_return_their_geometry_in_one_call(call, places):
+    request = {"origin": places["capital"], "destination": places["encamp"], "mode": "car", "alternatives": 1, "include": ["geometry"]}
+    status, body = call("POST", "/v1/routes", request)
+    assert status == 200
+    for route in body["routes"]:
+        leg = route["legs"][0]
+        assert leg["distance_m"] == route["distance_m"] and "maneuvers" not in leg
+        points = decode_polyline6(leg["geometry"]["encoded"])
+        assert leg["geometry"]["format"] == "polyline6" and len(points) > 20
+    # The same line as the second call returns, and the stored route keeps only its summary.
+    route_id = body["routes"][0]["route_id"]
+    _, details = call("GET", f"/v1/routes/{route_id}", query={"include": "geometry"})
+    assert details["route"]["legs"][0]["geometry"] == body["routes"][0]["legs"][0]["geometry"]
+    _, plain = call("POST", "/v1/routes", {key: value for key, value in request.items() if key != "include"})
+    assert all("legs" not in route for route in plain["routes"])
+    status, bad = call("POST", "/v1/routes", {**request, "include": ["stops"]})
+    assert status == 400 and bad["error"]["code"] == "INVALID_INPUT"
+
 def test_via_points_and_alternatives(call, places):
     _, direct = call("POST", "/v1/routes", {"origin": places["capital"], "destination": places["ordino"], "mode": "car"})
     _, via = call("POST", "/v1/routes", {"origin": places["capital"], "destination": places["ordino"], "via": [places["encamp"]], "mode": "car"})

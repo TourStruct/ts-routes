@@ -275,12 +275,30 @@ class App:
         points = [self._point(request["origin"]), *[self._point(v) for v in request.get("via") or []], self._point(request["destination"])]
         options = {key: request.get(key) for key in ("avoid", "wheelchair", "walking_speed", "bicycle_type", "hill_tolerance", "quiet_roads")}
         routes = self._street_routes(points, request["mode"], options, request.get("time"), request.get("alternatives", 0), request.get("language"))
+        include = set(request.get("include") or ())
+        if include:
+            # _street_routes has just put each engine route in the memory cache. Each summary is also the
+            # stored record's summary, so the legs go on a copy.
+            routes = [{**summary, "legs": self._legs(request["mode"], self._materialised[(summary["route_id"], False)], include)} for summary in routes]
         unmet = []
         for summary in routes:
             violated, unverified = decision.violations(summary, None, {"avoid": options["avoid"] or []})
             unmet += [{"route_id": summary["route_id"], "avoid": item.split(":")[1], "status": "violated"} for item in violated]
             unmet += [{"route_id": summary["route_id"], "avoid": item.split(":")[1], "status": "unverified"} for item in unverified]
         return {"routes": routes, "unmet": unmet}
+
+    @staticmethod
+    def _legs(mode: str, route: dict, include: set[str]) -> list[dict]:
+        """The legs of a street route, with maneuvers and/or geometry when asked for."""
+        legs = []
+        for leg in route["legs"]:
+            item = {"mode": mode, "distance_m": leg["distance_m"], "duration_s": leg["duration_s"]}
+            if "maneuvers" in include:
+                item["maneuvers"] = [{k: m[k] for k in ("instruction", "distance_m", "duration_s", "street_names")} for m in leg["maneuvers"]]
+            if "geometry" in include:
+                item["geometry"] = {"format": "polyline6", "encoded": leg["shape"]}
+            legs.append(item)
+        return legs
 
     def get_multi_modal_route(self, request: dict) -> dict:
         origin, destination = self._point(request["origin"]), self._point(request["destination"])
@@ -301,15 +319,7 @@ class App:
         record = self._load(route_id)
         route = dict(record["summary"])
         if record["kind"] == "street":
-            legs = []
-            for leg in self._materialise(route_id, record)["legs"]:
-                item = {"mode": record["mode"], "distance_m": leg["distance_m"], "duration_s": leg["duration_s"]}
-                if "maneuvers" in include:
-                    item["maneuvers"] = [{k: m[k] for k in ("instruction", "distance_m", "duration_s", "street_names")} for m in leg["maneuvers"]]
-                if "geometry" in include:
-                    item["geometry"] = {"format": "polyline6", "encoded": leg["shape"]}
-                legs.append(item)
-            route["legs"] = legs
+            route["legs"] = self._legs(record["mode"], self._materialise(route_id, record), include)
         else:
             route["legs"] = [leg if "stops" in include else {k: v for k, v in leg.items() if k != "stops"} for leg in record["legs"]]
         return {"route": route}

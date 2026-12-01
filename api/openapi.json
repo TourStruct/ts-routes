@@ -2337,6 +2337,18 @@
             "default": null,
             "description": "Language of turn instructions, e.g. en-US.",
             "title": "Language"
+          },
+          "include": {
+            "description": "Return the legs of each route with this detail, as get_route_details does, so no second call is needed. Geometry is an encoded polyline with precision 6.",
+            "items": {
+              "enum": [
+                "maneuvers",
+                "geometry"
+              ],
+              "type": "string"
+            },
+            "title": "Include",
+            "type": "array"
           }
         },
         "required": [

@@ -43,6 +43,7 @@ Look after it
   status           show what is deployed and at which addresses
   smoke-test       call the deployed API and time the answers
   logs             read a function's logs
+  invoke           call one region's function directly, without the public API
   reset-password   set a new admin console password
   destroy          delete one region or the public side
   destroy-all      remove the whole project from your AWS account

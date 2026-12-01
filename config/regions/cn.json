@@ -1,0 +1,26 @@
+{
+  "id": "cn",
+  "name": "China",
+  "countries": [
+    "CN"
+  ],
+  "pbf_url": "https://download.geofabrik.de/asia/china/china-latest.osm.pbf",
+  "default_timezone": "Asia/Shanghai",
+  "currency": "CNY",
+  "elevation": false,
+  "tariffs": {
+    "value_of_time_per_hour": null,
+    "fuel": {
+      "petrol_per_litre": null,
+      "diesel_per_litre": null,
+      "electricity_per_kwh": null
+    },
+    "consumption_per_100km": {
+      "petrol": 7.5,
+      "diesel": 6.0,
+      "hybrid": 4.5,
+      "electric": 17.0
+    },
+    "taxi": null
+  }
+}

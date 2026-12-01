@@ -9,6 +9,9 @@
 #   --aws-region NAME      AWS Region to deploy into (default: your AWS CLI default)
 #   --memory MB            memory of the function, 1024 to 10240 (default 2048). More is faster.
 #   --no-keep-warm         do not ping the function every 5 minutes
+#   --reserved-concurrency N  set aside N concurrent copies for this function, which also caps it at N
+#                          (default: none). Free, but taken from the account's Lambda capacity: AWS
+#                          refuses it when fewer than 10 would be left unreserved.
 #   --transit-url URL      MOTIS 2 compatible public-transport server (optional)
 #   --weather open-meteo   switch on weather (optional)
 #   --contact TEXT         e-mail or website sent to the optional providers
@@ -33,6 +36,10 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --aws-region) [ $# -ge 2 ] || fail "$1 needs a value."; AWS_REGION_OPT="$2"; shift 2 ;;
     --memory|--transit-url|--weather|--contact) [ $# -ge 2 ] || fail "$1 needs a value."; GIVEN+=("$1" "$2"); shift 2 ;;
+    --reserved-concurrency)
+      [ $# -ge 2 ] || fail "$1 needs a value."
+      printf '%s' "$2" | grep -Eq '^[1-9][0-9]{0,3}$' || fail "--reserved-concurrency needs a whole number from 1 to 9999, not '$2'."
+      GIVEN+=("$1" "$2"); shift 2 ;;
     --no-keep-warm) GIVEN+=("$1"); shift ;;
     --defaults) FORGET="yes"; shift ;;
     *) fail "Unknown option: $1   (see scripts/deploy.sh --help)" ;;
@@ -75,6 +82,7 @@ while [ $# -gt 0 ]; do
     --weather) CONTEXT+=(-c "weather=$2"); shift 2 ;;
     --contact) CONTEXT+=(-c "contact=$2"); shift 2 ;;
     --no-keep-warm) CONTEXT+=(-c "keepWarm=false"); shift ;;
+    --reserved-concurrency) CONTEXT+=(-c "reservedConcurrency=$2"); shift 2 ;;
     *) fail "${STATE_DIR}/options-${REGION_ID} has an option that is not known: $1   (delete that file, or deploy with --defaults)" ;;
   esac
 done

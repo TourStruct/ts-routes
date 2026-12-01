@@ -54,6 +54,7 @@ class RegionOptions:
     transit_url: str = ""
     weather: str = "off"
     contact: str = ""
+    reserved_concurrency: int | None = None
 
 
 class RegionStack(Stack):
@@ -92,6 +93,8 @@ class RegionStack(Stack):
             architecture=lambda_.Architecture.ARM_64 if arm else lambda_.Architecture.X86_64,
             memory_size=options.memory_mb,
             timeout=Duration.seconds(29),
+            # Guarantees and caps this many concurrent copies. Free, but taken from the account's Lambda capacity.
+            reserved_concurrent_executions=options.reserved_concurrency,
             log_group=log_group,
             environment={
                 "TSROUTES_TABLE": table.table_name,

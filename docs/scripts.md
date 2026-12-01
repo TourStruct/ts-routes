@@ -82,6 +82,7 @@ scripts/update_all.sh                                                           
 | `scripts/status.sh` | `status` | Shows what is deployed | reads | no |
 | `scripts/smoke_test.sh` | `smoke-test` | Calls the API and times it | reads | no |
 | `scripts/logs.sh` | `logs` | Shows a function's logs | reads | no |
+| `scripts/invoke.sh` | `invoke` | Calls one region's function directly, without the public API | reads | no |
 | `scripts/reset_password.sh` | `reset-password` | New admin console password | yes | **yes** |
 | `scripts/destroy.sh` | `destroy` | Deletes one region or the public side | yes | **deletes** |
 | `scripts/destroy_all.sh` | `destroy-all` | Removes the whole project from AWS | yes | **deletes** |
@@ -434,6 +435,7 @@ scripts/deploy.sh ie --memory 3008 --weather open-meteo --contact you@example.co
 | `--aws-region NAME` | no | your default | AWS Region to deploy into |
 | `--memory MB` | no | 2048 | Memory of the function, 1024 to 10240 |
 | `--no-keep-warm` | no | ping on | Do not ping the function every 5 minutes |
+| `--reserved-concurrency N` | no | none | Sets aside N concurrent copies for this function, which also caps it at N. It costs nothing, but the copies are taken from your account's Lambda capacity, so other functions in the account can use fewer. AWS refuses it when fewer than 10 would be left unreserved, which is always the case on an account still at the starting limit of 10: ask AWS for more in Service Quotas first. |
 | `--transit-url URL` | no | off | A MOTIS 2 compatible public-transport server |
 | `--weather open-meteo` | no | off | Switch on weather |
 | `--contact TEXT` | no | empty | E-mail or website sent to those providers |
@@ -691,6 +693,25 @@ scripts/logs.sh admin --since 1d
 | `--since TIME` | no | `1h` | How far back to look: `10m`, `2h`, `1d` |
 | `--follow` | no | off | Keep showing new lines until you press Ctrl+C |
 | `--aws-region NAME` | no | your default | AWS Region of the deployment |
+
+### `scripts/invoke.sh`
+
+Calls one deployed region's routing function directly, without the public API. Use it to check a region right after `deploy.sh`, or when you deploy only the regions because your own backend calls them through AWS Lambda.
+
+```bash
+scripts/invoke.sh ad
+scripts/invoke.sh ad POST /v1/routes '{"origin":{"lat":42.5063,"lon":1.5218},"destination":{"lat":42.5340,"lon":1.5807},"mode":"car","include":["geometry"]}'
+scripts/invoke.sh ad GET '/v1/routes/<route-id>?include=geometry'
+```
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `<region-id>` | yes | A region deployed with `deploy.sh`. |
+| `<method> <path>` | no | `GET` or `POST` and the endpoint, with an optional query. Default `GET /v1/coverage`. |
+| `<json-body>` | no | The request body for `POST`, in single quotes. |
+| `--aws-region NAME` | no | AWS Region of the deployment. |
+
+It sends the function the same event API Gateway would send, then prints the status, the time taken, what the request used, and the answer. It exits with 1 when the function fails or answers with a status of 400 or more. Calling a function directly needs the AWS permission `lambda:InvokeFunction` on it; the function itself has no public address.
 
 ### `scripts/reset_password.sh`
 

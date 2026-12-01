@@ -82,6 +82,7 @@ scripts/update_all.sh
 | See what is deployed | `scripts/status.sh` | Regions, addresses, number of client keys |
 | Test the live API | `scripts/smoke_test.sh <api-key>` | Calls it and times the answers |
 | Read the logs | `scripts/logs.sh front` | Or `admin`, or a region id |
+| Call one region's function directly | `scripts/invoke.sh <id>` | Checks a region without the public API |
 | New console password | `scripts/reset_password.sh` | Signs everyone out |
 | Delete one part | `scripts/destroy.sh <id>` | One region, or `platform` |
 | Delete everything | `scripts/destroy_all.sh` | Asks first; afterwards nothing is charged |
@@ -384,7 +385,7 @@ All 15 endpoints, with real example requests and responses, are in [docs/api-ref
 |---|---|
 | `POST /v1/journeys/plan` | The main one. Ranked, priced options across all modes. |
 | `POST /v1/locations/resolve` | Find a place by name. |
-| `POST /v1/routes` | One route for one mode. |
+| `POST /v1/routes` | One route for one mode. Add `"include": ["geometry"]` to get the line to draw in the same answer. |
 | `GET /v1/routes/{route_id}` | Turn-by-turn steps and the line to draw on a map. |
 | `POST /v1/places/nearby` | Cafes, parking, chargers and more, near a point or along a route. |
 | `POST /v1/costs/estimate` | Price routes. |
@@ -432,7 +433,7 @@ How big can a region be? These were measured on a laptop (Apple M3, 16 GB):
 | Andorra | 3.5 MB | 3.2 MB | 0.9 MB | 7 seconds | 81 MB |
 | Ireland and Northern Ireland | 418 MB | 579 MB | 142 MB | 3.5 minutes | 640 MB |
 
-A Lambda function can hold up to 10 GB, so most single countries fit. Very large countries (the United States, for example) must be split into several regions, such as one per state. `scripts/new_region.sh` prints the size of the download and warns when a region looks too large. `config/regions/au.json` is ready for Australia but has not been built or measured; expect roughly 1.7 GB of data and a longer build. For a large country, add `--no-elevation` for your first build.
+A Lambda function can hold up to 10 GB, so most single countries fit. Very large countries (the United States, for example) must be split into several regions, such as one per state. `scripts/new_region.sh` prints the size of the download and warns when a region looks too large. `config/regions/au.json` (Australia), `config/regions/cn.json` (China, a 1.65 GB download, hill data off) and `config/regions/lk.json` (Sri Lanka) are ready but have not been built or measured; expect about 1.7 times the download size in data and a longer build. For a large country, add `--no-elevation` for your first build.
 
 ## Keep it up to date
 

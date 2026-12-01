@@ -68,6 +68,7 @@ def main() -> None:
                 transit_url=context("transitUrl"),
                 weather=context("weather", "off"),
                 contact=context("contact"),
+                reserved_concurrency=int(context("reservedConcurrency", "0")) or None,
             )
             name = project.function_name(region)
             # Image tags start with the stack name, so old images of this region can be found and deleted.
