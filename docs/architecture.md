@@ -303,7 +303,7 @@ The front door works out the region by itself, so the caller never chooses one:
 
 - Handles carry their region (`loc_ie_...`, `rt_ad_...`).
 - Coordinates are matched against each region's bounding box.
-- A place search with no hint is sent to every region, and the results are merged.
+- A place search with no hint is sent to every region, and the results are merged. If a region fails to answer, the others' results are still returned with a `REGIONS_UNAVAILABLE` warning naming the missing regions, and `meta.region` lists only the regions that answered.
 
 Why not make the caller pick, with addresses like `/ie/v1/routes`? Because the caller would sometimes pick wrong, and every new country would change every app. The server knows the answer for certain.
 

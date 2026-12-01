@@ -2779,7 +2779,7 @@
             "type": "integer"
           },
           "include": {
-            "description": "Extras to compute. Default: both. Weather is used only when a provider is configured.",
+            "description": "Extras to return. Default: both. Costs always count towards ranking and limits; weather is used only when a provider is configured.",
             "items": {
               "enum": [
                 "cost",

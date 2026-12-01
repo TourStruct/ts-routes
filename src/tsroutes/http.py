@@ -1,7 +1,8 @@
-"""One small JSON-over-HTTP helper for the optional external providers (transit, weather)."""
+"""Small HTTP helpers: decoding API Gateway bodies, and JSON over HTTP for the optional external providers (transit, weather)."""
 
 from __future__ import annotations
 
+import base64
 import json
 import socket
 import urllib.error
@@ -10,6 +11,16 @@ import urllib.request
 
 from . import __version__
 from .errors import ApiError
+
+
+def decode_body(body: str | None, is_base64: bool) -> str | None:
+    """Request body as text. API Gateway base64-encodes some bodies; bad encoding is the caller's fault."""
+    if not body or not is_base64:
+        return body
+    try:
+        return base64.b64decode(body).decode("utf-8")
+    except ValueError:
+        raise ApiError("INVALID_INPUT", "The request body is not valid base64-encoded UTF-8.", {"fields": [{"field": "(body)", "problem": "bad encoding"}]}) from None
 
 
 def get_json(url: str, params: dict, timeout_s: float, contact: str = "") -> dict:

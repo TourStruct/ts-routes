@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+import datetime as dt
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 from .handles import LOCATION_PATTERN, ROUTE_PATTERN
 from .places import CATEGORIES, KINDS
@@ -42,6 +44,15 @@ class TimeSpec(Model):
 
     type: Literal["depart_at", "arrive_by"]
     local_datetime: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$", examples=["2026-11-16T08:30"])
+
+    @field_validator("local_datetime")
+    @classmethod
+    def _real_datetime(cls, value: str) -> str:
+        try:
+            dt.datetime.strptime(value, "%Y-%m-%dT%H:%M")
+        except ValueError:
+            raise ValueError("not a real calendar date and time") from None
+        return value
 
 
 class Limits(Model):
@@ -190,7 +201,7 @@ class PlanJourneyRequest(Model):
     time: TimeSpec | None = Field(None, description="When to leave or arrive. Leave out to depart now.")
     preferences: Preferences = Field(default_factory=Preferences, description="What the traveller wants. See the shared objects above.")
     max_options: int = Field(3, ge=1, le=5, description="How many ranked options to return.")
-    include: list[Literal["cost", "weather"]] = Field(default_factory=lambda: ["cost", "weather"], description="Extras to compute. Default: both. Weather is used only when a provider is configured.")
+    include: list[Literal["cost", "weather"]] = Field(default_factory=lambda: ["cost", "weather"], description="Extras to return. Default: both. Costs always count towards ranking and limits; weather is used only when a provider is configured.")
 
 
 class WeatherRequest(Model):

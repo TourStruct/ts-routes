@@ -12,6 +12,7 @@ from pydantic import ValidationError
 
 from . import models
 from .errors import ApiError
+from .http import decode_body
 from .service import App
 
 log = logging.getLogger("tsroutes")
@@ -76,7 +77,7 @@ def _validation_fields(exc: ValidationError) -> list[dict]:
     return [{"field": ".".join(str(part) for part in error["loc"]) or "(body)", "problem": error["msg"]} for error in exc.errors()]
 
 
-def handle(app: App, method: str, path: str, query: dict | None, body: str | None, request_id: str | None = None) -> tuple[int, dict]:
+def handle(app: App, method: str, path: str, query: dict | None, body: str | None, request_id: str | None = None, is_base64: bool = False) -> tuple[int, dict]:
     request_id = request_id or str(uuid.uuid4())
     query = query or {}
     started = time.perf_counter()
@@ -116,6 +117,7 @@ def handle(app: App, method: str, path: str, query: dict | None, body: str | Non
             if query.get("include"):
                 payload["include"] = [item for item in query["include"].split(",") if item]
         else:
+            body = decode_body(body, is_base64)
             try:
                 payload = json.loads(body) if body else {}
             except json.JSONDecodeError as exc:

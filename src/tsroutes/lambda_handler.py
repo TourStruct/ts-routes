@@ -7,7 +7,6 @@ request used, so the front door can attribute cost to the calling client.
 
 from __future__ import annotations
 
-import base64
 import json
 import logging
 import time
@@ -45,12 +44,9 @@ def make_handler(get_application):
         else:
             http = event.get("requestContext", {}).get("http", {})
             method, path = http.get("method", "GET"), event.get("rawPath", "/")
-        body = event.get("body")
-        if body and event.get("isBase64Encoded"):
-            body = base64.b64decode(body).decode()
         request_id = event.get("requestContext", {}).get("requestId") or getattr(context, "aws_request_id", None)
 
-        status, payload = handle(app, method, path, event.get("queryStringParameters") or {}, body, request_id)
+        status, payload = handle(app, method, path, event.get("queryStringParameters") or {}, event.get("body"), request_id, bool(event.get("isBase64Encoded")))
         text = json.dumps(payload, separators=(",", ":"), ensure_ascii=False)
         metrics = dict(app.last_metrics)
         metrics["duration_ms"] = round((time.perf_counter() - started) * 1000, 1)

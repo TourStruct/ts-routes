@@ -12,14 +12,16 @@ Region map: {"ie": {"function": "<prefix>-ie", "bbox": [min_lon, min_lat, max_lo
 
 from __future__ import annotations
 
-import base64
 import json
+import logging
 from concurrent.futures import ThreadPoolExecutor
 
 from .errors import ApiError
 from .geo import bbox_contains
 from .handles import region_of
+from .http import decode_body
 
+log = logging.getLogger("tsroutes.router")
 _lambda_client = None
 
 
@@ -89,34 +91,50 @@ def route(event: dict, config: dict, invoke=_invoke_lambda) -> dict:
         method, path = event["httpMethod"], event.get("path", "/")
     else:
         method, path = event.get("requestContext", {}).get("http", {}).get("method", "GET"), event.get("rawPath", "/")
-    raw = event.get("body")
-    if raw and event.get("isBase64Encoded"):
-        raw = base64.b64decode(raw).decode()
+
+    def call(name: str) -> dict:
+        try:
+            return invoke(config[name]["function"], event)
+        except ApiError as exc:
+            return _respond(exc.status, exc.to_body())
+        except Exception:
+            log.exception("invoking region %s failed", name)
+            error = ApiError("UPSTREAM_UNAVAILABLE", "The regional function could not be reached.", {"region": name})
+            return _respond(error.status, error.to_body())
+
     try:
-        body = json.loads(raw) if raw else None
-    except json.JSONDecodeError:
-        body = None
-    try:
+        raw = decode_body(event.get("body"), bool(event.get("isBase64Encoded")))
+        try:
+            body = json.loads(raw) if raw else None
+        except json.JSONDecodeError:
+            body = None
         targets = pick_regions(config, method, path, body if isinstance(body, dict) else None)
         if len(targets) == 1:
-            return invoke(config[targets[0]]["function"], event)
+            return call(targets[0])
 
         with ThreadPoolExecutor(max_workers=min(8, len(targets))) as pool:
-            responses = list(pool.map(lambda name: invoke(config[name]["function"], event), targets))
+            responses = list(pool.map(call, targets))
         bodies = [json.loads(response["body"]) for response in responses]
-        good = [item for item in bodies if item.get("ok")]
+        good = [(name, item) for name, item in zip(targets, bodies) if item.get("ok")]
+        # A 4xx from one region (e.g. LOCATION_NOT_FOUND) only means "nothing here"; a 5xx means that region's answer is missing.
+        failed = [name for name, response in zip(targets, responses) if int(response.get("statusCode", 500)) >= 500]
         if not good:
-            return responses[0]
-        merged = dict(good[0])
+            return next((response for response in responses if int(response.get("statusCode", 500)) >= 500), responses[0])
+        merged = dict(good[0][1])
         if "regions" in merged:
-            merged["regions"] = [region for item in good for region in item["regions"]]
+            merged["regions"] = [region for _, item in good for region in item["regions"]]
         if "candidates" in merged:
             limit = (body or {}).get("limit", 3)
-            candidates = sorted((c for item in good for c in item["candidates"]), key=lambda c: -c.get("confidence", 0))
+            candidates = sorted((c for _, item in good for c in item["candidates"]), key=lambda c: -c.get("confidence", 0))
             merged["candidates"] = candidates[:limit]
             merged["needs_disambiguation"] = len(candidates) > 1 and candidates[0]["confidence"] - candidates[1]["confidence"] < 0.08
+        if failed:
+            merged["warnings"] = [
+                *merged.get("warnings", []),
+                {"code": "REGIONS_UNAVAILABLE", "message": "Some regions could not answer; results cover the other regions only.", "regions": failed},
+            ]
         if "meta" in merged:
-            merged["meta"] = {**merged["meta"], "region": ",".join(targets)}
+            merged["meta"] = {**merged["meta"], "region": ",".join(name for name in targets if name not in failed)}
         return _respond(200, merged)
     except ApiError as exc:
         return _respond(exc.status, exc.to_body())

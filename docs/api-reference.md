@@ -372,7 +372,7 @@ The main endpoint. Give it two places and it returns the best options across wal
 | `time` | TimeSpec | no | When to leave or arrive. Leave out to depart now. |
 | `preferences` | Preferences | no | What the traveller wants. See the shared objects above. |
 | `max_options` | integer (from 1 to 5) | no | How many ranked options to return. Default `3`. |
-| `include` | list of (one of: `cost`, `weather`) | no | Extras to compute. Default: both. Weather is used only when a provider is configured. |
+| `include` | list of (one of: `cost`, `weather`) | no | Extras to return. Default: both. Costs always count towards ranking and limits; weather is used only when a provider is configured. |
 
 **Example request**
 

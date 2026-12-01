@@ -193,6 +193,11 @@ class App:
     def _cost(self, summary: dict, adults: int = 1, children: int = 0, fuel_type: str | None = None, consumption: float | None = None) -> dict:
         return decision.estimate_cost(summary, self.settings.tariffs, self.settings.region["currency"], adults, children, fuel_type, consumption)
 
+    def _cost_for(self, summary: dict, preferences: dict) -> dict:
+        traveller = preferences.get("traveller") or {}
+        vehicle = preferences.get("vehicle") or {}
+        return self._cost(summary, traveller.get("adults", 1), traveller.get("children", 0), vehicle.get("fuel_type"), vehicle.get("consumption_per_100km"))
+
     def _candidates(self, origin: tuple[float, float], destination: tuple[float, float], time_spec: dict | None, modes: list[str], options_for, wheelchair: bool = False, max_transfers: int | None = None) -> tuple[list[dict], list[dict]]:
         """One candidate per feasible mode. Returns (summaries, unavailable)."""
         found, unavailable = [], []
@@ -412,12 +417,8 @@ class App:
             raise ApiError("MODE_NOT_AVAILABLE", "No weather provider is configured for this deployment.", {"feature": "weather"})
         return {"weather": [self._weather_for(route_id, self._load(route_id)) for route_id in request["route_ids"]]}
 
-    def _rank(self, summaries: list[dict], preferences: dict, with_weather: bool, with_cost: bool = True) -> tuple[dict, dict[str, dict]]:
-        traveller = preferences.get("traveller") or {}
-        vehicle = preferences.get("vehicle") or {}
-        costs = {}
-        if with_cost:
-            costs = {s["route_id"]: self._cost(s, traveller.get("adults", 1), traveller.get("children", 0), vehicle.get("fuel_type"), vehicle.get("consumption_per_100km")) for s in summaries}
+    def _rank(self, summaries: list[dict], preferences: dict, with_weather: bool) -> tuple[dict, dict[str, dict]]:
+        costs = {s["route_id"]: self._cost_for(s, preferences) for s in summaries}
         weather = {}
         if with_weather and self.weather is not None:
             for summary in summaries:
@@ -447,7 +448,7 @@ class App:
                 "has_stairs": None if profile is None else profile["stairs_m"] > 0,
                 "has_unpaved": None if profile is None else profile["unpaved_m"] > 0,
             }
-        violated, unverified = decision.violations(summary, self._cost(summary), preferences)
+        violated, unverified = decision.violations(summary, self._cost_for(summary, preferences), preferences)
         if violated:
             checks.append({"check": "constraints", "status": "fail", "detail": "Violated: " + ", ".join(violated)})
         elif unverified:
@@ -491,7 +492,7 @@ class App:
             except ApiError as exc:
                 unmet.append({"mode_label": mode, "preference": "route", "reason": exc.message})
                 continue
-            violated, unverified = decision.violations(tuned, self._cost(tuned), preferences)
+            violated, unverified = decision.violations(tuned, self._cost_for(tuned, preferences), preferences)
             applied = tuned_request.get("costing_options", {}).get(tuned_request["costing"], {})
             candidates.append(
                 {
@@ -532,13 +533,13 @@ class App:
         if not candidates:
             raise ApiError("NO_ROUTE_FOUND", "No mode produced a route between these locations.", {"unavailable": unavailable})
 
-        ranked, costs = self._rank(candidates, preferences, "weather" in include, "cost" in include)
+        ranked, costs = self._rank(candidates, preferences, "weather" in include)
         by_id = {summary["route_id"]: summary for summary in candidates}
         options = []
         for entry in ranked["ranking"][: request.get("max_options", 3)]:
             option = {"rank": entry["rank"], **by_id[entry["route_id"]]}
             option["caveats"] = entry["caveats"]
-            if entry["route_id"] in costs:
+            if "cost" in include and entry["route_id"] in costs:
                 cost = costs[entry["route_id"]]
                 option["cost"] = {**cost["total"], "currency": cost["currency"], "completeness": cost["completeness"]}
             option.update({"generalized_minutes": entry["generalized_minutes"], "reason_codes": entry["reason_codes"], "unverified": entry["unverified"]})

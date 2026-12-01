@@ -204,6 +204,29 @@ def test_plan_journey_applies_hard_constraints(call, places):
     assert reasons["taxi"] == "EXCLUDED_BY_REQUEST"
 
 
+def test_plan_journey_enforces_max_cost_even_when_cost_is_not_returned(call, places):
+    request = {"origin": places["capital"], "destination": places["ordino"], "preferences": {"limits": {"max_cost": 0}}, "include": ["weather"], "max_options": 5}
+    status, body = call("POST", "/v1/journeys/plan", request)
+    assert status == 200
+    assert all(option["mode_label"] not in ("car", "taxi") and "cost" not in option for option in body["options"])
+    violations = {item["mode_label"]: item["violated"] for item in body["unavailable"] if item["reason_code"] == "VIOLATES_CONSTRAINT"}
+    assert violations["car"] == ["LIMIT:max_cost"] and violations["taxi"] == ["LIMIT:max_cost"]
+
+
+def test_validate_costs_the_route_for_the_stated_vehicle(call, places):
+    _, body = call("POST", "/v1/routes", {"origin": places["capital"], "destination": places["pas"], "mode": "car"})
+    route_id = body["routes"][0]["route_id"]
+    _, costs = call("POST", "/v1/costs/estimate", {"route_ids": [route_id]})
+    limits = {"max_cost": costs["costs"][0]["total"]["point"] * 1.5}
+
+    def constraint_status(preferences):
+        _, verdict = call("POST", "/v1/routes/validate", {"route_id": route_id, "preferences": preferences})
+        return next(check for check in verdict["checks"] if check["check"] == "constraints")["status"]
+
+    assert constraint_status({"limits": limits}) == "unknown", "default car is under the limit; parking is unknown"
+    assert constraint_status({"limits": limits, "vehicle": {"consumption_per_100km": 60}}) == "fail"
+
+
 def test_rank_and_validate_existing_routes(call, places):
     _, tolled = call("POST", "/v1/routes", {"origin": places["capital"], "destination": places["pas"], "mode": "car"})
     _, free = call("POST", "/v1/routes", {"origin": places["capital"], "destination": places["pas"], "mode": "car", "avoid": ["tolls"]})
@@ -228,6 +251,13 @@ def test_optimize_reports_applied_parameters_and_unmet_preferences(call, places)
     assert "SCENIC_IS_PROXY" in bicycle["caveats"]
     assert set(bicycle["compared_to_baseline"]) == {"baseline_route_id", "duration_delta_s", "distance_delta_m"}
     assert any(item["preference"] == "scenic" for item in body["unmet_preferences"])
+
+
+def test_impossible_calendar_time_is_a_400(call, places):
+    request = {"origin": places["capital"], "destination": places["ordino"], "mode": "car", "time": {"type": "depart_at", "local_datetime": "2026-02-30T25:00"}}
+    status, body = call("POST", "/v1/routes", request)
+    assert status == 400 and body["error"]["code"] == "INVALID_INPUT"
+    assert [field["field"] for field in body["error"]["details"]["fields"]] == ["time.local_datetime"]
 
 
 def test_compact_view_has_display_units_and_no_coordinates(call, places):

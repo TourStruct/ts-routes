@@ -1,5 +1,6 @@
 """Lambda entry point and the optional multi-region router (regional functions invoked in-process)."""
 
+import base64
 import json
 
 import pytest
@@ -43,6 +44,55 @@ def test_http_api_event_base_path_and_warm_ping(lambda_env):
 def test_bad_json_body_is_a_400(lambda_env):
     response = lambda_handler.handler({"httpMethod": "POST", "path": "/v1/routes", "body": "{not json", "requestContext": {}})
     assert response["statusCode"] == 400 and json.loads(response["body"])["error"]["code"] == "INVALID_INPUT"
+
+
+def test_base64_bodies_are_decoded_and_bad_encoding_is_a_400(lambda_env):
+    event = {"httpMethod": "POST", "path": "/v1/locations/resolve", "body": base64.b64encode(json.dumps({"query": "Ordino"}).encode()).decode(), "isBase64Encoded": True, "requestContext": {}}
+    response = lambda_handler.handler(event)
+    assert response["statusCode"] == 200 and json.loads(response["body"])["candidates"][0]["name"] == "Ordino"
+    for bad in ("not-valid-base64!!!", base64.b64encode(b"\xff\xfe").decode()):
+        response = lambda_handler.handler({**event, "body": bad})
+        assert response["statusCode"] == 400 and json.loads(response["body"])["error"]["code"] == "INVALID_INPUT"
+
+
+FAKE_REGIONS = {"ad": {"function": "f-ad", "bbox": [1.4, 42.4, 1.8, 42.7]}, "ie": {"function": "f-ie", "bbox": [-10.7, 51.3, -5.9, 55.5]}}
+
+
+def _fake_response(status: int, body: dict) -> dict:
+    return {"statusCode": status, "body": json.dumps(body)}
+
+
+def test_router_rejects_bad_base64_without_invoking_a_region():
+    invoked = []
+    response = router.route({"httpMethod": "POST", "path": "/v1/routes", "body": "not-valid-base64!!!", "isBase64Encoded": True}, FAKE_REGIONS, lambda name, event: invoked.append(name))
+    assert response["statusCode"] == 400 and json.loads(response["body"])["error"]["code"] == "INVALID_INPUT" and invoked == []
+
+
+def test_router_reports_regions_that_failed_during_fan_out():
+    def invoke(function_name, event):
+        if function_name == "f-ie":
+            raise RuntimeError("throttled")
+        return _fake_response(200, {"ok": True, "regions": [{"region": "ad"}], "warnings": [], "meta": {"region": "ad"}})
+
+    response = router.route({"httpMethod": "GET", "path": "/v1/coverage"}, FAKE_REGIONS, invoke)
+    body = json.loads(response["body"])
+    assert response["statusCode"] == 200 and [region["region"] for region in body["regions"]] == ["ad"]
+    assert body["warnings"] == [{"code": "REGIONS_UNAVAILABLE", "message": "Some regions could not answer; results cover the other regions only.", "regions": ["ie"]}]
+    assert body["meta"]["region"] == "ad"
+
+
+def test_router_fan_out_treats_not_found_as_no_results_but_not_outages():
+    not_found = _fake_response(404, {"ok": False, "error": {"code": "LOCATION_NOT_FOUND"}})
+    unavailable = _fake_response(503, {"ok": False, "error": {"code": "UPSTREAM_UNAVAILABLE"}})
+    found = _fake_response(200, {"ok": True, "candidates": [{"confidence": 0.9}], "warnings": [], "meta": {"region": "ad"}})
+    request = {"httpMethod": "POST", "path": "/v1/locations/resolve", "body": json.dumps({"query": "Ordino"})}
+
+    response = router.route(request, FAKE_REGIONS, lambda name, event: found if name == "f-ad" else not_found)
+    body = json.loads(response["body"])
+    assert response["statusCode"] == 200 and body["warnings"] == [] and body["meta"]["region"] == "ad,ie"
+
+    response = router.route(request, FAKE_REGIONS, lambda name, event: not_found if name == "f-ad" else unavailable)
+    assert response["statusCode"] == 503, "a missing region must not be reported as 'not found'"
 
 
 @pytest.fixture(scope="module")
