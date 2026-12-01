@@ -32,6 +32,8 @@ NEVER_COMMITTED = [
     ".DS_Store",
     "docs/.DS_Store",
     ".vscode/settings.json",
+    ".tsroutes/aws-account",
+    "verify.local.sh",
 ]
 ALWAYS_COMMITTED = [
     ".gitignore",
@@ -50,6 +52,7 @@ ALWAYS_COMMITTED = [
     "src/tsroutes/data/tables.py",  # only the top-level data/ folder is map data
     "tests/data/sample.json",
     "docs/scripts.md",
+    "scripts/verify.sh",
 ]
 
 

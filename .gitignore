@@ -37,3 +37,6 @@ node_modules/
 .DS_Store
 .idea/
 .vscode/
+
+# Your own extra checks for scripts/verify.sh
+verify.local.sh

@@ -63,6 +63,7 @@ scripts/update_all.sh                                                           
 | `scripts/build.sh` | `build` | Builds the map data of a region | no | no |
 | `scripts/run_local.sh` | `run-local` | Runs everything on this computer | no | no |
 | `scripts/test.sh` | `test` | Runs the automated tests | no | no |
+| `scripts/verify.sh` | `verify` | API docs and all tests: the check before a change is done | no | no |
 | `scripts/gen_docs.sh` | `gen-docs` | Rebuilds the API reference from the code | no | no |
 | **Deploy** | | | | |
 | `scripts/deploy_all.sh` | `deploy-all` | Builds and deploys everything | yes | **yes** |
@@ -348,6 +349,24 @@ scripts/test.sh -k platform
 | anything | no | Passed on to `pytest`. For example `-k platform` runs only tests with "platform" in their name. |
 
 The tests use the small Andorra region. It is built first if it is not there.
+
+### `scripts/verify.sh`
+
+The one check to run before calling a change done. Needs no AWS account.
+
+```bash
+scripts/verify.sh
+scripts/verify.sh --no-tests
+scripts/verify.sh -k platform
+```
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `--no-tests` | no | Skip the test suite; run only the API documentation check. |
+| `--no-api-docs` | no | Do not regenerate `docs/api-reference.md` and `api/openapi.json`. |
+| anything else | no | Passed on to `pytest`, for example `-k platform` or `-x`. |
+
+In order: it runs `verify.local.sh` from the project root if you have one (your own extra checks, which `.gitignore` keeps out of Git); regenerates the API reference and `openapi.json` with `gen_docs.sh`, throwing the result away when only the measured timings changed and keeping it, with a warning, when the API really changed; then runs every test. It ends with `VERIFY PASSED`, or stops at the first step that fails.
 
 ### `scripts/gen_docs.sh`
 
@@ -759,7 +778,7 @@ It lists what will be removed and asks you to type the project prefix to confirm
 |---|---|---|
 | `.venv/` | The Python environment made by `setup.sh` | Yes; run `setup.sh` again |
 | `data/<region-id>/` | Downloaded map file and built map data | Yes; run `build.sh` again. The deploy and update scripts need it for every deployed region. |
-| `.tsroutes/` | One signing secret per deployed region, and the [remembered options](#options-are-remembered) | **Keep it.** Without the secrets, handles issued before stop working and callers must ask again. Without the options, the next deploy uses the defaults unless you give them again. |
+| `.tsroutes/` | One signing secret per deployed region, the [remembered options](#options-are-remembered), and optionally `aws-account`: write an account id there and every AWS script refuses to run against any other account | **Keep it.** Without the secrets, handles issued before stop working and callers must ask again. Without the options, the next deploy uses the defaults unless you give them again. |
 | `.build/`, `cdk.out/` | Temporary files of a deploy | Yes |
 | `update.log` | Output of a [scheduled update](#run-the-update-on-a-schedule), if you set one up | Yes |
 

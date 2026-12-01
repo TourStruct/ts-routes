@@ -718,3 +718,20 @@ def test_check_says_whether_a_console_login_exists(sandbox):
     absent = sandbox.run("scripts/check.sh", STUB_NO_LOGIN_PARAM="1")
     assert absent.returncode == 0, "a missing login is not a problem: the first deploy creates one"
     assert "scripts/create_login.sh" in absent.stdout
+
+
+def test_a_pinned_account_stops_every_aws_script_on_another_account(sandbox):
+    state = sandbox.root / "state"
+    state.mkdir(exist_ok=True)
+    (state / "aws-account").write_text("999988887777\n")
+    result = sandbox.run("scripts/status.sh")
+    assert result.returncode == 1 and "pinned to AWS account 999988887777" in result.stderr
+    assert sandbox.run("scripts/deploy.sh", "ad").returncode == 1
+    assert not sandbox.calls("cdk deploy"), "nothing is deployed to the wrong account"
+    reset = sandbox.run("scripts/reset_password.sh")
+    assert reset.returncode == 1 and not sandbox.calls("python")
+    check = sandbox.run("scripts/check.sh")
+    assert check.returncode == 1 and "pinned to 999988887777" in check.stdout
+
+    (state / "aws-account").write_text("111122223333\n")
+    assert sandbox.run("scripts/status.sh").returncode == 0

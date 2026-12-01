@@ -5,7 +5,8 @@
 #   want_help "$@"            print the calling script's header and exit when -h or --help is given
 #   find_python               sets PY: $PYTHON if set, else .venv/bin/python, else python3
 #   load_project              sets SLUG, PROJECT_NAME, DOMAIN, SUBDOMAIN from config/project.json
-#   aws_env [region]          sets and exports AWS_REGION, sets AWS_REGION_NAME and ACCOUNT
+#   aws_env [region]          sets and exports AWS_REGION, sets AWS_REGION_NAME and ACCOUNT;
+#                             stops when ${STATE_DIR}/aws-account pins a different account
 #   require_tool cmd hint     stop with a hint when a command is missing
 #   python_has mod [mod ...]  true when those Python packages are installed (does not load them)
 #   deployed_regions          prints the region ids that have a stack in this AWS account
@@ -77,6 +78,16 @@ aws_env() {
   [ -n "${AWS_REGION_NAME}" ] || fail "No AWS Region is set. Run: aws configure   (or pass --aws-region NAME)"
   export AWS_REGION="${AWS_REGION_NAME}" AWS_DEFAULT_REGION="${AWS_REGION_NAME}"
   ACCOUNT=$(aws sts get-caller-identity --query Account --output text 2>/dev/null) || fail "AWS credentials are not set up. Run: aws configure"
+  check_pinned_account
+}
+
+# When ${STATE_DIR}/aws-account holds an account id, every AWS script refuses to run against another
+# account, so a stray AWS_PROFILE or default login cannot deploy a second copy somewhere unintended.
+check_pinned_account() {
+  local file="${STATE_DIR}/aws-account" expected
+  [ -s "${file}" ] || return 0
+  expected=$(tr -d '[:space:]' < "${file}")
+  [ "${ACCOUNT}" = "${expected}" ] || fail "This project is pinned to AWS account ${expected} (${file}), but the active login is account ${ACCOUNT}. Switch AWS_PROFILE or your credentials; edit that file only if the project really moves."
 }
 
 deployed_regions() {

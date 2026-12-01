@@ -63,6 +63,7 @@ scripts/update_all.sh
 | Build a region's map data | `scripts/build.sh <id>` | Downloads the OpenStreetMap file, builds the road network and place index |
 | Run everything locally | `scripts/run_local.sh <id>` | The API, client keys and admin console, no AWS account |
 | Run the tests | `scripts/test.sh` | All automated tests |
+| Check a change before calling it done | `scripts/verify.sh` | API docs and all tests |
 | Rebuild the API documentation | `scripts/gen_docs.sh` | After changing an endpoint |
 | **Deploy** | | |
 | Deploy everything | `scripts/deploy_all.sh <id> ...` | Builds, deploys the regions and the public side; prints the addresses |
@@ -539,6 +540,7 @@ scripts/setup.sh                                # once
 scripts/test.sh                                 # all tests, no AWS account needed; builds the small Andorra region first
 
 scripts/gen_docs.sh                             # after changing an endpoint: rebuilds docs/api-reference.md and api/openapi.json from real output
+scripts/verify.sh                               # before calling a change done: API docs and all tests
 ```
 
 Bug reports from real deployments are especially welcome, because that is the part the author could not test. Report them at [github.com/TourStruct/ts-routes/issues](https://github.com/TourStruct/ts-routes/issues).

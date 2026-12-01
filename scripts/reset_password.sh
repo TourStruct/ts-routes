@@ -14,4 +14,8 @@
 source "$(dirname "$0")/_common.sh"
 want_help "$@"
 find_python
+if [ -s "${STATE_DIR}/aws-account" ]; then
+  ACCOUNT=$(aws sts get-caller-identity --query Account --output text 2>/dev/null) || fail "AWS credentials are not set up. Run: aws configure"
+  check_pinned_account
+fi
 exec "${PY}" scripts/console_login.py --reset "$@"

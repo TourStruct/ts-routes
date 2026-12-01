@@ -20,6 +20,7 @@ On this computer
   build            build the map data of a region
   run-local        run the API, client keys and admin console locally
   test             run the automated tests
+  verify           the check before calling a change done: docs, API docs, all tests
   gen-docs         rebuild the API reference and openapi.json from the code
 
 Deploy to your AWS account

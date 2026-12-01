@@ -64,6 +64,14 @@ if [ "${LOCAL}" = "no" ]; then
     REGION_NAME="${AWS_REGION:-${AWS_DEFAULT_REGION:-$(aws configure get region 2>/dev/null || true)}}"
     if ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text 2>/dev/null); then
       ok "AWS login works: account ${ACCOUNT_ID}"
+      if [ -s "${STATE_DIR}/aws-account" ]; then
+        PINNED=$(tr -d '[:space:]' < "${STATE_DIR}/aws-account")
+        if [ "${ACCOUNT_ID}" = "${PINNED}" ]; then
+          ok "Matches the pinned account in ${STATE_DIR}/aws-account"
+        else
+          bad "The active login is account ${ACCOUNT_ID}, but the project is pinned to ${PINNED}" "switch AWS_PROFILE or your credentials"
+        fi
+      fi
     else
       bad "AWS login" "run: aws configure"
     fi
