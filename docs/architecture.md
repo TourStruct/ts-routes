@@ -2,7 +2,7 @@
 
 This page explains the design in plain language: what the parts are, why they were chosen, what they cost, and where the limits are.
 
-If you only want to use the API, read the [README](../README.md) and the [API reference](./api-reference.md). To deploy, read the [deploy guide](./deploy-aws.md).
+If you only want to use the API, read the [README](../README.md) and the [API reference](./api-reference.md). To deploy, read the [deploy guide](./deploy-aws.md). To call the engine from your own backend, read [Use the engine](./use-the-engine.md). Every document is listed in the [documentation map](./README.md).
 
 The same story in diagrams: [visual guide](./visual-guide.md).
 
@@ -290,7 +290,7 @@ Each region is its **own Lambda function with its own data**: `tsroutes-ie` for 
 - A busy country cannot slow down another one.
 - Each function stays small.
 - You can rebuild and redeploy one country without touching the others.
-- Region functions are private. Only the front door may call them.
+- Region functions are private. Only the front door, or a backend you give permission to, may call them.
 
 All regions share **one address**. The front-door function gives every request to the right region:
 
@@ -308,6 +308,8 @@ The front door works out the region by itself, so the caller never chooses one:
 Why not make the caller pick, with addresses like `/ie/v1/routes`? Because the caller would sometimes pick wrong, and every new country would change every app. The server knows the answer for certain.
 
 The front door costs one extra function call per request (about a dollar per million requests). In return there is one address, one set of client keys, and one place where usage is counted.
+
+**Engine only, without the public side.** The region functions do not need the front door. A backend in the same AWS account can call them directly, with an AWS Lambda invoke and an IAM permission on each function. It then does the front door's job itself: it picks the function (by country, by bounding box from `GET /v1/coverage`, or by the region in a handle), and it uses its own sign-in instead of API keys. Requests made this way are not counted in the admin console. Deploy with `scripts/deploy.sh <id>` alone and check with `scripts/invoke.sh <id>`. The contract, code samples and limits are in [Use the engine from your own backend](./use-the-engine.md). The public side can be added later without changing that backend.
 
 **Adding, removing and updating countries** are each one script, and none of them changes the address or the client keys:
 

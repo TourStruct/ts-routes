@@ -12,6 +12,18 @@ All map data comes from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 
 > **From the makers of [OffYaGo](https://www.offyago.io/)**, the trip planner that turns "we should go" into a plan. You save the places you want to see; OffYaGo works out the days. It is in limited testing on iPhone now: [get early access](https://www.offyago.io/#get). More [below](#from-the-makers-of-offyago).
 
+## Two ways to use it
+
+| | **The whole service** | **Only the engine** |
+|---|---|---|
+| What you deploy | The region functions **and** the public side: API Gateway, client API keys, quotas, the admin console | Only the region functions: one private Lambda function per country |
+| Who calls it | Any app, over HTTPS, with an API key | Your own backend, inside your AWS account, with an AWS Lambda call |
+| Sign-in and users | Its API keys and admin console | Yours |
+| Scripts | `scripts/deploy_all.sh` | `scripts/deploy.sh <id>` for each country, then `scripts/invoke.sh <id>` to check it |
+| Read | [Run it in your own AWS account](#run-it-in-your-own-aws-account) | [Use the engine from your own backend](docs/use-the-engine.md) |
+
+Both run the same engine, with the same endpoints and answers. You can start with the engine only and add the public side later with `scripts/deploy_platform.sh`: the backend that already calls the engine keeps working.
+
 ## Start here
 
 | I want to | Go to |
@@ -28,6 +40,8 @@ All map data comes from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 | Manage clients and keys | [Admin console guide](docs/admin-console.md) |
 | See every parameter of every script | [The scripts](docs/scripts.md) |
 | Fix a deploy that failed | [Deploy guide, "When something goes wrong"](docs/deploy-aws.md#when-something-goes-wrong) |
+| Find any document, and what each one is for | [Documentation map](docs/README.md) |
+| Change the code, or add an endpoint or a script | [Contributing](CONTRIBUTING.md) |
 | Plan a trip, not build an API | [OffYaGo](https://www.offyago.io/), the trip-planning app from the same team |
 
 ## Every task is one script
@@ -529,13 +543,17 @@ src/tsroutes/platform the public side (front.py, admin.py, console.html, clients
 infra/                the AWS deployment, written with the AWS CDK (app.py, stacks.py, Dockerfile)
 cdk.json              tells the CDK where the app is
 tests/                unit tests, end-to-end tests and deployment tests
-docs/                 architecture, visual guide, deploy guide, scripts, admin console, API reference
+docs/                 documentation map (docs/README.md), architecture, visual guide, deploy guide, scripts,
+                      admin console, using the engine from your own backend, API reference
+CONTRIBUTING.md       where the code for each concern lives and how to make each kind of change
 api/openapi.json      machine-readable API description
 ```
 
 The Python package is called `tsroutes` and its settings start with `TSROUTES_`. Those are internal names and stay the same whatever slug you choose.
 
 ## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md): where everything lives, the rules every change keeps, and a checklist for each kind of change.
 
 ```bash
 scripts/setup.sh                                # once
