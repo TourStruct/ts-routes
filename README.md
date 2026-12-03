@@ -24,6 +24,7 @@ All map data comes from [OpenStreetMap](https://www.openstreetmap.org/copyright)
 | Get fresh maps or deploy new code | [Keep it up to date](#keep-it-up-to-date) |
 | Understand how it works | [How it works](#how-it-works-in-one-picture), then the [visual guide](docs/visual-guide.md) |
 | Call the API from my app | [API reference](docs/api-reference.md) |
+| Use only the engine, from my own backend | [Use the engine from your own backend](docs/use-the-engine.md) |
 | Manage clients and keys | [Admin console guide](docs/admin-console.md) |
 | See every parameter of every script | [The scripts](docs/scripts.md) |
 | Fix a deploy that failed | [Deploy guide, "When something goes wrong"](docs/deploy-aws.md#when-something-goes-wrong) |

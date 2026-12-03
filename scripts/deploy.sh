@@ -123,4 +123,7 @@ Next, put the public API, client API keys and the admin console in front of it
 (list every region you have deployed):
 
   scripts/deploy_platform.sh ${REGION_ID}
+
+Or call it from your own backend, with no public API: docs/use-the-engine.md
+Check it now with:  scripts/invoke.sh ${REGION_ID}
 MSG

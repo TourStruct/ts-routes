@@ -696,7 +696,7 @@ scripts/logs.sh admin --since 1d
 
 ### `scripts/invoke.sh`
 
-Calls one deployed region's routing function directly, without the public API. Use it to check a region right after `deploy.sh`, or when you deploy only the regions because your own backend calls them through AWS Lambda.
+Calls one deployed region's routing function directly, without the public API. Use it to check a region right after `deploy.sh`, or when you deploy only the regions because your own backend calls them through AWS Lambda ([how](use-the-engine.md)).
 
 ```bash
 scripts/invoke.sh ad
