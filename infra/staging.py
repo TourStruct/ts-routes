@@ -50,7 +50,11 @@ def stage_image(region: str, root: Path = ROOT) -> Path:
     shutil.copytree(root / "src" / "tsroutes", stage / "tsroutes", ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "places_build.py"))
     for name in DATA_FILES:
         _link_or_copy(data / name, stage / "data" / name)
-    shutil.copy2(config, stage / "data" / "region.json")
+    region_config = json.loads(config.read_text())
+    timetable = root / "config" / "transit" / f"{region}.json"
+    if timetable.exists():
+        region_config["timetable"] = json.loads(timetable.read_text())
+    (stage / "data" / "region.json").write_text(json.dumps(region_config, indent=2) + "\n")
     return stage
 
 

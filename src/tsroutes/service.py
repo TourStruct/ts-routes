@@ -20,6 +20,7 @@ from .geo import bbox_contains, cumulative_m, decode_polyline6, densify, iso, re
 from .handles import check_route_id, make_route_id, parse_location_id
 from .places import Places
 from .store import MemoryStore, Store
+from .timetable import ScheduledTransit
 from .transit import TransitProvider
 from .weather import WeatherProvider
 
@@ -59,6 +60,8 @@ class App:
         self.engine = engine or Engine(settings.data_dir / "tiles.tar")
         self.places = places or Places(settings.data_dir / "places.sqlite", settings.region_id, settings.region["countries"], settings.secret)
         self.transit = transit or (TransitProvider(settings.transit_url, settings.contact) if settings.transit_url else None)
+        if self.transit is None and settings.timetable:
+            self.transit = ScheduledTransit(settings.timetable, self._timetable_street_leg)
         self.weather = weather or (WeatherProvider(self.store, settings.contact) if settings.weather_provider == "open-meteo" else None)
         self._clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
         self._materialised: OrderedDict[tuple[str, bool], dict] = OrderedDict()
@@ -70,6 +73,10 @@ class App:
         return self._clock()
 
     # ---------------------------------------------------------------- helpers
+
+    def _timetable_street_leg(self, a: tuple[float, float], b: tuple[float, float], mode: str) -> dict:
+        route = self.engine.route(self.engine.route_request([a, b], mode, {}, 0, None))[0]
+        return {"duration_s": route["duration_s"], "distance_m": route["distance_m"]}
 
     def _point(self, location: dict) -> tuple[float, float]:
         if location.get("location_id"):

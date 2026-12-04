@@ -31,6 +31,11 @@ class Settings:
         return self.region["id"]
 
     @property
+    def timetable(self) -> dict | None:
+        """The indicative station and service file for this region, laid into region.json when the image is staged."""
+        return self.region.get("timetable")
+
+    @property
     def data_version(self) -> dict:
         return self.manifest["data_version"]
 

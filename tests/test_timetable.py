@@ -1,0 +1,108 @@
+"""The indicative timetable layer: pure logic with a stand-in street engine, plus the shipped Sri Lanka file."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+import pytest
+
+from tsroutes.errors import ApiError
+from tsroutes.timetable import ScheduledTransit
+
+ROOT = Path(__file__).resolve().parent.parent
+ZONE = dt.timezone(dt.timedelta(hours=5, minutes=30))
+COLOMBO_FORT = (6.9337, 79.8500)
+KANDY = (7.2896, 80.6322)
+
+
+def street(a, b, mode):
+    metres = round(((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5 * 111_000)
+    return {"duration_s": round(metres / (1.4 if mode == "walk" else 8)), "distance_m": metres}
+
+
+@pytest.fixture(scope="module")
+def data() -> dict:
+    return json.loads((ROOT / "config" / "transit" / "lk.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def transit(data) -> ScheduledTransit:
+    return ScheduledTransit(data, street)
+
+
+def test_shipped_file_is_consistent(data):
+    ids = {station["id"] for station in data["stations"]}
+    assert data["status"] == "indicative"
+    untimed = [service["id"] for service in data["services"] if not (service.get("departures") or service.get("window"))]
+    assert untimed == ["rail-colombo-fort-peradeniya"]  # the paste gives no clock time; the module never offers it
+    for service in data["services"]:
+        assert service["from"] in ids and service["to"] in ids
+        low, high = service["duration_min"]
+        assert 0 < low <= high
+    for station in data["stations"]:
+        assert 5.5 < station["lat"] < 10.0 and 79.0 < station["lon"] < 82.2
+
+
+def test_next_train_from_colombo_fort_to_kandy(transit):
+    when = dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE)
+    first = [item for item in transit.plan(COLOMBO_FORT, KANDY, when, False, 9, None, False) if item["legs"][1]["mode"] == "rail"][0]
+    assert first["summary"]["mode_label"] == "transit"
+    assert [leg["mode"] for leg in first["legs"]] == ["walk", "rail", "walk"]
+    assert first["legs"][1]["depart_at"].startswith("2026-12-07T07:00")
+    assert "INDICATIVE_TIMETABLE" in first["summary"]["caveats"]
+    assert "TIMETABLE_UNVERIFIED" in first["summary"]["caveats"]
+
+
+def test_late_request_rolls_to_next_day(transit):
+    when = dt.datetime(2026, 12, 7, 20, 0, tzinfo=ZONE)
+    trains = [item for item in transit.plan(COLOMBO_FORT, KANDY, when, False, 9, None, False) if item["legs"][1]["mode"] == "rail"]
+    assert trains[0]["legs"][1]["depart_at"].startswith("2026-12-08T05:55")
+
+
+def test_far_access_is_driven(transit):
+    far = (6.9, 79.95)
+    first = transit.plan(far, KANDY, dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 1, None, False)[0]
+    assert first["legs"][0]["mode"] == "car"
+
+
+def test_rail_is_not_offered_back_to_colombo(transit):
+    found = transit.plan(KANDY, COLOMBO_FORT, dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 9, None, False)
+    assert {item["legs"][1]["mode"] for item in found} == {"bus"}
+
+
+def test_no_service_between_unconnected_stations(transit):
+    with pytest.raises(ApiError) as caught:
+        transit.plan((6.8756, 81.0472), (9.6653, 80.0211), dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 1, None, False)
+    assert caught.value.code == "NO_ROUTE_FOUND"
+
+
+def test_bus_has_estimated_wait_and_runs_both_ways(transit):
+    pettah, kandy_bus = (6.9355, 79.8548), (7.2913, 80.6335)
+    for a, b in ((pettah, kandy_bus), (kandy_bus, pettah)):
+        found = transit.plan(a, b, dt.datetime(2026, 12, 7, 9, 0, tzinfo=ZONE), False, 5, None, False)
+        bus = [item for item in found if item["legs"][1]["mode"] == "bus"]
+        assert bus and "WAIT_ESTIMATED" in bus[0]["summary"]["caveats"]
+
+
+def test_arrive_by_leaves_in_time(transit):
+    when = dt.datetime(2026, 12, 7, 12, 0, tzinfo=ZONE)
+    first = transit.plan(COLOMBO_FORT, KANDY, when, True, 1, None, False)[0]
+    assert first["summary"]["arrive_at"] <= when.isoformat(timespec="seconds")
+
+
+def test_sri_lanka_end_to_end_through_the_api(data):
+    """Real street engine: a walk to Colombo Fort, the train, and a drive from Kandy station."""
+    import copy
+
+    from conftest import NOW, region_settings
+    from tsroutes.service import App
+
+    settings = region_settings("lk")
+    settings.region = {**copy.deepcopy(settings.region), "timetable": data}
+    app = App(settings, clock=lambda: NOW)
+    answer = app.get_multi_modal_route({"origin": {"lat": 6.9350, "lon": 79.8490}, "destination": {"lat": 7.2896, "lon": 80.6322}, "time": {"type": "depart_at", "local_datetime": "2026-12-07T05:00"}})
+    assert answer["itineraries"], answer
+    best = answer["itineraries"][0]
+    assert best["mode_label"] == "transit" and "INDICATIVE_TIMETABLE" in best["caveats"]

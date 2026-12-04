@@ -76,6 +76,7 @@ A backend that [uses the engine directly](docs/use-the-engine.md) enters at `lam
 | `lambda_handler.py` | The region function's entry point; adds the `x-tsroutes-metrics` header. |
 | `config.py`, `geo.py`, `http.py` | Settings, geometry helpers (metres, WGS84), body decoding and outside HTTP calls. |
 | `transit.py`, `weather.py` | Optional MOTIS public transport and Open-Meteo weather. |
+| `timetable.py` | Indicative public transport from `config/transit/<region>.json` (a walk or drive to a station, one scheduled ride, a walk or drive out). Used only when no MOTIS server is set. |
 
 ### The public side: `src/tsroutes/platform/`
 
@@ -143,7 +144,7 @@ Finish every change with `scripts/verify.sh`.
 | File | Covers |
 |---|---|
 | `tests/test_api_integration.py` | Every endpoint end to end, with the real engine on Andorra |
-| `tests/test_decision.py`, `test_providers.py`, `test_handles_store.py` | Ranking and costs, transit and weather, handles and storage |
+| `tests/test_decision.py`, `test_providers.py`, `test_timetable.py`, `test_handles_store.py` | Ranking and costs, transit and weather, the indicative timetable, handles and storage |
 | `tests/test_lambda_router.py` | The region function's events and the front door's region choice |
 | `tests/test_platform.py` | Keys, clients, usage, cost and the console, against simulated AWS |
 | `tests/test_infra.py` | The synthesized stacks: no servers, prefixes, permissions |

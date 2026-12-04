@@ -1,0 +1,913 @@
+{
+ "region": "lk",
+ "status": "indicative",
+ "checked_on": null,
+ "time_zone": "Asia/Colombo",
+ "source": "The owner's paste of 2026-12-04, an AI-written answer that cites no operator page. Times, frequencies and durations are not checked against Sri Lanka Railways or SLTB.",
+ "limitations": [
+  "Rail departure times are from Colombo Fort only; there is no stop-by-stop timetable, so a train is offered only from Colombo Fort to a stop.",
+  "A bus with a window and a frequency has no fixed times: the departure is the next slot in the window and the wait is an estimate.",
+  "Main Line sections between Gampola and Nanu Oya are periodically closed for maintenance."
+ ],
+ "stations": [
+  {
+   "id": "colombo-fort",
+   "name": "Colombo Fort",
+   "mode": "rail",
+   "lat": 6.933741416666667,
+   "lon": 79.85003888333334,
+   "osm": "way/232514810",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kandy",
+   "name": "Kandy",
+   "mode": "rail",
+   "lat": 7.289401316666665,
+   "lon": 80.63215471666666,
+   "osm": "way/258496237",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "peradeniya",
+   "name": "Peradeniya",
+   "mode": "rail",
+   "lat": 7.2573002,
+   "lon": 80.5901975,
+   "osm": "node/3092762743",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hatton",
+   "name": "Hatton",
+   "mode": "rail",
+   "lat": 6.8933278200000005,
+   "lon": 80.59808572,
+   "osm": "way/1174703583",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nanu-oya",
+   "name": "Nanu Oya",
+   "mode": "rail",
+   "lat": 6.94227575,
+   "lon": 80.74387563333333,
+   "osm": "way/258445949",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pattipola",
+   "name": "Pattipola",
+   "mode": "rail",
+   "lat": 6.8558565,
+   "lon": 80.8306009,
+   "osm": "node/12662892465",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "haputale",
+   "name": "Haputale",
+   "mode": "rail",
+   "lat": 6.768347155555556,
+   "lon": 80.95757003333333,
+   "osm": "way/258445946",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bandarawela",
+   "name": "Bandarawela",
+   "mode": "rail",
+   "lat": 6.829772,
+   "lon": 80.9884632,
+   "osm": "node/4432557292",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ella",
+   "name": "Ella",
+   "mode": "rail",
+   "lat": 6.876147,
+   "lon": 81.0474878,
+   "osm": "node/9552182535",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "badulla",
+   "name": "Badulla",
+   "mode": "rail",
+   "lat": 6.9934,
+   "lon": 81.055,
+   "osm": null,
+   "position": "pasted, not matched to OpenStreetMap"
+  },
+  {
+   "id": "negombo",
+   "name": "Negombo",
+   "mode": "rail",
+   "lat": 7.210402666666667,
+   "lon": 79.84185785555555,
+   "osm": "way/400381639",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bentota",
+   "name": "Bentota",
+   "mode": "rail",
+   "lat": 6.422179642857143,
+   "lon": 79.99670555714285,
+   "osm": "way/128541717",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hikkaduwa",
+   "name": "Hikkaduwa",
+   "mode": "rail",
+   "lat": 6.140257771428572,
+   "lon": 80.10004489999999,
+   "osm": "way/195275705",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "galle",
+   "name": "Galle",
+   "mode": "rail",
+   "lat": 6.034095040000001,
+   "lon": 80.21412440666668,
+   "osm": "way/1001155982",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "weligama",
+   "name": "Weligama",
+   "mode": "rail",
+   "lat": 5.973495535714285,
+   "lon": 80.42946418571428,
+   "osm": "way/381188901",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "matara",
+   "name": "Matara",
+   "mode": "rail",
+   "lat": 5.9517361625,
+   "lon": 80.54329820000001,
+   "osm": "way/401750623",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "beliatta",
+   "name": "Beliatta",
+   "mode": "rail",
+   "lat": 6.035,
+   "lon": 80.7336,
+   "osm": null,
+   "position": "pasted, not matched to OpenStreetMap"
+  },
+  {
+   "id": "anuradhapura",
+   "name": "Anuradhapura",
+   "mode": "rail",
+   "lat": 8.3303177,
+   "lon": 80.4070693,
+   "osm": "node/2831586566",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "jaffna",
+   "name": "Jaffna",
+   "mode": "rail",
+   "lat": 9.6654661,
+   "lon": 80.0207059,
+   "osm": "node/12643612533",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "habarana",
+   "name": "Habarana",
+   "mode": "rail",
+   "lat": 8.0361,
+   "lon": 80.7514,
+   "osm": null,
+   "position": "pasted, not matched to OpenStreetMap"
+  },
+  {
+   "id": "polonnaruwa",
+   "name": "Polonnaruwa",
+   "mode": "rail",
+   "lat": 7.9301686,
+   "lon": 81.0333406,
+   "osm": "node/1173326087",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "trincomalee",
+   "name": "Trincomalee",
+   "mode": "rail",
+   "lat": 8.5833,
+   "lon": 81.2153,
+   "osm": null,
+   "position": "pasted, not matched to OpenStreetMap"
+  },
+  {
+   "id": "colombo-pettah",
+   "name": "Central Bus Stand (Pettah)",
+   "mode": "bus",
+   "lat": 6.935023004347827,
+   "lon": 79.85458664782607,
+   "osm": "way/355229914",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kandy-bus",
+   "name": "Kandy Clock Tower / Goods Shed Bus Stand",
+   "mode": "bus",
+   "lat": 7.2916085,
+   "lon": 80.6336749,
+   "osm": "node/4448732092",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "dambulla-bus",
+   "name": "Dambulla Bus Stand",
+   "mode": "bus",
+   "lat": 7.8705483,
+   "lon": 80.65142446,
+   "osm": "way/191390686",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sigiriya-bus",
+   "name": "Sigiriya Main Bus Stand",
+   "mode": "bus",
+   "lat": 7.9516933,
+   "lon": 80.7559047,
+   "osm": "node/2019734060",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nuwara-eliya-bus",
+   "name": "Nuwara Eliya Main Bus Stand",
+   "mode": "bus",
+   "lat": 6.9739,
+   "lon": 80.7669,
+   "osm": null,
+   "position": "pasted, not matched to OpenStreetMap"
+  },
+  {
+   "id": "trincomalee-bus",
+   "name": "Trincomalee Central Bus Stand",
+   "mode": "bus",
+   "lat": 8.576728578571428,
+   "lon": 81.23505594999999,
+   "osm": "way/287982682",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "polonnaruwa-bus",
+   "name": "Kaduruwela Main Bus Stand",
+   "mode": "bus",
+   "lat": 7.9344,
+   "lon": 81.0156,
+   "osm": null,
+   "position": "pasted, not matched to OpenStreetMap"
+  },
+  {
+   "id": "negombo-bus",
+   "name": "Negombo Bus Terminal",
+   "mode": "bus",
+   "lat": 7.210402666666667,
+   "lon": 79.84185785555555,
+   "osm": "way/400381639",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "tissamaharama-bus",
+   "name": "Tissamaharama Bus Stand",
+   "mode": "bus",
+   "lat": 6.2762454,
+   "lon": 81.2869799,
+   "osm": "node/1744470929",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pottuvil-bus",
+   "name": "Pottuvil Bus Stand",
+   "mode": "bus",
+   "lat": 6.8769203,
+   "lon": 81.8294612,
+   "osm": "node/5208691724",
+   "position": "OpenStreetMap"
+  }
+ ],
+ "services": [
+  {
+   "id": "rail-colombo-fort-kandy",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "kandy",
+   "departures": [
+    "05:55",
+    "07:00",
+    "08:30",
+    "10:35",
+    "15:35",
+    "17:45"
+   ],
+   "duration_min": [
+    150,
+    180
+   ],
+   "note": "About 7-10 trains a day from Colombo Fort (05:55, 07:00, 08:30, 10:35, 15:35, 17:45); about 2.5-3 hours."
+  },
+  {
+   "id": "rail-colombo-fort-peradeniya",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "peradeniya",
+   "departures": null,
+   "duration_min": [
+    150,
+    150
+   ],
+   "note": "About 8-10 trains a day, 5-10 minutes before Kandy; about 2.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-hatton",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "hatton",
+   "departures": [
+    "05:55",
+    "08:30",
+    "09:45",
+    "20:30"
+   ],
+   "duration_min": [
+    270,
+    330
+   ],
+   "note": "About 4-5 trains a day (05:55, 08:30, 09:45, 20:30 night mail); about 4.5-5.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-nanu-oya",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "nanu-oya",
+   "departures": [
+    "05:55",
+    "08:30",
+    "09:45",
+    "20:30"
+   ],
+   "duration_min": [
+    360,
+    420
+   ],
+   "note": "About 4-5 trains a day (05:55, 08:30, 09:45, 20:30); about 6-7 hours."
+  },
+  {
+   "id": "rail-colombo-fort-pattipola",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "pattipola",
+   "departures": [
+    "05:55",
+    "08:30",
+    "20:30"
+   ],
+   "duration_min": [
+    420,
+    450
+   ],
+   "note": "About 4 trains a day (Podi Menike 05:55, Udarata Menike 08:30, 20:30); about 7-7.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-haputale",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "haputale",
+   "departures": [
+    "05:55",
+    "08:30",
+    "09:45",
+    "20:30"
+   ],
+   "duration_min": [
+    480,
+    510
+   ],
+   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 8-8.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-bandarawela",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "bandarawela",
+   "departures": [
+    "05:55",
+    "08:30",
+    "09:45",
+    "20:30"
+   ],
+   "duration_min": [
+    510,
+    540
+   ],
+   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 8.5-9 hours."
+  },
+  {
+   "id": "rail-colombo-fort-ella",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "ella",
+   "departures": [
+    "05:55",
+    "08:30",
+    "09:45",
+    "20:30"
+   ],
+   "duration_min": [
+    540,
+    570
+   ],
+   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 9-9.5 hours, about 3 hours from Nanu Oya."
+  },
+  {
+   "id": "rail-colombo-fort-badulla",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "badulla",
+   "departures": [
+    "05:55",
+    "08:30",
+    "09:45",
+    "20:30"
+   ],
+   "duration_min": [
+    600,
+    630
+   ],
+   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 10-10.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-negombo",
+   "mode": "rail",
+   "line": "Puttalam Line",
+   "from": "colombo-fort",
+   "to": "negombo",
+   "departures": [
+    "04:45",
+    "20:30"
+   ],
+   "duration_min": [
+    60,
+    75
+   ],
+   "note": "About 8-10 commuter trains a day (04:45-20:30); about 1-1.25 hours."
+  },
+  {
+   "id": "rail-colombo-fort-bentota",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "colombo-fort",
+   "to": "bentota",
+   "departures": [
+    "06:50",
+    "08:15",
+    "10:30",
+    "14:20",
+    "15:50",
+    "16:46"
+   ],
+   "duration_min": [
+    90,
+    90
+   ],
+   "note": "About 8-10 trains a day (06:50, 08:15, 10:30, 14:20, 15:50, 16:46); about 1.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-hikkaduwa",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "colombo-fort",
+   "to": "hikkaduwa",
+   "departures": [
+    "06:50",
+    "08:15",
+    "10:30",
+    "14:20",
+    "15:50",
+    "16:46"
+   ],
+   "duration_min": [
+    105,
+    120
+   ],
+   "note": "About 8-10 trains a day (06:50, 08:15, 10:30, 14:20, 15:50, 16:46); about 1.75-2 hours."
+  },
+  {
+   "id": "rail-colombo-fort-galle",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "colombo-fort",
+   "to": "galle",
+   "departures": [
+    "06:50",
+    "08:15",
+    "10:30",
+    "14:20",
+    "15:50",
+    "16:46",
+    "17:30"
+   ],
+   "duration_min": [
+    120,
+    150
+   ],
+   "note": "About 9 trains a day (06:50, 08:15, 10:30, 14:20, 15:50, 16:46, 17:30); about 2-2.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-weligama",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "colombo-fort",
+   "to": "weligama",
+   "departures": [
+    "06:50",
+    "08:15",
+    "10:30",
+    "14:20",
+    "15:50"
+   ],
+   "duration_min": [
+    180,
+    180
+   ],
+   "note": "About 6-7 trains a day (06:50, 08:15, 10:30, 14:20, 15:50); about 3 hours."
+  },
+  {
+   "id": "rail-colombo-fort-matara",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "colombo-fort",
+   "to": "matara",
+   "departures": [
+    "06:50",
+    "08:15",
+    "10:30",
+    "14:20",
+    "15:50"
+   ],
+   "duration_min": [
+    210,
+    210
+   ],
+   "note": "About 6-7 trains a day (06:50, 08:15, 10:30, 14:20, 15:50); about 3.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-beliatta",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "colombo-fort",
+   "to": "beliatta",
+   "departures": [
+    "06:50",
+    "10:30",
+    "14:20",
+    "15:50"
+   ],
+   "duration_min": [
+    240,
+    240
+   ],
+   "note": "About 4-5 trains a day (06:50, 10:30, 14:20, 15:50); about 4 hours."
+  },
+  {
+   "id": "rail-colombo-fort-anuradhapura",
+   "mode": "rail",
+   "line": "Northern Line",
+   "from": "colombo-fort",
+   "to": "anuradhapura",
+   "departures": [
+    "05:45",
+    "06:40",
+    "15:45"
+   ],
+   "duration_min": [
+    225,
+    255
+   ],
+   "note": "About 4-5 trains a day (05:45, 06:40, 15:45, night mail); about 3.75-4.25 hours."
+  },
+  {
+   "id": "rail-colombo-fort-jaffna",
+   "mode": "rail",
+   "line": "Northern Line",
+   "from": "colombo-fort",
+   "to": "jaffna",
+   "departures": [
+    "05:45",
+    "06:40"
+   ],
+   "duration_min": [
+    390,
+    480
+   ],
+   "note": "About 3-4 trains a day (05:45 Uttara Devi, 06:40 Yal Devi, night mail); about 6.5-8 hours."
+  },
+  {
+   "id": "rail-colombo-fort-habarana",
+   "mode": "rail",
+   "line": "Batticaloa Line",
+   "from": "colombo-fort",
+   "to": "habarana",
+   "departures": [
+    "06:05",
+    "15:15",
+    "23:00"
+   ],
+   "duration_min": [
+    270,
+    330
+   ],
+   "note": "3 trains a day (06:05, 15:15, 23:00 night mail); about 4.5-5.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-polonnaruwa",
+   "mode": "rail",
+   "line": "Batticaloa Line",
+   "from": "colombo-fort",
+   "to": "polonnaruwa",
+   "departures": [
+    "06:05",
+    "15:15",
+    "23:00"
+   ],
+   "duration_min": [
+    330,
+    390
+   ],
+   "note": "3 trains a day (06:05, 15:15, 23:00 night mail); about 5.5-6.5 hours."
+  },
+  {
+   "id": "rail-colombo-fort-trincomalee",
+   "mode": "rail",
+   "line": "Trincomalee Line",
+   "from": "colombo-fort",
+   "to": "trincomalee",
+   "departures": [
+    "21:30"
+   ],
+   "duration_min": [
+    495,
+    495
+   ],
+   "note": "1-2 trains a day (21:30 night mail arriving 05:45); about 8.25 hours."
+  },
+  {
+   "id": "bus-colombo-kandy",
+   "mode": "bus",
+   "line": null,
+   "from": "colombo-pettah",
+   "to": "kandy-bus",
+   "window": [
+    "05:00",
+    "21:00"
+   ],
+   "every_min": [
+    15,
+    20
+   ],
+   "departures": null,
+   "duration_min": [
+    210,
+    210
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 15-20 minutes, about 3.5 hours."
+  },
+  {
+   "id": "bus-kandy-dambulla",
+   "mode": "bus",
+   "line": null,
+   "from": "kandy-bus",
+   "to": "dambulla-bus",
+   "window": [
+    "05:00",
+    "21:00"
+   ],
+   "every_min": [
+    15,
+    20
+   ],
+   "departures": null,
+   "duration_min": [
+    150,
+    150
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 15-20 minutes, about 2.5 hours."
+  },
+  {
+   "id": "bus-dambulla-sigiriya",
+   "mode": "bus",
+   "line": null,
+   "from": "dambulla-bus",
+   "to": "sigiriya-bus",
+   "window": [
+    "06:30",
+    "18:00"
+   ],
+   "every_min": [
+    30,
+    45
+   ],
+   "departures": null,
+   "duration_min": [
+    30,
+    40
+   ],
+   "both_ways": true,
+   "note": "Pasted: bus 499/1, every 30-45 minutes."
+  },
+  {
+   "id": "bus-nuwara-eliya-kandy",
+   "mode": "bus",
+   "line": null,
+   "from": "nuwara-eliya-bus",
+   "to": "kandy-bus",
+   "window": [
+    "05:30",
+    "19:00"
+   ],
+   "every_min": [
+    30,
+    30
+   ],
+   "departures": null,
+   "duration_min": [
+    180,
+    180
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 30 minutes, about 3 hours."
+  },
+  {
+   "id": "bus-polonnaruwa-dambulla",
+   "mode": "bus",
+   "line": null,
+   "from": "polonnaruwa-bus",
+   "to": "dambulla-bus",
+   "window": [
+    "05:30",
+    "20:00"
+   ],
+   "every_min": [
+    30,
+    30
+   ],
+   "departures": null,
+   "duration_min": [
+    90,
+    90
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 30 minutes, about 1.5 hours."
+  },
+  {
+   "id": "bus-polonnaruwa-kandy",
+   "mode": "bus",
+   "line": null,
+   "from": "polonnaruwa-bus",
+   "to": "kandy-bus",
+   "window": [
+    "05:30",
+    "20:00"
+   ],
+   "every_min": [
+    30,
+    30
+   ],
+   "departures": null,
+   "duration_min": [
+    210,
+    210
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 30 minutes, about 3.5 hours."
+  },
+  {
+   "id": "bus-polonnaruwa-trincomalee",
+   "mode": "bus",
+   "line": null,
+   "from": "polonnaruwa-bus",
+   "to": "trincomalee-bus",
+   "window": [
+    "05:30",
+    "20:00"
+   ],
+   "every_min": [
+    30,
+    30
+   ],
+   "departures": null,
+   "duration_min": [
+    150,
+    150
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 30 minutes, about 2.5 hours."
+  },
+  {
+   "id": "bus-trincomalee-kandy",
+   "mode": "bus",
+   "line": null,
+   "from": "trincomalee-bus",
+   "to": "kandy-bus",
+   "window": [
+    "05:00",
+    "21:30"
+   ],
+   "every_min": [
+    30,
+    45
+   ],
+   "departures": null,
+   "duration_min": [
+    270,
+    270
+   ],
+   "both_ways": true,
+   "note": "Pasted: every 30-45 minutes, about 4.5 hours."
+  },
+  {
+   "id": "bus-negombo-colombo",
+   "mode": "bus",
+   "line": null,
+   "from": "negombo-bus",
+   "to": "colombo-pettah",
+   "window": [
+    "05:00",
+    "22:00"
+   ],
+   "every_min": [
+    15,
+    20
+   ],
+   "departures": null,
+   "duration_min": [
+    45,
+    60
+   ],
+   "both_ways": true,
+   "note": "Pasted: routes 187 and 240, every 15-20 minutes."
+  },
+  {
+   "id": "bus-tissamaharama-ella",
+   "mode": "bus",
+   "line": null,
+   "from": "tissamaharama-bus",
+   "to": "ella",
+   "window": null,
+   "every_min": null,
+   "departures": [
+    "01:35",
+    "12:00"
+   ],
+   "duration_min": [
+    165,
+    165
+   ],
+   "both_ways": false,
+   "note": "Pasted: 2-3 direct a day, 01:35 and 12:00, about 2.75 hours."
+  },
+  {
+   "id": "bus-pottuvil-colombo",
+   "mode": "bus",
+   "line": null,
+   "from": "pottuvil-bus",
+   "to": "colombo-pettah",
+   "window": null,
+   "every_min": null,
+   "departures": [
+    "07:45",
+    "19:45"
+   ],
+   "duration_min": [
+    540,
+    600
+   ],
+   "both_ways": false,
+   "note": "Pasted: route 98 at 07:45 and 19:45, 9-10 hours."
+  }
+ ]
+}
