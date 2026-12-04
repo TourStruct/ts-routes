@@ -130,7 +130,7 @@ def test_one_change_waits_for_a_connection_that_allows_the_transfer_time():
     assert found["legs"][1]["arrive_at"].startswith("2026-12-07T09:00")
     assert found["legs"][2]["depart_at"].startswith("2026-12-07T09:30")  # 09:05 leaves inside the 10 minute change
     assert "TRANSFER_TIME_ASSUMED" in found["summary"]["caveats"]
-    assert found["summary"]["wait_duration_s"] == 30 * 60
+    assert found["summary"]["wait_duration_s"] == 40 * 60  # 30 minutes at the hub plus 10 minutes of boarding time at the start
 
 
 def test_no_change_allowed_means_no_two_ride_trip():
@@ -165,5 +165,22 @@ def test_panadura_to_kelaniya_through_colombo_fort_uses_each_trains_own_minutes(
     rides = [leg for leg in found["legs"] if leg["mode"] == "rail"]
     assert [ride["from"] for ride in rides] == ["Panadura", "Colombo Fort"]
     assert [ride["to"] for ride in rides] == ["Colombo Fort", "Kelaniya"]
-    assert rides[0]["depart_at"].startswith("2026-12-07T09:03") and rides[0]["duration_s"] == 38 * 60  # the 09:03 express, 38 minutes
+    assert rides[0]["depart_at"].startswith("2026-12-07T09:15") and rides[0]["duration_s"] == 58 * 60  # 09:03 is missed after the walk and boarding time; the 09:15 slow train takes 58 minutes
     assert rides[1]["depart_at"] >= rides[0]["arrive_at"]
+
+
+def test_traveller_is_at_the_station_ten_minutes_before_the_first_ride(transit):
+    when = dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE)
+    first = [item for item in transit.plan(COLOMBO_FORT, KANDY, when, False, 9, None, False) if item["legs"][1]["mode"] == "rail"][0]
+    leave = dt.datetime.fromisoformat(first["legs"][0]["depart_at"])
+    ride_departs = dt.datetime.fromisoformat(first["legs"][1]["depart_at"])
+    assert ride_departs - leave >= dt.timedelta(seconds=first["legs"][0]["duration_s"]) + dt.timedelta(minutes=10)
+
+
+def test_a_drive_to_or_from_a_station_carries_the_no_live_traffic_caveat(transit):
+    far = (6.9, 79.95)
+    drive = transit.plan(far, KANDY, dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 1, None, False)[0]
+    assert drive["legs"][0]["mode"] == "car" and "NO_LIVE_TRAFFIC" in drive["summary"]["caveats"]
+    walk_only = transit.plan(COLOMBO_FORT, KANDY, dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 9, None, False)
+    rail = [item for item in walk_only if item["legs"][0]["mode"] == "walk" and item["legs"][-1]["mode"] == "walk"][0]
+    assert "NO_LIVE_TRAFFIC" not in rail["summary"]["caveats"]

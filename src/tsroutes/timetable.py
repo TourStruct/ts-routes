@@ -22,6 +22,8 @@ WALK_ACCESS_M = 1_500
 NEAR_STATIONS = 3
 # Time allowed to change vehicle at one station. An assumption, not a figure from the file.
 TRANSFER_S = 10 * 60
+# Time to be at the first station before the train or bus leaves (find the platform, buy a ticket). An assumption, not from the file.
+BOARDING_S = 10 * 60
 # For "arrive by": leave times are tried backwards from the target in steps of this size, up to a day.
 ARRIVE_BY_STEP = dt.timedelta(minutes=15)
 ARRIVE_BY_STEPS = 96
@@ -142,7 +144,7 @@ class ScheduledTransit:
         legs = [{"mode": first["mode"], "to": self._stations[path[0][1]]["name"], "depart_at": _stamp(leave), "arrive_at": _stamp(clock), "duration_s": first["duration_s"], "distance_m": first["distance_m"]}]
         estimated_wait = 0
         for index, (service, from_id, to_id) in enumerate(path):
-            ready = clock + dt.timedelta(seconds=TRANSFER_S) if index else clock
+            ready = clock + dt.timedelta(seconds=TRANSFER_S if index else BOARDING_S)
             found = self._depart_after(service, ready)
             if found is None:
                 return None
@@ -169,11 +171,11 @@ class ScheduledTransit:
         arrive = clock + dt.timedelta(seconds=last["duration_s"])
         legs.append({"mode": last["mode"], "from": self._stations[path[-1][2]]["name"], "depart_at": _stamp(clock), "arrive_at": _stamp(arrive), "duration_s": last["duration_s"], "distance_m": last["distance_m"]})
         legs = [{key: value for key, value in leg.items() if value is not None} for leg in legs]
-        # The traveller leaves when the first ride needs them to, not at `leave`: close up any slack before the first ride.
+        # The traveller leaves when the first ride needs them to: close up any slack before it, but keep the boarding time.
         slack = int((dt.datetime.fromisoformat(legs[1]["depart_at"]) - dt.datetime.fromisoformat(legs[0]["arrive_at"])).total_seconds())
-        leave_at = dt.datetime.fromisoformat(legs[0]["depart_at"]) + dt.timedelta(seconds=max(0, slack))
+        leave_at = dt.datetime.fromisoformat(legs[0]["depart_at"]) + dt.timedelta(seconds=max(0, slack - BOARDING_S))
         legs[0]["depart_at"] = _stamp(leave_at)
-        legs[0]["arrive_at"] = legs[1]["depart_at"]
+        legs[0]["arrive_at"] = _stamp(leave_at + dt.timedelta(seconds=first["duration_s"]))
         walk = [leg for leg in (first, last) if leg["mode"] == "walk"]
         total_s = int((arrive - leave_at).total_seconds())
         moving_s = first["duration_s"] + last["duration_s"] + sum(leg["duration_s"] for leg in legs[1:-1])
@@ -184,6 +186,9 @@ class ScheduledTransit:
             caveats.append("WAIT_ESTIMATED")
         if len(path) == 2:
             caveats.append("TRANSFER_TIME_ASSUMED")
+        if "car" in (first["mode"], last["mode"]):
+            # The engine's road time carries no live traffic, so a drive to or from a station is a best case.
+            caveats.append("NO_LIVE_TRAFFIC")
         summary = {
             "mode_label": "transit",
             "distance_m": None,
