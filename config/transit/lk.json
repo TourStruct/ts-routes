@@ -3,11 +3,12 @@
  "status": "indicative",
  "checked_on": null,
  "time_zone": "Asia/Colombo",
- "source": "The owner's paste of 2026-12-04, an AI-written answer that cites no operator page. Times, frequencies and durations are not checked against Sri Lanka Railways or SLTB.",
+ "source": "The owner's paste of 2026-12-04, an AI-written answer that cites no operator page. Times, frequencies and durations are not checked against Sri Lanka Railways or SLTB. Panadura and Kelaniya services were added from trainschedule.lk, an aggregator, on 2026-12-04.",
  "limitations": [
   "Rail departure times are from Colombo Fort only; there is no stop-by-stop timetable, so a train is offered only from Colombo Fort to a stop.",
   "A bus with a window and a frequency has no fixed times: the departure is the next slot in the window and the wait is an estimate.",
-  "Main Line sections between Gampola and Nanu Oya are periodically closed for maintenance."
+  "Main Line sections between Gampola and Nanu Oya are periodically closed for maintenance.",
+  "Panadura to Colombo Fort and Colombo Fort to Kelaniya come from one Friday's list on trainschedule.lk, not the operator; weekend and holiday trains may differ, and the return directions are not in the file."
  ],
  "stations": [
   {
@@ -296,6 +297,24 @@
    "lat": 6.8769203,
    "lon": 81.8294612,
    "osm": "node/5208691724",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "panadura",
+   "name": "Panadura",
+   "mode": "rail",
+   "lat": 6.7124334,
+   "lon": 79.90455605,
+   "osm": "way/262522133",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kelaniya",
+   "name": "Kelaniya",
+   "mode": "rail",
+   "lat": 6.9610592,
+   "lon": 79.8944725,
+   "osm": "node/2648621439",
    "position": "OpenStreetMap"
   }
  ],
@@ -908,6 +927,346 @@
    ],
    "both_ways": false,
    "note": "Pasted: route 98 at 07:45 and 19:45, 9-10 hours."
+  },
+  {
+   "id": "rail-panadura-colombo-fort",
+   "mode": "rail",
+   "line": "Coast Line",
+   "from": "panadura",
+   "to": "colombo-fort",
+   "departures": [
+    {
+     "at": "04:14",
+     "minutes": 52
+    },
+    {
+     "at": "04:39",
+     "minutes": 53
+    },
+    {
+     "at": "05:12",
+     "minutes": 54
+    },
+    {
+     "at": "05:53",
+     "minutes": 52
+    },
+    {
+     "at": "06:03",
+     "minutes": 66
+    },
+    {
+     "at": "06:15",
+     "minutes": 60
+    },
+    {
+     "at": "06:29",
+     "minutes": 59
+    },
+    {
+     "at": "06:52",
+     "minutes": 47
+    },
+    {
+     "at": "06:57",
+     "minutes": 47
+    },
+    {
+     "at": "07:00",
+     "minutes": 52
+    },
+    {
+     "at": "07:15",
+     "minutes": 49
+    },
+    {
+     "at": "07:22",
+     "minutes": 48
+    },
+    {
+     "at": "07:32",
+     "minutes": 47
+    },
+    {
+     "at": "07:40",
+     "minutes": 59
+    },
+    {
+     "at": "07:52",
+     "minutes": 53
+    },
+    {
+     "at": "08:20",
+     "minutes": 51
+    },
+    {
+     "at": "08:36",
+     "minutes": 38
+    },
+    {
+     "at": "08:39",
+     "minutes": 51
+    },
+    {
+     "at": "09:03",
+     "minutes": 38
+    },
+    {
+     "at": "09:15",
+     "minutes": 58
+    },
+    {
+     "at": "09:35",
+     "minutes": 58
+    },
+    {
+     "at": "10:56",
+     "minutes": 54
+    },
+    {
+     "at": "11:58",
+     "minutes": 55
+    },
+    {
+     "at": "12:30",
+     "minutes": 38
+    },
+    {
+     "at": "12:55",
+     "minutes": 77
+    },
+    {
+     "at": "14:34",
+     "minutes": 52
+    },
+    {
+     "at": "14:49",
+     "minutes": 47
+    },
+    {
+     "at": "15:00",
+     "minutes": 52
+    },
+    {
+     "at": "16:10",
+     "minutes": 59
+    },
+    {
+     "at": "16:27",
+     "minutes": 43
+    },
+    {
+     "at": "17:00",
+     "minutes": 59
+    },
+    {
+     "at": "17:28",
+     "minutes": 42
+    },
+    {
+     "at": "17:35",
+     "minutes": 54
+    },
+    {
+     "at": "17:46",
+     "minutes": 51
+    },
+    {
+     "at": "17:57",
+     "minutes": 46
+    },
+    {
+     "at": "18:09",
+     "minutes": 54
+    },
+    {
+     "at": "19:26",
+     "minutes": 52
+    },
+    {
+     "at": "22:28",
+     "minutes": 38
+    }
+   ],
+   "duration_min": [
+    38,
+    77
+   ],
+   "note": "38 trains, each with its own journey time. Most end at Maradana, which is past Colombo Fort; the page lists Colombo Fort arrival for every row. Source: trainschedule.lk (an aggregator, not the operator), page read 2026-12-04 for Friday 2026-12-04; one day's list, no weekend or holiday variation stated"
+  },
+  {
+   "id": "rail-colombo-fort-kelaniya",
+   "mode": "rail",
+   "line": "Main Line",
+   "from": "colombo-fort",
+   "to": "kelaniya",
+   "departures": [
+    {
+     "at": "03:00",
+     "minutes": 13
+    },
+    {
+     "at": "04:00",
+     "minutes": 13
+    },
+    {
+     "at": "04:25",
+     "minutes": 13
+    },
+    {
+     "at": "05:00",
+     "minutes": 13
+    },
+    {
+     "at": "05:12",
+     "minutes": 13
+    },
+    {
+     "at": "05:35",
+     "minutes": 15
+    },
+    {
+     "at": "06:08",
+     "minutes": 17
+    },
+    {
+     "at": "07:05",
+     "minutes": 15
+    },
+    {
+     "at": "07:40",
+     "minutes": 16
+    },
+    {
+     "at": "08:05",
+     "minutes": 14
+    },
+    {
+     "at": "09:00",
+     "minutes": 15
+    },
+    {
+     "at": "09:35",
+     "minutes": 13
+    },
+    {
+     "at": "10:10",
+     "minutes": 15
+    },
+    {
+     "at": "11:15",
+     "minutes": 13
+    },
+    {
+     "at": "12:05",
+     "minutes": 14
+    },
+    {
+     "at": "12:50",
+     "minutes": 13
+    },
+    {
+     "at": "13:10",
+     "minutes": 13
+    },
+    {
+     "at": "13:25",
+     "minutes": 15
+    },
+    {
+     "at": "13:40",
+     "minutes": 39
+    },
+    {
+     "at": "14:00",
+     "minutes": 15
+    },
+    {
+     "at": "14:35",
+     "minutes": 15
+    },
+    {
+     "at": "14:50",
+     "minutes": 15
+    },
+    {
+     "at": "15:45",
+     "minutes": 15
+    },
+    {
+     "at": "16:10",
+     "minutes": 13
+    },
+    {
+     "at": "16:30",
+     "minutes": 13
+    },
+    {
+     "at": "16:45",
+     "minutes": 17
+    },
+    {
+     "at": "16:58",
+     "minutes": 15
+    },
+    {
+     "at": "17:00",
+     "minutes": 14
+    },
+    {
+     "at": "17:25",
+     "minutes": 15
+    },
+    {
+     "at": "17:35",
+     "minutes": 15
+    },
+    {
+     "at": "18:15",
+     "minutes": 15
+    },
+    {
+     "at": "18:20",
+     "minutes": 15
+    },
+    {
+     "at": "18:40",
+     "minutes": 15
+    },
+    {
+     "at": "19:05",
+     "minutes": 15
+    },
+    {
+     "at": "19:10",
+     "minutes": 15
+    },
+    {
+     "at": "19:55",
+     "minutes": 15
+    },
+    {
+     "at": "20:20",
+     "minutes": 13
+    },
+    {
+     "at": "20:45",
+     "minutes": 13
+    },
+    {
+     "at": "21:45",
+     "minutes": 13
+    },
+    {
+     "at": "23:00",
+     "minutes": 13
+    }
+   ],
+   "duration_min": [
+    13,
+    39
+   ],
+   "note": "40 trains, each with its own journey time (one express takes 39 minutes). Source: trainschedule.lk (an aggregator, not the operator), page read 2026-12-04 for Friday 2026-12-04; one day's list, no weekend or holiday variation stated"
   }
  ]
 }

@@ -154,3 +154,16 @@ def test_real_file_joins_negombo_to_kandy_through_colombo():
     kandy = next(s for s in transit_data["stations"] if s["id"] == "kandy-bus")
     found = transit.plan((negombo["lat"], negombo["lon"]), (kandy["lat"], kandy["lon"]), dt.datetime(2026, 12, 7, 9, 0, tzinfo=ZONE), False, 5, None, False)
     assert any(item["summary"]["transfers"] == 1 for item in found)
+
+
+def test_panadura_to_kelaniya_through_colombo_fort_uses_each_trains_own_minutes(data):
+    transit = ScheduledTransit(data, street)
+    panadura, kelaniya = (6.7124, 79.9046), (6.9611, 79.8945)
+    options = transit.plan(panadura, kelaniya, dt.datetime(2026, 12, 7, 9, 0, tzinfo=ZONE), False, 5, None, False)
+    assert {item["summary"]["transfers"] for item in options} == {0, 1}  # train then a drive, or two trains with a change
+    found = next(item for item in options if item["summary"]["transfers"] == 1)
+    rides = [leg for leg in found["legs"] if leg["mode"] == "rail"]
+    assert [ride["from"] for ride in rides] == ["Panadura", "Colombo Fort"]
+    assert [ride["to"] for ride in rides] == ["Colombo Fort", "Kelaniya"]
+    assert rides[0]["depart_at"].startswith("2026-12-07T09:03") and rides[0]["duration_s"] == 38 * 60  # the 09:03 express, 38 minutes
+    assert rides[1]["depart_at"] >= rides[0]["arrive_at"]

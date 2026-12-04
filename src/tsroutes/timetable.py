@@ -72,24 +72,29 @@ class ScheduledTransit:
         return paths
 
     @staticmethod
-    def _departures_on(service: dict, day: dt.datetime) -> list[dt.datetime]:
-        return [_clock(value, day) for value in service["departures"]]
+    def _departures_on(service: dict, day: dt.datetime) -> list[tuple[dt.datetime, int | None]]:
+        """Fixed departures on `day`, each with its own ride minutes when the file gives them (`{"at": "HH:MM", "minutes": N}`)."""
+        found = []
+        for value in service["departures"]:
+            clock, minutes = (value, None) if isinstance(value, str) else (value["at"], value.get("minutes"))
+            found.append((_clock(clock, day), minutes))
+        return found
 
-    def _depart_after(self, service: dict, ready: dt.datetime) -> tuple[dt.datetime, int] | None:
-        """The ride's departure when a traveller is ready at `ready`, and the wait for it in seconds."""
+    def _depart_after(self, service: dict, ready: dt.datetime) -> tuple[dt.datetime, int, int | None] | None:
+        """The ride's departure when a traveller is ready at `ready`, the wait for it in seconds, and that train's own minutes if known."""
         day = ready.replace(hour=0, minute=0, second=0, microsecond=0)
         for offset in (0, 1):
             base = day + dt.timedelta(days=offset)
             if service.get("departures"):
-                later = [slot for slot in self._departures_on(service, base) if slot >= ready]
+                later = [slot for slot in self._departures_on(service, base) if slot[0] >= ready]
                 if later:
-                    return later[0], int((later[0] - ready).total_seconds())
+                    return later[0][0], int((later[0][0] - ready).total_seconds()), later[0][1]
                 continue
             first, last = _clock(service["window"][0], base), _clock(service["window"][1], base)
             average_wait = dt.timedelta(minutes=sum(service["every_min"]) / 4)  # half the average headway
             depart = max(ready + average_wait, first)
             if depart <= last:
-                return depart, int((depart - ready).total_seconds())
+                return depart, int((depart - ready).total_seconds()), None
         return None
 
     def _access(self, a: tuple[float, float], b: tuple[float, float], metres: float) -> dict | None:
@@ -141,10 +146,10 @@ class ScheduledTransit:
             found = self._depart_after(service, ready)
             if found is None:
                 return None
-            depart, wait_s = found
+            depart, wait_s, own_minutes = found
             if not service.get("departures"):
                 estimated_wait += wait_s
-            ride_s = round(sum(service["duration_min"]) / 2 * 60)
+            ride_s = own_minutes * 60 if own_minutes else round(sum(service["duration_min"]) / 2 * 60)
             clock = depart + dt.timedelta(seconds=ride_s)
             legs.append(
                 {
