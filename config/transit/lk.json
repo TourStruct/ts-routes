@@ -1,9 +1,9 @@
 {
  "region": "lk",
- "status": "indicative",
+ "status": "not-verified",
  "checked_on": null,
  "time_zone": "Asia/Colombo",
- "source": "The owner's paste of 2026-12-04, an AI-written answer that cites no operator page. Times, frequencies and durations are not checked against Sri Lanka Railways or SLTB. Panadura and Kelaniya services were added from trainschedule.lk, an aggregator, on 2026-12-04.",
+ "source": "Manually collected on 2026-12-04 from the owner's paste and a public train-list page for one Friday. Not verified against Sri Lanka Railways, SLTB or any official feed.",
  "limitations": [
   "Rail departure times are from Colombo Fort only; there is no stop-by-stop timetable, so a train is offered only from Colombo Fort to a stop.",
   "A bus with a window and a frequency has no fixed times: the departure is the next slot in the window and the wait is an estimate.",

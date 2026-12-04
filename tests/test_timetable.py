@@ -34,7 +34,7 @@ def transit(data) -> ScheduledTransit:
 
 def test_shipped_file_is_consistent(data):
     ids = {station["id"] for station in data["stations"]}
-    assert data["status"] == "indicative"
+    assert data["status"] == "not-verified"
     untimed = [service["id"] for service in data["services"] if not (service.get("departures") or service.get("window"))]
     assert untimed == ["rail-colombo-fort-peradeniya"]  # the paste gives no clock time; the module never offers it
     for service in data["services"]:
