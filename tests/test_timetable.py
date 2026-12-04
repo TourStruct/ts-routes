@@ -106,3 +106,51 @@ def test_sri_lanka_end_to_end_through_the_api(data):
     assert answer["itineraries"], answer
     best = answer["itineraries"][0]
     assert best["mode_label"] == "transit" and "INDICATIVE_TIMETABLE" in best["caveats"]
+
+
+def _two_ride_data() -> dict:
+    stations = [
+        {"id": "a", "name": "A", "mode": "rail", "lat": 6.0, "lon": 80.0},
+        {"id": "h", "name": "Hub", "mode": "rail", "lat": 6.5, "lon": 80.0},
+        {"id": "b", "name": "B", "mode": "rail", "lat": 7.0, "lon": 80.0},
+    ]
+    services = [
+        {"id": "a-h", "mode": "rail", "line": "L1", "from": "a", "to": "h", "departures": ["08:00"], "duration_min": [60, 60]},
+        {"id": "h-b", "mode": "rail", "line": "L2", "from": "h", "to": "b", "departures": ["09:05", "09:30"], "duration_min": [30, 30]},
+    ]
+    return {"status": "indicative", "stations": stations, "services": services}
+
+
+def test_one_change_waits_for_a_connection_that_allows_the_transfer_time():
+    transit = ScheduledTransit(_two_ride_data(), street)
+    when = dt.datetime(2026, 12, 7, 7, 0, tzinfo=ZONE)
+    found = transit.plan((6.0, 80.0), (7.0, 80.0), when, False, 1, None, False)[0]
+    assert found["summary"]["transfers"] == 1
+    assert [leg["mode"] for leg in found["legs"]] == ["walk", "rail", "rail", "walk"]
+    assert found["legs"][1]["arrive_at"].startswith("2026-12-07T09:00")
+    assert found["legs"][2]["depart_at"].startswith("2026-12-07T09:30")  # 09:05 leaves inside the 10 minute change
+    assert "TRANSFER_TIME_ASSUMED" in found["summary"]["caveats"]
+    assert found["summary"]["wait_duration_s"] == 30 * 60
+
+
+def test_no_change_allowed_means_no_two_ride_trip():
+    transit = ScheduledTransit(_two_ride_data(), street)
+    with pytest.raises(ApiError):
+        transit.plan((6.0, 80.0), (7.0, 80.0), dt.datetime(2026, 12, 7, 7, 0, tzinfo=ZONE), False, 1, 0, False)
+
+
+def test_arrive_by_with_a_change():
+    transit = ScheduledTransit(_two_ride_data(), street)
+    when = dt.datetime(2026, 12, 7, 10, 30, tzinfo=ZONE)
+    found = transit.plan((6.0, 80.0), (7.0, 80.0), when, True, 1, None, False)[0]
+    assert found["summary"]["arrive_at"] <= when.isoformat(timespec="seconds")
+    assert found["summary"]["transfers"] == 1
+
+
+def test_real_file_joins_negombo_to_kandy_through_colombo():
+    transit_data = json.loads((ROOT / "config" / "transit" / "lk.json").read_text())
+    transit = ScheduledTransit(transit_data, street)
+    negombo = next(s for s in transit_data["stations"] if s["id"] == "negombo-bus")
+    kandy = next(s for s in transit_data["stations"] if s["id"] == "kandy-bus")
+    found = transit.plan((negombo["lat"], negombo["lon"]), (kandy["lat"], kandy["lon"]), dt.datetime(2026, 12, 7, 9, 0, tzinfo=ZONE), False, 5, None, False)
+    assert any(item["summary"]["transfers"] == 1 for item in found)
