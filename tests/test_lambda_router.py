@@ -38,7 +38,92 @@ def test_http_api_event_base_path_and_warm_ping(lambda_env):
     event = {"version": "2.0", "rawPath": "/prod/v1/coverage", "requestContext": {"http": {"method": "GET"}, "requestId": "req-2"}}
     response = lambda_handler.handler(event)
     assert response["statusCode"] == 200 and json.loads(response["body"])["regions"][0]["region"] == "ad"
-    assert lambda_handler.handler({"warm": True}) == {"warm": True}
+    warm = lambda_handler.handler({"warm": True})
+    assert warm["warm"] is True and warm["preload"]["done"] is True
+    assert warm["preload"]["loaded_mb"] == warm["preload"]["total_mb"] > 0
+    # Once the archive is loaded, the next ping reads nothing.
+    assert lambda_handler.handler({"warm": True})["preload"]["read_mb"] == 0
+
+
+def test_warm_ping_preload_can_be_switched_off(lambda_env, monkeypatch):
+    monkeypatch.setenv("TSROUTES_PRELOAD_SECONDS", "0")
+    preload = lambda_handler.handler({"warm": True})["preload"]
+    assert preload["read_mb"] == 0 and preload["loaded_mb"] == 0 and preload["done"] is False
+
+
+def test_preload_carries_on_where_it_stopped(tmp_path, monkeypatch):
+    from tsroutes import engine as engine_module
+
+    archive = tmp_path / "tiles.tar"
+    archive.write_bytes(b"x" * 10_000_000)
+    monkeypatch.setattr(engine_module, "PRELOAD_CHUNK_BYTES", 4_000_000)
+    engine = engine_module.Engine(archive)
+    clock = iter([0.0, 0.0, 99.0])  # start, one chunk fits in the budget, then time is up
+    monkeypatch.setattr(engine_module.time, "perf_counter", lambda: next(clock, 99.0))
+    first = engine.preload(1.0)
+    assert first["loaded_mb"] == 4.0 and first["done"] is False
+    monkeypatch.setattr(engine_module.time, "perf_counter", lambda: 0.0)
+    second = engine.preload(1.0)
+    assert second["done"] is True and second["loaded_mb"] == 10.0 and second["read_mb"] == 6.0
+
+
+def test_preload_without_an_archive_reads_nothing(tmp_path):
+    from tsroutes.engine import Engine
+
+    assert Engine(tmp_path / "missing.tar").preload(5.0) == {"done": False, "read_mb": 0, "total_mb": 0}
+
+
+class _FakeEngine:
+    def __init__(self, result):
+        self.result = result
+
+    def _get_actor(self):
+        return None
+
+    def preload(self, budget_s):
+        return dict(self.result)
+
+
+class _FakeApp:
+    def __init__(self, result):
+        self.engine = _FakeEngine(result)
+
+
+class _Context:
+    function_name = "tsroutes-cn"
+
+
+def _warm_handler(result):
+    sent = []
+    handler = lambda_handler.make_handler(lambda: _FakeApp(result), send_next_ping=lambda context, hop: sent.append((context.function_name, hop)))
+    return handler, sent
+
+
+def test_unfinished_preload_sends_the_next_ping_at_once():
+    handler, sent = _warm_handler({"done": False, "read_mb": 170.0, "loaded_mb": 170.0, "total_mb": 3768.5})
+    assert handler({"warm": True}, _Context())["preload"]["next_ping"] == 1
+    assert handler({"warm": True, "preload_hop": 4}, _Context())["preload"]["next_ping"] == 5
+    assert sent == [("tsroutes-cn", 1), ("tsroutes-cn", 5)]
+
+
+def test_no_next_ping_when_done_idle_off_or_at_the_hop_limit():
+    done, sent_done = _warm_handler({"done": True, "read_mb": 20.0, "loaded_mb": 3768.5, "total_mb": 3768.5})
+    done({"warm": True}, _Context())
+    idle, sent_idle = _warm_handler({"done": False, "read_mb": 0, "loaded_mb": 0, "total_mb": 3768.5})  # preload switched off
+    idle({"warm": True}, _Context())
+    busy, sent_busy = _warm_handler({"done": False, "read_mb": 170.0, "loaded_mb": 170.0, "total_mb": 3768.5})
+    busy({"warm": True, "preload_hop": lambda_handler.PRELOAD_MAX_HOPS}, _Context())
+    busy({"warm": True}, None)  # no Lambda context, as in a local run
+    assert sent_done == sent_idle == sent_busy == []
+
+
+def test_a_failed_next_ping_does_not_fail_the_warm_ping():
+    def refuse(context, hop):
+        raise RuntimeError("AccessDenied")
+
+    handler = lambda_handler.make_handler(lambda: _FakeApp({"done": False, "read_mb": 170.0, "loaded_mb": 170.0, "total_mb": 3768.5}), send_next_ping=refuse)
+    answer = handler({"warm": True}, _Context())
+    assert answer["warm"] is True and "next_ping" not in answer["preload"]
 
 
 def test_bad_json_body_is_a_400(lambda_env):

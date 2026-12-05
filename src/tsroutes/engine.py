@@ -75,11 +75,45 @@ def _map_error(exc: Exception) -> ApiError:
     return ApiError("INTERNAL_ERROR", "The routing engine rejected the request.", {"engine_reason": message[:200]})
 
 
+PRELOAD_CHUNK_BYTES = 16 * 1024 * 1024
+
+
 class Engine:
     def __init__(self, tiles_tar: Path):
         self._tiles_tar = Path(tiles_tar)
         self._actor = None
         self.engine_ms = 0.0
+        self._preload_offset = 0
+
+    def preload(self, budget_s: float) -> dict:
+        """Read the next part of the tile archive, for at most `budget_s` seconds.
+
+        Valhalla memory-maps the archive, so a tile is read from the deployment image the first
+        time a route touches it, which makes the first long route in a new copy slow. Reading the
+        archive ahead of time puts it in the page cache that the memory map shares. Each call
+        carries on where the last one stopped, so a few keep-warm pings load the whole archive.
+        """
+        if not self._tiles_tar.exists():
+            return {"done": False, "read_mb": 0, "total_mb": 0}
+        total = self._tiles_tar.stat().st_size
+        started = time.perf_counter()
+        read = 0
+        if self._preload_offset < total and budget_s > 0:
+            with open(self._tiles_tar, "rb", buffering=0) as handle:
+                handle.seek(self._preload_offset)
+                while self._preload_offset < total and time.perf_counter() - started < budget_s:
+                    chunk = handle.read(PRELOAD_CHUNK_BYTES)
+                    if not chunk:
+                        break
+                    self._preload_offset += len(chunk)
+                    read += len(chunk)
+        return {
+            "done": self._preload_offset >= total,
+            "read_mb": round(read / 1e6, 1),
+            "loaded_mb": round(self._preload_offset / 1e6, 1),
+            "total_mb": round(total / 1e6, 1),
+            "seconds": round(time.perf_counter() - started, 2),
+        }
 
     def _get_actor(self):
         if self._actor is None:

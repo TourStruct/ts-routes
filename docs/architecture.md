@@ -454,7 +454,7 @@ For comparison, an always-on design with separate routing servers costs about $8
 | Departure time | The engine is not given the time of day | Roads that are closed at certain hours are not handled |
 | Elevation | 30 m terrain model | Marked approximate |
 | Region size | 10 GB per function | Split large countries |
-| Cold start | The first request after a pause is slower | A free ping every 5 minutes keeps one copy warm |
+| Cold start | The first request after a pause is slower, and the first long route in a new copy reads its tiles from the image (measured 22 s for 1,560 km in China) | A ping every 5 minutes keeps one copy warm and reads 20 s more of the tile archive each time (`TSROUTES_PRELOAD_SECONDS`), sending the next ping at once until the archive is read (at most 60 in a row); once read, the same route took 0.4 s |
 | Busy moments | Each extra simultaneous request starts another copy, which starts cold | Acceptable for small apps; measure before a launch |
 | Cost per client | Estimated, not billed | Shown as an estimate, with the method on the console's Plans and prices page |
 | Admin console | One account, no two-factor sign-in | Lockout after 8 failed sign-ins; put it behind a VPN if you need more |

@@ -84,6 +84,20 @@ def test_region_table_and_keep_warm(image_dir):
     region(image_dir, keep_warm=False).resource_count_is("AWS::Events::Rule", 0)
 
 
+def test_keep_warm_may_invoke_only_its_own_function(image_dir):
+    def invoke_statements(template):
+        found = []
+        for policy in template.find_resources("AWS::IAM::Policy").values():
+            for statement in policy["Properties"]["PolicyDocument"]["Statement"]:
+                if statement["Action"] == "lambda:InvokeFunction":
+                    found.append(json.dumps(statement["Resource"]))
+        return found
+
+    statements = invoke_statements(region(image_dir))
+    assert len(statements) == 1 and ":function:tsroutes-ad" in statements[0] and "*" not in statements[0]
+    assert invoke_statements(region(image_dir, keep_warm=False)) == []
+
+
 
 def test_region_reserved_concurrency_is_optional(image_dir):
     function = next(iter(region(image_dir).find_resources("AWS::Lambda::Function").values()))

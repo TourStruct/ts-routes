@@ -107,6 +107,10 @@ class RegionStack(Stack):
         table.grant_read_write_data(function)
 
         if options.keep_warm:
+            # While a copy is still reading its tile archive, its ping sends the next ping to itself at once.
+            # Its own exact ARN, built from the name: referring to the function itself would be a cycle.
+            own_arn = self.format_arn(service="lambda", resource="function", resource_name=name, arn_format=ArnFormat.COLON_RESOURCE_NAME)
+            function.add_to_role_policy(iam.PolicyStatement(actions=["lambda:InvokeFunction"], resources=[own_arn]))
             events.Rule(
                 self,
                 "KeepWarm",

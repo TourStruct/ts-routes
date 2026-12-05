@@ -92,7 +92,7 @@ A backend that [uses the engine directly](docs/use-the-engine.md) enters at `lam
 
 | File | Owns |
 |---|---|
-| `infra/stacks.py` | `RegionStack` (one region function, its table, keep-warm) and `PlatformStack` (the public side). |
+| `infra/stacks.py` | `RegionStack` (one region function, its table, keep-warm) and `PlatformStack` (the public side). The keep-warm ping also preloads the tile archive (`Engine.preload` in `src/tsroutes/engine.py`). |
 | `infra/app.py` | The CDK app. The scripts run it with `-c region=<id>` or `-c platform=<ids>`. |
 | `infra/staging.py`, `infra/Dockerfile` | The files and image of a region function. |
 | `scripts/*.sh` | One script per task; `scripts/_common.sh` holds the shared helpers. |

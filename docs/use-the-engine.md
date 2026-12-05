@@ -246,7 +246,11 @@ which you can turn into client types.
 - **Time limit:** the function stops after 29 seconds. Give your SDK call a timeout of about 10 to 12
   seconds, and fall back instead of retrying more than once.
 - **Cold starts:** the first call after a quiet spell loads the map data and is slower. A ping every 5
-  minutes keeps one copy warm. Extra copies for calls at the same moment start cold.
+  minutes keeps one copy warm, and each ping also reads up to 20 seconds more of the region's tile
+  archive into memory, so after enough pings even the longest route in that copy is fast. A new copy
+  reads about 8 MB a second, so a large region (China, 3.8 GB) needs about 23 pings; until the archive
+  is read, each ping sends the next one at once, so that takes about 8 minutes, not 2 hours. Extra
+  copies for calls at the same moment start cold.
 - **Concurrency is shared.** All Lambda functions in one AWS account share one concurrency limit. To give
   the engine guaranteed copies and cap it, deploy with `scripts/deploy.sh <id> --reserved-concurrency N`.
   It costs nothing, but AWS refuses it when it would leave fewer than 10 unreserved. An account at the
