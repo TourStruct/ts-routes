@@ -254,3 +254,61 @@ def test_a_file_without_its_own_limit_keeps_fifteen_km():
     transit = ScheduledTransit(data, street)
     with pytest.raises(ApiError):
         transit.plan((5.8, 80.0), (7.0, 80.0), dt.datetime(2026, 12, 7, 7, 0, tzinfo=ZONE), False, 1, None, False)  # about 22 km from A
+
+
+# Japan: frequency-only Shinkansen, limited-express lines and highway buses.
+TOKYO_ZONE = dt.timezone(dt.timedelta(hours=9))
+
+
+@pytest.fixture(scope="module")
+def jp_data() -> dict:
+    return json.loads((ROOT / "config" / "transit" / "jp.json").read_text())
+
+
+def test_japan_file_is_consistent(jp_data):
+    ids = {station["id"] for station in jp_data["stations"]}
+    assert jp_data["status"] == "not-verified" and jp_data["time_zone"] == "Asia/Tokyo"
+    assert len(ids) == len(jp_data["stations"])
+    for station in jp_data["stations"]:
+        assert 24.0 < station["lat"] < 46.0 and 122.0 < station["lon"] < 146.0
+        assert station["osm"].startswith(("node/", "way/")) and station["position"] == "OpenStreetMap"
+    assert len({service["id"] for service in jp_data["services"]}) == len(jp_data["services"])
+    for service in jp_data["services"]:
+        assert service["from"] in ids and service["to"] in ids
+        assert not service["departures"] and service["window"] and service["both_ways"]
+        low, high = service["duration_min"]
+        assert 0 < low <= high
+        assert service["window"][0] < service["window"][1]
+
+
+def test_japan_tokyo_to_kyoto_is_one_shinkansen_ride(jp_data):
+    transit = ScheduledTransit(jp_data, street)
+    found = transit.plan(_cn_point(jp_data, "tokyo"), _cn_point(jp_data, "kyoto"), dt.datetime(2026, 12, 7, 8, 0, tzinfo=TOKYO_ZONE), False, 3, None, False)
+    best = found[0]
+    assert best["summary"]["transfers"] == 0
+    assert best["legs"][1]["line"] == "Tokaido Shinkansen"
+    for caveat in ("INDICATIVE_TIMETABLE", "TIMETABLE_UNVERIFIED", "WAIT_ESTIMATED"):
+        assert caveat in best["summary"]["caveats"]
+
+
+def test_japan_hiroshima_to_miyajimaguchi_and_kyoto_to_nara(jp_data):
+    transit = ScheduledTransit(jp_data, street)
+    when = dt.datetime(2026, 12, 7, 9, 0, tzinfo=TOKYO_ZONE)
+    miyajima = transit.plan(_cn_point(jp_data, "hiroshima"), _cn_point(jp_data, "miyajimaguchi"), when, False, 1, 0, False)
+    assert miyajima[0]["legs"][1]["line"] == "JR Sanyo Line"
+    nara = transit.plan(_cn_point(jp_data, "kyoto"), _cn_point(jp_data, "nara"), when, False, 3, 0, False)
+    assert {item["legs"][1]["line"] for item in nara} >= {"JR Nara Line"}
+
+
+def test_japan_tokyo_to_takayama_changes_once_at_nagoya(jp_data):
+    transit = ScheduledTransit(jp_data, street)
+    found = transit.plan(_cn_point(jp_data, "tokyo"), _cn_point(jp_data, "takayama"), dt.datetime(2026, 12, 7, 7, 30, tzinfo=TOKYO_ZONE), False, 3, None, False)
+    assert found[0]["summary"]["transfers"] == 1
+    assert "TRANSFER_TIME_ASSUMED" in found[0]["summary"]["caveats"]
+
+
+def test_japan_shirakawago_is_a_bus_and_rolls_to_the_next_morning(jp_data):
+    transit = ScheduledTransit(jp_data, street)
+    found = transit.plan(_cn_point(jp_data, "takayama"), _cn_point(jp_data, "shirakawago-bus"), dt.datetime(2026, 12, 7, 19, 0, tzinfo=TOKYO_ZONE), False, 1, 0, False)
+    assert found[0]["legs"][1]["mode"] == "bus"
+    assert found[0]["legs"][1]["depart_at"].startswith("2026-12-08T08:")

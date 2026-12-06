@@ -1,0 +1,1973 @@
+{
+  "region": "jp",
+  "status": "not-verified",
+  "checked_on": null,
+  "time_zone": "Asia/Tokyo",
+  "source": "Station positions from the OpenStreetMap places of the jp build on 2026-12-06. Services written on 2026-12-06 as approximate frequencies and journey-time ranges for the Shinkansen, the main JR and private limited-express lines to the catalog's day-trip towns, and highway buses where there is no rail; frequency only, as for China. Two figures were checked on operator pages on 2026-12-06 (Odakyu Romancecar Shinjuku-Hakone-Yumoto about 80 minutes; highway bus Shinjuku-Kawaguchiko about 1 h 45 min, highway-buses.jp); the rest were not fetched from any operator timetable and are not verified.",
+  "limitations": [
+    "Shinkansen between about 30 large-city stations, the main JR and private limited-express lines to Nikko, Kawaguchiko, Hakone, Kamakura, Nara, Takayama, Matsumoto and Miyajimaguchi, the Kyoto-Osaka-Kobe and airport lines, and highway buses to Kawaguchiko, Shirakawa-go, Kanazawa and Takayama: no other trains, subways, city buses or ferries (the Miyajima ferry is not in the file).",
+    "No fixed departure times: each service has a window, an interval and a journey-time range, so the departure is the next slot in the window and the wait is an estimate.",
+    "Window, interval and journey times are approximate, not from the operator's timetable; trains of different types (for example Nozomi, Hikari and Kodama) stop at different stations and take different times, and some services run only on certain days.",
+    "At most one change, at a listed station. A trip between two places with no listed line or common station is not offered.",
+    "Highway buses and limited expresses often need a reserved seat and can sell out; the file knows nothing of seat availability or fares.",
+    "A station is offered up to 15 km away; beyond 1.5 km the way to the station is a drive."
+  ],
+  "stations": [
+    {
+      "id": "tokyo",
+      "name": "Tokyo (東京駅)",
+      "mode": "rail",
+      "lat": 35.6811412,
+      "lon": 139.7674549,
+      "osm": "node/11329319854",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shinagawa",
+      "name": "Shinagawa (品川駅)",
+      "mode": "rail",
+      "lat": 35.6286688,
+      "lon": 139.7391673,
+      "osm": "node/4011643454",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shin-yokohama",
+      "name": "Shin-Yokohama (新横浜駅)",
+      "mode": "rail",
+      "lat": 35.5072282,
+      "lon": 139.6174221,
+      "osm": "node/11329681981",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "odawara",
+      "name": "Odawara (小田原駅)",
+      "mode": "rail",
+      "lat": 35.2561819,
+      "lon": 139.1552509,
+      "osm": "node/4011607036",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nagoya",
+      "name": "Nagoya (名古屋駅)",
+      "mode": "rail",
+      "lat": 35.1707285,
+      "lon": 136.8818431,
+      "osm": "node/4919810141",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kyoto",
+      "name": "Kyoto (京都駅)",
+      "mode": "rail",
+      "lat": 34.9853497,
+      "lon": 135.758766,
+      "osm": "node/267316272",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shin-osaka",
+      "name": "Shin-Osaka (新大阪駅)",
+      "mode": "rail",
+      "lat": 34.7335385,
+      "lon": 135.5001888,
+      "osm": "node/3626952971",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "osaka",
+      "name": "Osaka (Umeda) (大阪駅)",
+      "mode": "rail",
+      "lat": 34.7022133,
+      "lon": 135.4955732,
+      "osm": "node/346685291",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "osaka-namba",
+      "name": "Osaka-Namba (Kintetsu) (大阪難波駅)",
+      "mode": "rail",
+      "lat": 34.6671813,
+      "lon": 135.4977756,
+      "osm": "node/6631008279",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "sannomiya",
+      "name": "Sannomiya (Kobe) (三ノ宮駅)",
+      "mode": "rail",
+      "lat": 34.6945647,
+      "lon": 135.195217,
+      "osm": "node/4044964917",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shin-kobe",
+      "name": "Shin-Kobe (新神戸駅)",
+      "mode": "rail",
+      "lat": 34.7064884,
+      "lon": 135.1956157,
+      "osm": "node/5214360254",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "okayama",
+      "name": "Okayama (岡山駅)",
+      "mode": "rail",
+      "lat": 34.6667504,
+      "lon": 133.9182664,
+      "osm": "node/3667643459",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "hiroshima",
+      "name": "Hiroshima (広島駅)",
+      "mode": "rail",
+      "lat": 34.3973947,
+      "lon": 132.4758369,
+      "osm": "node/8058980077",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "miyajimaguchi",
+      "name": "Miyajimaguchi (宮島口駅)",
+      "mode": "rail",
+      "lat": 34.3123127,
+      "lon": 132.3029382,
+      "osm": "node/6063546665",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "hakata",
+      "name": "Hakata (Fukuoka) (博多駅)",
+      "mode": "rail",
+      "lat": 33.5899996,
+      "lon": 130.4210055,
+      "osm": "node/13365956443",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kumamoto",
+      "name": "Kumamoto (熊本駅)",
+      "mode": "rail",
+      "lat": 32.7904121,
+      "lon": 130.6886217,
+      "osm": "node/12501680993",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kagoshima-chuo",
+      "name": "Kagoshima-Chuo (鹿児島中央駅)",
+      "mode": "rail",
+      "lat": 31.5837134,
+      "lon": 130.5417909,
+      "osm": "node/5603040079",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "ueno",
+      "name": "Ueno (上野駅)",
+      "mode": "rail",
+      "lat": 35.7134128,
+      "lon": 139.7765418,
+      "osm": "node/236578444",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "omiya",
+      "name": "Omiya (大宮駅)",
+      "mode": "rail",
+      "lat": 35.9063773,
+      "lon": 139.6243335,
+      "osm": "node/264211486",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "utsunomiya",
+      "name": "Utsunomiya (宇都宮駅)",
+      "mode": "rail",
+      "lat": 36.5591594,
+      "lon": 139.8985076,
+      "osm": "node/8173024298",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nikko",
+      "name": "Nikko (JR) (日光駅)",
+      "mode": "rail",
+      "lat": 36.7471805,
+      "lon": 139.6219414,
+      "osm": "node/3730128017",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "asakusa",
+      "name": "Asakusa (Tobu) (浅草駅)",
+      "mode": "rail",
+      "lat": 35.7119514,
+      "lon": 139.7983683,
+      "osm": "node/3666779220",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tobu-nikko",
+      "name": "Tobu-Nikko (東武日光駅)",
+      "mode": "rail",
+      "lat": 36.7478743,
+      "lon": 139.6194559,
+      "osm": "node/3721641451",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "sendai",
+      "name": "Sendai (仙台駅)",
+      "mode": "rail",
+      "lat": 38.2603516,
+      "lon": 140.8823921,
+      "osm": "node/3570916502",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "morioka",
+      "name": "Morioka (盛岡駅)",
+      "mode": "rail",
+      "lat": 39.7014998,
+      "lon": 141.1365544,
+      "osm": "node/11522007330",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shin-aomori",
+      "name": "Shin-Aomori (新青森駅)",
+      "mode": "rail",
+      "lat": 40.8274978,
+      "lon": 140.6933798,
+      "osm": "node/11044604585",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "takasaki",
+      "name": "Takasaki (高崎駅)",
+      "mode": "rail",
+      "lat": 36.3223662,
+      "lon": 139.0125458,
+      "osm": "node/3402288118",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "niigata",
+      "name": "Niigata (新潟駅)",
+      "mode": "rail",
+      "lat": 37.9122444,
+      "lon": 139.0613294,
+      "osm": "node/4087367885",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "karuizawa",
+      "name": "Karuizawa (軽井沢駅)",
+      "mode": "rail",
+      "lat": 36.3425512,
+      "lon": 138.6351092,
+      "osm": "node/2620998956",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nagano",
+      "name": "Nagano (長野駅)",
+      "mode": "rail",
+      "lat": 36.6431239,
+      "lon": 138.1885153,
+      "osm": "node/3647437877",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "toyama",
+      "name": "Toyama (富山駅)",
+      "mode": "rail",
+      "lat": 36.7014249,
+      "lon": 137.2133577,
+      "osm": "node/3977968053",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kanazawa",
+      "name": "Kanazawa (金沢駅)",
+      "mode": "rail",
+      "lat": 36.5780499,
+      "lon": 136.6480247,
+      "osm": "node/3977645705",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tsuruga",
+      "name": "Tsuruga (敦賀駅)",
+      "mode": "rail",
+      "lat": 35.644899,
+      "lon": 136.0763837,
+      "osm": "node/4394654074",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shinjuku",
+      "name": "Shinjuku (新宿駅)",
+      "mode": "rail",
+      "lat": 35.6896806,
+      "lon": 139.7003483,
+      "osm": "way/116596178",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "otsuki",
+      "name": "Otsuki (大月駅)",
+      "mode": "rail",
+      "lat": 35.6129342,
+      "lon": 138.942183,
+      "osm": "node/3730397974",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kawaguchiko",
+      "name": "Kawaguchiko (河口湖駅)",
+      "mode": "rail",
+      "lat": 35.4985288,
+      "lon": 138.7686416,
+      "osm": "node/1142046045",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "matsumoto",
+      "name": "Matsumoto (松本駅)",
+      "mode": "rail",
+      "lat": 36.2307332,
+      "lon": 137.9644409,
+      "osm": "node/6036834287",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "takayama",
+      "name": "Takayama (高山駅)",
+      "mode": "rail",
+      "lat": 36.141126,
+      "lon": 137.2512848,
+      "osm": "node/265830186",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nara",
+      "name": "Nara (JR) (奈良駅)",
+      "mode": "rail",
+      "lat": 34.6808117,
+      "lon": 135.8189414,
+      "osm": "node/267336809",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kintetsu-nara",
+      "name": "Kintetsu-Nara (近鉄奈良駅)",
+      "mode": "rail",
+      "lat": 34.6841376,
+      "lon": 135.8285414,
+      "osm": "node/4452353501",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kamakura",
+      "name": "Kamakura (鎌倉駅)",
+      "mode": "rail",
+      "lat": 35.3191831,
+      "lon": 139.5504271,
+      "osm": "node/506122717",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "hakone-yumoto",
+      "name": "Hakone-Yumoto (箱根湯本駅)",
+      "mode": "rail",
+      "lat": 35.2333709,
+      "lon": 139.1036639,
+      "osm": "node/2440021673",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kansai-airport",
+      "name": "Kansai Airport (関西空港駅)",
+      "mode": "rail",
+      "lat": 34.4357969,
+      "lon": 135.2435406,
+      "osm": "node/12149865448",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "narita-airport-t1",
+      "name": "Narita Airport Terminal 1 (成田空港駅)",
+      "mode": "rail",
+      "lat": 35.7650987,
+      "lon": 140.3859428,
+      "osm": "node/7858255370",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "busta-shinjuku",
+      "name": "Busta Shinjuku (bus terminal) (バスタ新宿)",
+      "mode": "bus",
+      "lat": 35.6884597,
+      "lon": 139.7008025,
+      "osm": "way/137189956",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shirakawago-bus",
+      "name": "Shirakawa-go bus terminal (白川郷バスターミナル)",
+      "mode": "bus",
+      "lat": 36.2619998,
+      "lon": 136.9068816,
+      "osm": "node/13830174871",
+      "position": "OpenStreetMap"
+    }
+  ],
+  "services": [
+    {
+      "id": "rail-tokyo-shin-yokohama",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "tokyo",
+      "to": "shin-yokohama",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        17,
+        20
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 17-20 minutes."
+    },
+    {
+      "id": "rail-tokyo-odawara",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "tokyo",
+      "to": "odawara",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        35,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-30 minutes between 06:00 and 21:30, about 35-60 minutes."
+    },
+    {
+      "id": "rail-tokyo-nagoya",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "tokyo",
+      "to": "nagoya",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        95,
+        120
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 95-120 minutes."
+    },
+    {
+      "id": "rail-tokyo-kyoto",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "tokyo",
+      "to": "kyoto",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        130,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 130-160 minutes."
+    },
+    {
+      "id": "rail-tokyo-shin-osaka",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "tokyo",
+      "to": "shin-osaka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        145,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 145-180 minutes."
+    },
+    {
+      "id": "rail-shinagawa-kyoto",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "shinagawa",
+      "to": "kyoto",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        125,
+        155
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 125-155 minutes."
+    },
+    {
+      "id": "rail-shinagawa-shin-osaka",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "shinagawa",
+      "to": "shin-osaka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        140,
+        175
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 140-175 minutes."
+    },
+    {
+      "id": "rail-shin-yokohama-kyoto",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "shin-yokohama",
+      "to": "kyoto",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        115,
+        145
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 115-145 minutes."
+    },
+    {
+      "id": "rail-shin-yokohama-shin-osaka",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "shin-yokohama",
+      "to": "shin-osaka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        130,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 130-160 minutes."
+    },
+    {
+      "id": "rail-nagoya-kyoto",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "nagoya",
+      "to": "kyoto",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        35,
+        50
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 35-50 minutes."
+    },
+    {
+      "id": "rail-nagoya-shin-osaka",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "nagoya",
+      "to": "shin-osaka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        70
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 50-70 minutes."
+    },
+    {
+      "id": "rail-kyoto-shin-osaka",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen",
+      "from": "kyoto",
+      "to": "shin-osaka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        13,
+        25
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 13-25 minutes."
+    },
+    {
+      "id": "rail-shin-osaka-shin-kobe",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "shin-osaka",
+      "to": "shin-kobe",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        10,
+        15
+      ],
+      "departures": null,
+      "duration_min": [
+        13,
+        20
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-15 minutes between 06:00 and 21:30, about 13-20 minutes."
+    },
+    {
+      "id": "rail-shin-osaka-okayama",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "shin-osaka",
+      "to": "okayama",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        45,
+        65
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 21:30, about 45-65 minutes."
+    },
+    {
+      "id": "rail-shin-osaka-hiroshima",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "shin-osaka",
+      "to": "hiroshima",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        85,
+        110
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 21:30, about 85-110 minutes."
+    },
+    {
+      "id": "rail-shin-osaka-hakata",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "shin-osaka",
+      "to": "hakata",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 21:30, about 150-180 minutes."
+    },
+    {
+      "id": "rail-kyoto-hiroshima",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "kyoto",
+      "to": "hiroshima",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        100,
+        125
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-30 minutes between 06:00 and 21:30, about 100-125 minutes."
+    },
+    {
+      "id": "rail-okayama-hiroshima",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "okayama",
+      "to": "hiroshima",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        35,
+        50
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 21:30, about 35-50 minutes."
+    },
+    {
+      "id": "rail-hiroshima-hakata",
+      "mode": "rail",
+      "line": "Sanyo Shinkansen",
+      "from": "hiroshima",
+      "to": "hakata",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        75
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 21:30, about 60-75 minutes."
+    },
+    {
+      "id": "rail-tokyo-hiroshima",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen / Sanyo Shinkansen",
+      "from": "tokyo",
+      "to": "hiroshima",
+      "window": [
+        "06:00",
+        "19:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        230,
+        260
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 19:30, about 230-260 minutes."
+    },
+    {
+      "id": "rail-tokyo-hakata",
+      "mode": "rail",
+      "line": "Tokaido Shinkansen / Sanyo Shinkansen",
+      "from": "tokyo",
+      "to": "hakata",
+      "window": [
+        "06:00",
+        "17:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        300,
+        330
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 17:30, about 300-330 minutes."
+    },
+    {
+      "id": "rail-hakata-kumamoto",
+      "mode": "rail",
+      "line": "Kyushu Shinkansen",
+      "from": "hakata",
+      "to": "kumamoto",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        33,
+        50
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 21:30, about 33-50 minutes."
+    },
+    {
+      "id": "rail-hakata-kagoshima-chuo",
+      "mode": "rail",
+      "line": "Kyushu Shinkansen",
+      "from": "hakata",
+      "to": "kagoshima-chuo",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        80,
+        110
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 21:30, about 80-110 minutes."
+    },
+    {
+      "id": "rail-kumamoto-kagoshima-chuo",
+      "mode": "rail",
+      "line": "Kyushu Shinkansen",
+      "from": "kumamoto",
+      "to": "kagoshima-chuo",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        45,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 21:30, about 45-60 minutes."
+    },
+    {
+      "id": "rail-tokyo-ueno",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "tokyo",
+      "to": "ueno",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        5,
+        7
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 5-7 minutes."
+    },
+    {
+      "id": "rail-tokyo-omiya",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "tokyo",
+      "to": "omiya",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        25,
+        30
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 5-10 minutes between 06:00 and 21:30, about 25-30 minutes."
+    },
+    {
+      "id": "rail-tokyo-utsunomiya",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "tokyo",
+      "to": "utsunomiya",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        48,
+        55
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-30 minutes between 06:00 and 21:30, about 48-55 minutes."
+    },
+    {
+      "id": "rail-tokyo-sendai",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "tokyo",
+      "to": "sendai",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        90,
+        120
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 21:30, about 90-120 minutes."
+    },
+    {
+      "id": "rail-tokyo-morioka",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "tokyo",
+      "to": "morioka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        130,
+        190
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-40 minutes between 06:00 and 21:30, about 130-190 minutes."
+    },
+    {
+      "id": "rail-tokyo-shin-aomori",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "tokyo",
+      "to": "shin-aomori",
+      "window": [
+        "06:30",
+        "19:30"
+      ],
+      "every_min": [
+        40,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        180,
+        210
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-60 minutes between 06:30 and 19:30, about 180-210 minutes."
+    },
+    {
+      "id": "rail-sendai-morioka",
+      "mode": "rail",
+      "line": "Tohoku Shinkansen",
+      "from": "sendai",
+      "to": "morioka",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        40,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 21:30, about 40-60 minutes."
+    },
+    {
+      "id": "rail-tokyo-takasaki",
+      "mode": "rail",
+      "line": "Joetsu Shinkansen / Hokuriku Shinkansen",
+      "from": "tokyo",
+      "to": "takasaki",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 21:30, about 50-60 minutes."
+    },
+    {
+      "id": "rail-tokyo-niigata",
+      "mode": "rail",
+      "line": "Joetsu Shinkansen",
+      "from": "tokyo",
+      "to": "niigata",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        100,
+        140
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 21:30, about 100-140 minutes."
+    },
+    {
+      "id": "rail-tokyo-karuizawa",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "tokyo",
+      "to": "karuizawa",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        75
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-40 minutes between 06:00 and 21:30, about 60-75 minutes."
+    },
+    {
+      "id": "rail-tokyo-nagano",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "tokyo",
+      "to": "nagano",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        80,
+        110
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-30 minutes between 06:00 and 21:30, about 80-110 minutes."
+    },
+    {
+      "id": "rail-tokyo-toyama",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "tokyo",
+      "to": "toyama",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        130,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 21:30, about 130-160 minutes."
+    },
+    {
+      "id": "rail-tokyo-kanazawa",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "tokyo",
+      "to": "kanazawa",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        190
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 21:30, about 150-190 minutes."
+    },
+    {
+      "id": "rail-nagano-kanazawa",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "nagano",
+      "to": "kanazawa",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        65,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 21:30, about 65-90 minutes."
+    },
+    {
+      "id": "rail-toyama-kanazawa",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "toyama",
+      "to": "kanazawa",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        20,
+        25
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 21:30, about 20-25 minutes."
+    },
+    {
+      "id": "rail-kanazawa-tsuruga",
+      "mode": "rail",
+      "line": "Hokuriku Shinkansen",
+      "from": "kanazawa",
+      "to": "tsuruga",
+      "window": [
+        "06:00",
+        "21:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        45,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 21:30, about 45-60 minutes."
+    },
+    {
+      "id": "rail-tsuruga-kyoto",
+      "mode": "rail",
+      "line": "Limited express Thunderbird",
+      "from": "tsuruga",
+      "to": "kyoto",
+      "window": [
+        "06:00",
+        "21:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 06:00 and 21:00, about 50-60 minutes."
+    },
+    {
+      "id": "rail-tsuruga-osaka",
+      "mode": "rail",
+      "line": "Limited express Thunderbird",
+      "from": "tsuruga",
+      "to": "osaka",
+      "window": [
+        "06:00",
+        "21:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        75,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 06:00 and 21:00, about 75-90 minutes."
+    },
+    {
+      "id": "rail-asakusa-tobu-nikko",
+      "mode": "rail",
+      "line": "Tobu limited express (Spacia)",
+      "from": "asakusa",
+      "to": "tobu-nikko",
+      "window": [
+        "07:00",
+        "18:00"
+      ],
+      "every_min": [
+        60,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        105,
+        125
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 60-90 minutes between 07:00 and 18:00, about 105-125 minutes."
+    },
+    {
+      "id": "rail-utsunomiya-nikko",
+      "mode": "rail",
+      "line": "JR Nikko Line",
+      "from": "utsunomiya",
+      "to": "nikko",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        40,
+        50
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 06:00 and 22:00, about 40-50 minutes."
+    },
+    {
+      "id": "rail-shinjuku-otsuki",
+      "mode": "rail",
+      "line": "JR Chuo Line (limited express Kaiji / Azusa)",
+      "from": "shinjuku",
+      "to": "otsuki",
+      "window": [
+        "07:00",
+        "22:00"
+      ],
+      "every_min": [
+        30,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        75
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-30 minutes between 07:00 and 22:00, about 60-75 minutes."
+    },
+    {
+      "id": "rail-otsuki-kawaguchiko",
+      "mode": "rail",
+      "line": "Fujikyu Railway",
+      "from": "otsuki",
+      "to": "kawaguchiko",
+      "window": [
+        "06:30",
+        "21:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        45,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 06:30 and 21:00, about 45-60 minutes."
+    },
+    {
+      "id": "rail-shinjuku-matsumoto",
+      "mode": "rail",
+      "line": "JR Chuo Line (limited express Azusa)",
+      "from": "shinjuku",
+      "to": "matsumoto",
+      "window": [
+        "07:00",
+        "21:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        155,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 07:00 and 21:00, about 155-180 minutes."
+    },
+    {
+      "id": "rail-nagoya-matsumoto",
+      "mode": "rail",
+      "line": "JR Chuo Line (limited express Shinano)",
+      "from": "nagoya",
+      "to": "matsumoto",
+      "window": [
+        "07:00",
+        "20:00"
+      ],
+      "every_min": [
+        60,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        135
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 60-60 minutes between 07:00 and 20:00, about 120-135 minutes."
+    },
+    {
+      "id": "rail-nagoya-takayama",
+      "mode": "rail",
+      "line": "JR Takayama Line (limited express Hida)",
+      "from": "nagoya",
+      "to": "takayama",
+      "window": [
+        "07:30",
+        "18:00"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        135,
+        165
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 60-120 minutes between 07:30 and 18:00, about 135-165 minutes."
+    },
+    {
+      "id": "rail-kyoto-nara",
+      "mode": "rail",
+      "line": "JR Nara Line",
+      "from": "kyoto",
+      "to": "nara",
+      "window": [
+        "05:30",
+        "23:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        45,
+        75
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 15-30 minutes between 05:30 and 23:00, about 45-75 minutes."
+    },
+    {
+      "id": "rail-kyoto-kintetsu-nara",
+      "mode": "rail",
+      "line": "Kintetsu Kyoto Line",
+      "from": "kyoto",
+      "to": "kintetsu-nara",
+      "window": [
+        "05:30",
+        "23:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        35,
+        50
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 15-30 minutes between 05:30 and 23:00, about 35-50 minutes."
+    },
+    {
+      "id": "rail-osaka-nara",
+      "mode": "rail",
+      "line": "JR Yamatoji Line",
+      "from": "osaka",
+      "to": "nara",
+      "window": [
+        "05:30",
+        "23:00"
+      ],
+      "every_min": [
+        15,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        55
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 15-20 minutes between 05:30 and 23:00, about 50-55 minutes."
+    },
+    {
+      "id": "rail-osaka-namba-kintetsu-nara",
+      "mode": "rail",
+      "line": "Kintetsu Nara Line",
+      "from": "osaka-namba",
+      "to": "kintetsu-nara",
+      "window": [
+        "05:30",
+        "23:30"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        35,
+        45
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-20 minutes between 05:30 and 23:30, about 35-45 minutes."
+    },
+    {
+      "id": "rail-hiroshima-miyajimaguchi",
+      "mode": "rail",
+      "line": "JR Sanyo Line",
+      "from": "hiroshima",
+      "to": "miyajimaguchi",
+      "window": [
+        "05:30",
+        "23:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        25,
+        30
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-20 minutes between 05:30 and 23:00, about 25-30 minutes."
+    },
+    {
+      "id": "rail-tokyo-kamakura",
+      "mode": "rail",
+      "line": "JR Yokosuka Line",
+      "from": "tokyo",
+      "to": "kamakura",
+      "window": [
+        "05:00",
+        "23:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        55,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-20 minutes between 05:00 and 23:00, about 55-60 minutes."
+    },
+    {
+      "id": "rail-shinjuku-kamakura",
+      "mode": "rail",
+      "line": "JR Shonan-Shinjuku Line",
+      "from": "shinjuku",
+      "to": "kamakura",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        30,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        55,
+        65
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-30 minutes between 06:00 and 22:00, about 55-65 minutes."
+    },
+    {
+      "id": "rail-kyoto-osaka",
+      "mode": "rail",
+      "line": "JR Kyoto Line (special rapid)",
+      "from": "kyoto",
+      "to": "osaka",
+      "window": [
+        "05:30",
+        "23:30"
+      ],
+      "every_min": [
+        10,
+        15
+      ],
+      "departures": null,
+      "duration_min": [
+        28,
+        35
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-15 minutes between 05:30 and 23:30, about 28-35 minutes."
+    },
+    {
+      "id": "rail-osaka-sannomiya",
+      "mode": "rail",
+      "line": "JR Kobe Line (special rapid)",
+      "from": "osaka",
+      "to": "sannomiya",
+      "window": [
+        "05:30",
+        "23:30"
+      ],
+      "every_min": [
+        10,
+        15
+      ],
+      "departures": null,
+      "duration_min": [
+        20,
+        25
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-15 minutes between 05:30 and 23:30, about 20-25 minutes."
+    },
+    {
+      "id": "rail-kyoto-sannomiya",
+      "mode": "rail",
+      "line": "JR Kyoto / Kobe Line (special rapid)",
+      "from": "kyoto",
+      "to": "sannomiya",
+      "window": [
+        "05:30",
+        "23:00"
+      ],
+      "every_min": [
+        10,
+        15
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-15 minutes between 05:30 and 23:00, about 50-60 minutes."
+    },
+    {
+      "id": "rail-shin-osaka-osaka",
+      "mode": "rail",
+      "line": "JR Kyoto Line",
+      "from": "shin-osaka",
+      "to": "osaka",
+      "window": [
+        "05:00",
+        "24:00"
+      ],
+      "every_min": [
+        5,
+        10
+      ],
+      "departures": null,
+      "duration_min": [
+        4,
+        6
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 5-10 minutes between 05:00 and 24:00, about 4-6 minutes."
+    },
+    {
+      "id": "rail-shinjuku-hakone-yumoto",
+      "mode": "rail",
+      "line": "Odakyu limited express Romancecar",
+      "from": "shinjuku",
+      "to": "hakone-yumoto",
+      "window": [
+        "07:00",
+        "18:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        75,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 07:00 and 18:00, about 75-90 minutes."
+    },
+    {
+      "id": "rail-odawara-hakone-yumoto",
+      "mode": "rail",
+      "line": "Hakone Tozan / Odakyu",
+      "from": "odawara",
+      "to": "hakone-yumoto",
+      "window": [
+        "06:00",
+        "23:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        15,
+        17
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-20 minutes between 06:00 and 23:00, about 15-17 minutes."
+    },
+    {
+      "id": "rail-kansai-airport-kyoto",
+      "mode": "rail",
+      "line": "JR limited express Haruka",
+      "from": "kansai-airport",
+      "to": "kyoto",
+      "window": [
+        "06:30",
+        "22:30"
+      ],
+      "every_min": [
+        30,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        75,
+        85
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-30 minutes between 06:30 and 22:30, about 75-85 minutes."
+    },
+    {
+      "id": "rail-kansai-airport-shin-osaka",
+      "mode": "rail",
+      "line": "JR limited express Haruka",
+      "from": "kansai-airport",
+      "to": "shin-osaka",
+      "window": [
+        "06:30",
+        "22:30"
+      ],
+      "every_min": [
+        30,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        55
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-30 minutes between 06:30 and 22:30, about 50-55 minutes."
+    },
+    {
+      "id": "rail-narita-airport-t1-tokyo",
+      "mode": "rail",
+      "line": "JR Narita Express",
+      "from": "narita-airport-t1",
+      "to": "tokyo",
+      "window": [
+        "07:30",
+        "21:45"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 30-60 minutes between 07:30 and 21:45, about 50-60 minutes."
+    },
+    {
+      "id": "bus-busta-shinjuku-kawaguchiko",
+      "mode": "bus",
+      "line": "Highway bus Shinjuku–Kawaguchiko",
+      "from": "busta-shinjuku",
+      "to": "kawaguchiko",
+      "window": [
+        "07:00",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        105,
+        140
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 30-60 minutes between 07:00 and 20:00, about 105-140 minutes."
+    },
+    {
+      "id": "bus-takayama-shirakawago-bus",
+      "mode": "bus",
+      "line": "Nohi Bus highway bus",
+      "from": "takayama",
+      "to": "shirakawago-bus",
+      "window": [
+        "08:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        50,
+        55
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 60-120 minutes between 08:00 and 17:30, about 50-55 minutes."
+    },
+    {
+      "id": "bus-shirakawago-bus-kanazawa",
+      "mode": "bus",
+      "line": "Nohi Bus / Hokutetsu highway bus",
+      "from": "shirakawago-bus",
+      "to": "kanazawa",
+      "window": [
+        "08:30",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        75,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 60-120 minutes between 08:30 and 17:30, about 75-90 minutes."
+    },
+    {
+      "id": "bus-takayama-kanazawa",
+      "mode": "bus",
+      "line": "Nohi Bus / Hokutetsu highway bus (via Shirakawa-go)",
+      "from": "takayama",
+      "to": "kanazawa",
+      "window": [
+        "08:00",
+        "16:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        135,
+        150
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 60-120 minutes between 08:00 and 16:30, about 135-150 minutes."
+    },
+    {
+      "id": "bus-matsumoto-takayama",
+      "mode": "bus",
+      "line": "Alpico / Nohi Bus highway bus",
+      "from": "matsumoto",
+      "to": "takayama",
+      "window": [
+        "07:30",
+        "16:30"
+      ],
+      "every_min": [
+        120,
+        180
+      ],
+      "departures": null,
+      "duration_min": [
+        140,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 120-180 minutes between 07:30 and 16:30, about 140-160 minutes."
+    }
+  ]
+}
