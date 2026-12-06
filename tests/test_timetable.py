@@ -312,3 +312,57 @@ def test_japan_shirakawago_is_a_bus_and_rolls_to_the_next_morning(jp_data):
     found = transit.plan(_cn_point(jp_data, "takayama"), _cn_point(jp_data, "shirakawago-bus"), dt.datetime(2026, 12, 7, 19, 0, tzinfo=TOKYO_ZONE), False, 1, 0, False)
     assert found[0]["legs"][1]["mode"] == "bus"
     assert found[0]["legs"][1]["depart_at"].startswith("2026-12-08T08:")
+
+
+# Malaysia: KTMB ETS and East Coast trains with each train's own clock time and minutes, KLIA Ekspres and express buses by interval.
+KL_ZONE = dt.timezone(dt.timedelta(hours=8))
+
+
+@pytest.fixture(scope="module")
+def my_data() -> dict:
+    return json.loads((ROOT / "config" / "transit" / "my.json").read_text())
+
+
+def test_malaysia_file_is_consistent(my_data):
+    ids = {station["id"] for station in my_data["stations"]}
+    assert my_data["status"] == "not-verified" and my_data["time_zone"] == "Asia/Kuala_Lumpur"
+    assert len(ids) == len(my_data["stations"])
+    for station in my_data["stations"]:
+        assert 0.8 < station["lat"] < 7.4 and 99.6 < station["lon"] < 104.6  # peninsular Malaysia; no Singapore station
+        assert not (1.15 < station["lat"] < 1.45 and 103.6 < station["lon"] < 104.1)  # Singapore, south of the Johor Strait
+        assert station["osm"].startswith(("node/", "way/")) and station["position"] == "OpenStreetMap"
+    assert len({service["id"] for service in my_data["services"]}) == len(my_data["services"])
+    for service in my_data["services"]:
+        assert service["from"] in ids and service["to"] in ids
+        low, high = service["duration_min"]
+        assert 0 < low <= high
+        if service["departures"]:  # a timetabled train runs one way only, each departure with its own minutes
+            assert not service.get("both_ways")
+            assert all(low <= item["minutes"] <= high for item in service["departures"])
+        else:
+            assert service["window"] and service["both_ways"]
+
+
+def test_malaysia_kl_sentral_to_ipoh_takes_the_next_ets_and_its_own_minutes(my_data):
+    transit = ScheduledTransit(my_data, street)
+    found = transit.plan(_cn_point(my_data, "kl-sentral"), _cn_point(my_data, "ipoh"), dt.datetime(2026, 12, 7, 11, 30, tzinfo=KL_ZONE), False, 1, 0, False)
+    ride = found[0]["legs"][1]
+    assert ride["line"] == "KTM ETS"
+    assert ride["depart_at"].startswith("2026-12-07T11:40") and ride["arrive_at"].startswith("2026-12-07T13:41")  # EX9108, the express
+    assert "WAIT_ESTIMATED" not in found[0]["summary"]["caveats"]
+
+
+def test_malaysia_kl_to_butterworth_and_kl_to_melaka(my_data):
+    transit = ScheduledTransit(my_data, street)
+    when = dt.datetime(2026, 12, 7, 9, 0, tzinfo=KL_ZONE)
+    north = transit.plan(_cn_point(my_data, "kl-sentral"), _cn_point(my_data, "butterworth"), when, False, 1, 0, False)
+    assert north[0]["legs"][1]["line"] == "KTM ETS" and north[0]["legs"][1]["depart_at"].startswith("2026-12-07T11:40")
+    melaka = transit.plan(_cn_point(my_data, "tbs"), _cn_point(my_data, "melaka-sentral"), when, False, 1, 0, False)
+    assert melaka[0]["legs"][1]["mode"] == "bus" and "WAIT_ESTIMATED" in melaka[0]["summary"]["caveats"]
+
+
+def test_malaysia_jungle_line_overnight_train_arrives_the_next_morning(my_data):
+    transit = ScheduledTransit(my_data, street)
+    found = transit.plan(_cn_point(my_data, "gemas"), _cn_point(my_data, "wakaf-bharu"), dt.datetime(2026, 12, 7, 20, 0, tzinfo=KL_ZONE), False, 1, 0, False)
+    ride = found[0]["legs"][1]
+    assert ride["depart_at"].startswith("2026-12-07T21:25") and ride["arrive_at"].startswith("2026-12-08T10:07")

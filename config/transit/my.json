@@ -1,0 +1,6211 @@
+{
+  "region": "my",
+  "status": "not-verified",
+  "checked_on": null,
+  "time_zone": "Asia/Kuala_Lumpur",
+  "source": "Station positions from the OpenStreetMap places of the my build on 2026-12-06 (OSM 2026-12-05). Rail times read on 2026-12-06 from the operators' own timetables: KTMB ETS (effective 1 January 2026, updated 24 November 2025), KTMB Intercity East Coast, Ekspres Rakyat Timuran and Shuttle Timuran (effective 1 August 2026, updated 22 June 2026), and KLIA Ekspres (effective 8 December 2025); each train's own departure and minutes are kept. Express buses are approximate windows, intervals and journey times from BusOnlineTicket's schedule listings on 2026-12-06, because the operators' own sites (Transnasional, KKKL) publish no times. Nothing was checked against a departure board and nothing came from Google.",
+  "limitations": [
+    "KTM ETS between KL Sentral, the north (Tapah Road, Ipoh, Kuala Kangsar, Taiping, Butterworth, Alor Setar, Arau, Padang Besar) and the south (Seremban, Pulau Sebang/Tampin, Gemas, Segamat, Kluang, JB Sentral), only between a hub (KL Sentral, Ipoh, Butterworth, Gemas, JB Sentral) and another listed station; the East Coast line Gemas-Jerantut-Kuala Lipis-Gua Musang-Kuala Krai-Wakaf Bharu-Tumpat; KLIA Ekspres; and express buses KL TBS to Melaka, Tanah Rata, Kuantan and Kuala Perlis and Penang Sentral to Kuala Perlis.",
+    "No KTM Komuter, LRT, MRT, monorail, KLIA Transit, city buses, Sabah State Railway, the JB Sentral-Woodlands shuttle or any ferry (Langkawi, Penang, Tioman): the engine has no ferry leg, so a Langkawi trip ends at the Kuala Perlis jetty.",
+    "Rail departures are the operator's daily timetable; trains are added for holidays and timetables change, and the file is not refreshed.",
+    "Express buses have no fixed times: each has a window, an interval and a journey-time range from a ticket-agent listing, the wait is an estimate and the return is assumed to mirror the outward direction.",
+    "At most one change, at a listed station. ETS and buses often sell out at weekends and holidays; the file knows nothing of seats or fares.",
+    "A station is offered up to 15 km away; beyond 1.5 km the way to the station is a drive."
+  ],
+  "stations": [
+    {
+      "id": "kl-sentral",
+      "name": "KL Sentral",
+      "mode": "rail",
+      "lat": 3.133679,
+      "lon": 101.6868577,
+      "osm": "node/1993254005",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "klia-t1",
+      "name": "KLIA Terminal 1 (KLIA Ekspres)",
+      "mode": "rail",
+      "lat": 2.7547334,
+      "lon": 101.7046397,
+      "osm": "node/6763983630",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "klia-t2",
+      "name": "KLIA Terminal 2 (KLIA Ekspres)",
+      "mode": "rail",
+      "lat": 2.7444513,
+      "lon": 101.6852027,
+      "osm": "way/1033454811",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "seremban",
+      "name": "Seremban",
+      "mode": "rail",
+      "lat": 2.7187312,
+      "lon": 101.9406987,
+      "osm": "way/529035242",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "pulau-sebang-tampin",
+      "name": "Pulau Sebang/Tampin",
+      "mode": "rail",
+      "lat": 2.4638765,
+      "lon": 102.2262731,
+      "osm": "node/1788371654",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "gemas",
+      "name": "Gemas",
+      "mode": "rail",
+      "lat": 2.57974,
+      "lon": 102.6137603,
+      "osm": "node/9260017644",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "segamat",
+      "name": "Segamat",
+      "mode": "rail",
+      "lat": 2.5074308,
+      "lon": 102.8131904,
+      "osm": "node/13709032195",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kluang",
+      "name": "Kluang",
+      "mode": "rail",
+      "lat": 2.035196,
+      "lon": 103.3166977,
+      "osm": "way/1147661728",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "jb-sentral",
+      "name": "JB Sentral (Johor Bahru)",
+      "mode": "rail",
+      "lat": 1.4629737,
+      "lon": 103.7646343,
+      "osm": "node/1639480363",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tapah-road",
+      "name": "Tapah Road",
+      "mode": "rail",
+      "lat": 4.1739318,
+      "lon": 101.1895046,
+      "osm": "way/456934935",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "ipoh",
+      "name": "Ipoh",
+      "mode": "rail",
+      "lat": 4.5975626,
+      "lon": 101.0733666,
+      "osm": "way/299647034",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kuala-kangsar",
+      "name": "Kuala Kangsar",
+      "mode": "rail",
+      "lat": 4.7762043,
+      "lon": 100.9319474,
+      "osm": "way/455456041",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "taiping",
+      "name": "Taiping",
+      "mode": "rail",
+      "lat": 4.8528482,
+      "lon": 100.732201,
+      "osm": "way/450557523",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "butterworth",
+      "name": "Butterworth",
+      "mode": "rail",
+      "lat": 5.3933618,
+      "lon": 100.366572,
+      "osm": "node/9942835562",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "alor-setar",
+      "name": "Alor Setar",
+      "mode": "rail",
+      "lat": 6.1132087,
+      "lon": 100.3695849,
+      "osm": "way/988989956",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "arau",
+      "name": "Arau",
+      "mode": "rail",
+      "lat": 6.4319106,
+      "lon": 100.2683179,
+      "osm": "node/13854431944",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "padang-besar",
+      "name": "Padang Besar",
+      "mode": "rail",
+      "lat": 6.6626841,
+      "lon": 100.3201982,
+      "osm": "node/3311975114",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "jerantut",
+      "name": "Jerantut",
+      "mode": "rail",
+      "lat": 3.9371397,
+      "lon": 102.3577278,
+      "osm": "node/13711708377",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kuala-lipis",
+      "name": "Kuala Lipis",
+      "mode": "rail",
+      "lat": 4.1872127,
+      "lon": 102.0530199,
+      "osm": "node/13711708348",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "gua-musang",
+      "name": "Gua Musang",
+      "mode": "rail",
+      "lat": 4.8789221,
+      "lon": 101.9666616,
+      "osm": "way/818065196",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "dabong",
+      "name": "Dabong",
+      "mode": "rail",
+      "lat": 5.3768021,
+      "lon": 102.009911,
+      "osm": "way/1098148571",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kuala-krai",
+      "name": "Kuala Krai",
+      "mode": "rail",
+      "lat": 5.5298938,
+      "lon": 102.202958,
+      "osm": "node/2630742717",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "wakaf-bharu",
+      "name": "Wakaf Bharu (for Kota Bharu)",
+      "mode": "rail",
+      "lat": 6.118339,
+      "lon": 102.2008106,
+      "osm": "way/1003938378",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tumpat",
+      "name": "Tumpat",
+      "mode": "rail",
+      "lat": 6.1990263,
+      "lon": 102.1675086,
+      "osm": "node/13709032135",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tbs",
+      "name": "Terminal Bersepadu Selatan (TBS), Kuala Lumpur",
+      "mode": "bus",
+      "lat": 3.0780986,
+      "lon": 101.7110921,
+      "osm": "way/122345016",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "melaka-sentral",
+      "name": "Melaka Sentral (interstate buses)",
+      "mode": "bus",
+      "lat": 2.22085,
+      "lon": 102.2494814,
+      "osm": "node/3884913945",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tanah-rata",
+      "name": "Terminal Freesia, Tanah Rata (Cameron Highlands)",
+      "mode": "bus",
+      "lat": 4.4705946,
+      "lon": 101.3788195,
+      "osm": "way/238780841",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kuantan-sentral",
+      "name": "Terminal Sentral Kuantan",
+      "mode": "bus",
+      "lat": 3.8301736,
+      "lon": 103.285211,
+      "osm": "way/1584799919",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kuala-perlis",
+      "name": "Terminal Bas Kuala Perlis (Langkawi ferry)",
+      "mode": "bus",
+      "lat": 6.3972442,
+      "lon": 100.1309377,
+      "osm": "way/546673882",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "penang-sentral",
+      "name": "Penang Sentral (Butterworth), intercity buses",
+      "mode": "bus",
+      "lat": 5.3944867,
+      "lon": 100.365762,
+      "osm": "node/6168764253",
+      "position": "OpenStreetMap"
+    }
+  ],
+  "services": [
+    {
+      "id": "rail-ets-alor-setar-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "alor-setar",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "12:45",
+          "minutes": 455
+        }
+      ],
+      "duration_min": [
+        455,
+        455
+      ],
+      "note": "1 train a day in this direction (EG9449 12:45); 455-455 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-alor-setar-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "alor-setar",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "07:59",
+          "minutes": 142
+        },
+        {
+          "at": "10:24",
+          "minutes": 142
+        },
+        {
+          "at": "12:45",
+          "minutes": 145
+        },
+        {
+          "at": "14:26",
+          "minutes": 131
+        },
+        {
+          "at": "17:39",
+          "minutes": 141
+        }
+      ],
+      "duration_min": [
+        131,
+        145
+      ],
+      "note": "5 trains a day in this direction (EP9223 07:59, EP9225 10:24, EG9449 12:45, EX9209 14:26, EP9233 17:39); 131-145 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-alor-setar-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "alor-setar",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "12:45",
+          "minutes": 585
+        }
+      ],
+      "duration_min": [
+        585,
+        585
+      ],
+      "note": "1 train a day in this direction (EG9449 12:45); 585-585 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-alor-setar-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "alor-setar",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "07:59",
+          "minutes": 286
+        },
+        {
+          "at": "10:24",
+          "minutes": 286
+        },
+        {
+          "at": "12:45",
+          "minutes": 305
+        },
+        {
+          "at": "14:26",
+          "minutes": 254
+        },
+        {
+          "at": "17:39",
+          "minutes": 286
+        }
+      ],
+      "duration_min": [
+        254,
+        305
+      ],
+      "note": "5 trains a day in this direction (EP9223 07:59, EP9225 10:24, EG9449 12:45, EX9209 14:26, EP9233 17:39); 254-305 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-arau-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "arau",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "12:23",
+          "minutes": 477
+        }
+      ],
+      "duration_min": [
+        477,
+        477
+      ],
+      "note": "1 train a day in this direction (EG9449 12:23); 477-477 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-arau-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "arau",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "07:38",
+          "minutes": 163
+        },
+        {
+          "at": "10:03",
+          "minutes": 163
+        },
+        {
+          "at": "12:23",
+          "minutes": 167
+        },
+        {
+          "at": "14:07",
+          "minutes": 150
+        },
+        {
+          "at": "17:18",
+          "minutes": 162
+        }
+      ],
+      "duration_min": [
+        150,
+        167
+      ],
+      "note": "5 trains a day in this direction (EP9223 07:38, EP9225 10:03, EG9449 12:23, EX9209 14:07, EP9233 17:18); 150-167 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-arau-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "arau",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "12:23",
+          "minutes": 607
+        }
+      ],
+      "duration_min": [
+        607,
+        607
+      ],
+      "note": "1 train a day in this direction (EG9449 12:23); 607-607 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-arau-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "arau",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "07:38",
+          "minutes": 307
+        },
+        {
+          "at": "10:03",
+          "minutes": 307
+        },
+        {
+          "at": "12:23",
+          "minutes": 327
+        },
+        {
+          "at": "14:07",
+          "minutes": 273
+        },
+        {
+          "at": "17:18",
+          "minutes": 307
+        }
+      ],
+      "duration_min": [
+        273,
+        327
+      ],
+      "note": "5 trains a day in this direction (EP9223 07:38, EP9225 10:03, EG9449 12:23, EX9209 14:07, EP9233 17:18); 273-327 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "07:50",
+          "minutes": 412
+        }
+      ],
+      "duration_min": [
+        412,
+        412
+      ],
+      "note": "1 train a day in this direction (EG9343 07:50); 412-412 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "05:15",
+          "minutes": 101
+        },
+        {
+          "at": "06:30",
+          "minutes": 101
+        },
+        {
+          "at": "07:50",
+          "minutes": 106
+        },
+        {
+          "at": "13:05",
+          "minutes": 95
+        },
+        {
+          "at": "16:05",
+          "minutes": 101
+        },
+        {
+          "at": "18:45",
+          "minutes": 101
+        }
+      ],
+      "duration_min": [
+        95,
+        106
+      ],
+      "note": "6 trains a day in this direction (EP9121 05:15, EP9123 06:30, EG9343 07:50, EX9109 13:05, EP9133 16:05, EP9135 18:45); 95-106 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "05:15",
+          "minutes": 245
+        },
+        {
+          "at": "06:30",
+          "minutes": 245
+        },
+        {
+          "at": "07:50",
+          "minutes": 265
+        },
+        {
+          "at": "13:05",
+          "minutes": 215
+        },
+        {
+          "at": "16:05",
+          "minutes": 245
+        },
+        {
+          "at": "18:45",
+          "minutes": 245
+        }
+      ],
+      "duration_min": [
+        215,
+        265
+      ],
+      "note": "6 trains a day in this direction (EP9121 05:15, EP9123 06:30, EG9343 07:50, EX9109 13:05, EP9133 16:05, EP9135 18:45); 215-265 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-kuala-kangsar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "kuala-kangsar",
+      "departures": [
+        {
+          "at": "05:15",
+          "minutes": 72
+        },
+        {
+          "at": "06:30",
+          "minutes": 72
+        },
+        {
+          "at": "07:50",
+          "minutes": 76
+        },
+        {
+          "at": "16:05",
+          "minutes": 72
+        },
+        {
+          "at": "18:45",
+          "minutes": 72
+        }
+      ],
+      "duration_min": [
+        72,
+        76
+      ],
+      "note": "5 trains a day in this direction (EP9121 05:15, EP9123 06:30, EG9343 07:50, EP9133 16:05, EP9135 18:45); 72-76 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-pulau-sebang-tampin",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "pulau-sebang-tampin",
+      "departures": [
+        {
+          "at": "07:50",
+          "minutes": 377
+        }
+      ],
+      "duration_min": [
+        377,
+        377
+      ],
+      "note": "1 train a day in this direction (EG9343 07:50); 377-377 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-segamat",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "07:50",
+          "minutes": 427
+        }
+      ],
+      "duration_min": [
+        427,
+        427
+      ],
+      "note": "1 train a day in this direction (EG9343 07:50); 427-427 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-seremban",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "seremban",
+      "departures": [
+        {
+          "at": "07:50",
+          "minutes": 349
+        }
+      ],
+      "duration_min": [
+        349,
+        349
+      ],
+      "note": "1 train a day in this direction (EG9343 07:50); 349-349 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-taiping",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "taiping",
+      "departures": [
+        {
+          "at": "05:15",
+          "minutes": 56
+        },
+        {
+          "at": "06:30",
+          "minutes": 56
+        },
+        {
+          "at": "07:50",
+          "minutes": 59
+        },
+        {
+          "at": "13:05",
+          "minutes": 51
+        },
+        {
+          "at": "16:05",
+          "minutes": 56
+        },
+        {
+          "at": "18:45",
+          "minutes": 56
+        }
+      ],
+      "duration_min": [
+        51,
+        59
+      ],
+      "note": "6 trains a day in this direction (EP9121 05:15, EP9123 06:30, EG9343 07:50, EX9109 13:05, EP9133 16:05, EP9135 18:45); 51-59 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-butterworth-tapah-road",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "butterworth",
+      "to": "tapah-road",
+      "departures": [
+        {
+          "at": "07:50",
+          "minutes": 143
+        }
+      ],
+      "duration_min": [
+        143,
+        143
+      ],
+      "note": "1 train a day in this direction (EG9343 07:50); 143-143 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-alor-setar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "alor-setar",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 445
+        }
+      ],
+      "duration_min": [
+        445,
+        445
+      ],
+      "note": "1 train a day in this direction (EG9442 09:47); 445-445 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-arau",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "arau",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 468
+        }
+      ],
+      "duration_min": [
+        468,
+        468
+      ],
+      "note": "1 train a day in this direction (EG9442 09:47); 468-468 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "15:52",
+          "minutes": 410
+        }
+      ],
+      "duration_min": [
+        410,
+        410
+      ],
+      "note": "1 train a day in this direction (EG9352 15:52); 410-410 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 301
+        },
+        {
+          "at": "15:52",
+          "minutes": 304
+        }
+      ],
+      "duration_min": [
+        301,
+        304
+      ],
+      "note": "2 trains a day in this direction (EG9442 09:47, EG9352 15:52); 301-304 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "10:15",
+          "minutes": 120
+        },
+        {
+          "at": "17:35",
+          "minutes": 120
+        },
+        {
+          "at": "19:55",
+          "minutes": 120
+        },
+        {
+          "at": "20:20",
+          "minutes": 130
+        },
+        {
+          "at": "23:30",
+          "minutes": 120
+        }
+      ],
+      "duration_min": [
+        120,
+        130
+      ],
+      "note": "5 trains a day in this direction (EP9523 10:15, EP9531 17:35, EP9533 19:55, EG9449 20:20, EP9537 23:30); 120-130 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 149
+        },
+        {
+          "at": "10:42",
+          "minutes": 138
+        },
+        {
+          "at": "14:47",
+          "minutes": 138
+        },
+        {
+          "at": "15:52",
+          "minutes": 150
+        },
+        {
+          "at": "18:22",
+          "minutes": 138
+        },
+        {
+          "at": "22:32",
+          "minutes": 138
+        }
+      ],
+      "duration_min": [
+        138,
+        150
+      ],
+      "note": "6 trains a day in this direction (EG9442 09:47, EP9524 10:42, EP9528 14:47, EG9352 15:52, EP9532 18:22, EP9536 22:32); 138-150 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-kluang",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "10:15",
+          "minutes": 74
+        },
+        {
+          "at": "17:35",
+          "minutes": 74
+        },
+        {
+          "at": "19:55",
+          "minutes": 74
+        },
+        {
+          "at": "20:20",
+          "minutes": 74
+        },
+        {
+          "at": "23:30",
+          "minutes": 74
+        }
+      ],
+      "duration_min": [
+        74,
+        74
+      ],
+      "note": "5 trains a day in this direction (EP9523 10:15, EP9531 17:35, EP9533 19:55, EG9449 20:20, EP9537 23:30); 74-74 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-kuala-kangsar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "kuala-kangsar",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 331
+        },
+        {
+          "at": "15:52",
+          "minutes": 334
+        }
+      ],
+      "duration_min": [
+        331,
+        334
+      ],
+      "note": "2 trains a day in this direction (EG9442 09:47, EG9352 15:52); 331-334 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-padang-besar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "padang-besar",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 486
+        }
+      ],
+      "duration_min": [
+        486,
+        486
+      ],
+      "note": "1 train a day in this direction (EG9442 09:47); 486-486 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-pulau-sebang-tampin",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "pulau-sebang-tampin",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 31
+        },
+        {
+          "at": "10:42",
+          "minutes": 32
+        },
+        {
+          "at": "14:47",
+          "minutes": 32
+        },
+        {
+          "at": "15:52",
+          "minutes": 31
+        },
+        {
+          "at": "18:22",
+          "minutes": 32
+        },
+        {
+          "at": "22:32",
+          "minutes": 32
+        }
+      ],
+      "duration_min": [
+        31,
+        32
+      ],
+      "note": "6 trains a day in this direction (EG9442 09:47, EP9524 10:42, EP9528 14:47, EG9352 15:52, EP9532 18:22, EP9536 22:32); 31-32 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-segamat",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "10:15",
+          "minutes": 16
+        },
+        {
+          "at": "14:42",
+          "minutes": 15
+        },
+        {
+          "at": "17:35",
+          "minutes": 16
+        },
+        {
+          "at": "19:55",
+          "minutes": 16
+        },
+        {
+          "at": "20:20",
+          "minutes": 16
+        },
+        {
+          "at": "23:30",
+          "minutes": 16
+        }
+      ],
+      "duration_min": [
+        15,
+        16
+      ],
+      "note": "6 trains a day in this direction (EP9523 10:15, EG9343 14:42, EP9531 17:35, EP9533 19:55, EG9449 20:20, EP9537 23:30); 15-16 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-seremban",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "seremban",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 61
+        },
+        {
+          "at": "10:42",
+          "minutes": 61
+        },
+        {
+          "at": "14:47",
+          "minutes": 61
+        },
+        {
+          "at": "15:52",
+          "minutes": 62
+        },
+        {
+          "at": "18:22",
+          "minutes": 61
+        },
+        {
+          "at": "22:32",
+          "minutes": 61
+        }
+      ],
+      "duration_min": [
+        61,
+        62
+      ],
+      "note": "6 trains a day in this direction (EG9442 09:47, EP9524 10:42, EP9528 14:47, EG9352 15:52, EP9532 18:22, EP9536 22:32); 61-62 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-taiping",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "taiping",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 348
+        },
+        {
+          "at": "15:52",
+          "minutes": 351
+        }
+      ],
+      "duration_min": [
+        348,
+        351
+      ],
+      "note": "2 trains a day in this direction (EG9442 09:47, EG9352 15:52); 348-351 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-gemas-tapah-road",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "gemas",
+      "to": "tapah-road",
+      "departures": [
+        {
+          "at": "09:47",
+          "minutes": 265
+        },
+        {
+          "at": "15:52",
+          "minutes": 266
+        }
+      ],
+      "duration_min": [
+        265,
+        266
+      ],
+      "note": "2 trains a day in this direction (EG9442 09:47, EG9352 15:52); 265-266 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-alor-setar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "alor-setar",
+      "departures": [
+        {
+          "at": "01:14",
+          "minutes": 139
+        },
+        {
+          "at": "09:44",
+          "minutes": 139
+        },
+        {
+          "at": "12:19",
+          "minutes": 139
+        },
+        {
+          "at": "14:48",
+          "minutes": 144
+        },
+        {
+          "at": "20:04",
+          "minutes": 131
+        }
+      ],
+      "duration_min": [
+        131,
+        144
+      ],
+      "note": "5 trains a day in this direction (EP9238 01:14, EP9224 09:44, EP9226 12:19, EG9442 14:48, EX9214 20:04); 131-144 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-arau",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "arau",
+      "departures": [
+        {
+          "at": "01:14",
+          "minutes": 160
+        },
+        {
+          "at": "09:44",
+          "minutes": 160
+        },
+        {
+          "at": "12:19",
+          "minutes": 160
+        },
+        {
+          "at": "14:48",
+          "minutes": 167
+        },
+        {
+          "at": "20:04",
+          "minutes": 150
+        }
+      ],
+      "duration_min": [
+        150,
+        167
+      ],
+      "note": "5 trains a day in this direction (EP9238 01:14, EP9224 09:44, EP9226 12:19, EG9442 14:48, EX9214 20:04); 150-167 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "10:29",
+          "minutes": 101
+        },
+        {
+          "at": "13:41",
+          "minutes": 94
+        },
+        {
+          "at": "16:04",
+          "minutes": 101
+        },
+        {
+          "at": "18:19",
+          "minutes": 101
+        },
+        {
+          "at": "20:56",
+          "minutes": 106
+        },
+        {
+          "at": "22:39",
+          "minutes": 101
+        }
+      ],
+      "duration_min": [
+        94,
+        106
+      ],
+      "note": "6 trains a day in this direction (EP9124 10:29, EX9108 13:41, EP9130 16:04, EP9136 18:19, EG9352 20:56, EP9138 22:39); 94-106 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "09:36",
+          "minutes": 306
+        },
+        {
+          "at": "15:10",
+          "minutes": 310
+        }
+      ],
+      "duration_min": [
+        306,
+        310
+      ],
+      "note": "2 trains a day in this direction (EG9343 09:36, EG9449 15:10); 306-310 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "15:10",
+          "minutes": 440
+        }
+      ],
+      "duration_min": [
+        440,
+        440
+      ],
+      "note": "1 train a day in this direction (EG9449 15:10); 440-440 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "05:00",
+          "minutes": 154
+        },
+        {
+          "at": "06:56",
+          "minutes": 144
+        },
+        {
+          "at": "08:11",
+          "minutes": 144
+        },
+        {
+          "at": "09:00",
+          "minutes": 154
+        },
+        {
+          "at": "09:36",
+          "minutes": 159
+        },
+        {
+          "at": "10:21",
+          "minutes": 144
+        },
+        {
+          "at": "12:05",
+          "minutes": 154
+        },
+        {
+          "at": "12:46",
+          "minutes": 144
+        },
+        {
+          "at": "14:40",
+          "minutes": 120
+        },
+        {
+          "at": "15:10",
+          "minutes": 160
+        },
+        {
+          "at": "15:55",
+          "minutes": 120
+        },
+        {
+          "at": "16:37",
+          "minutes": 123
+        },
+        {
+          "at": "17:46",
+          "minutes": 144
+        },
+        {
+          "at": "19:00",
+          "minutes": 154
+        },
+        {
+          "at": "20:00",
+          "minutes": 145
+        },
+        {
+          "at": "20:26",
+          "minutes": 144
+        }
+      ],
+      "duration_min": [
+        120,
+        160
+      ],
+      "note": "16 trains a day in this direction (EG9041 05:00, EP9121 06:56, EP9123 08:11, EG9045 09:00, EG9343 09:36, EP9223 10:21, EG9049 12:05, EP9225 12:46, EX9109 14:40, EG9449 15:10, EX9011 15:55, EX9209 16:37, EP9133 17:46, EG9055 19:00, EP9233 20:00, EP9135 20:26); 120-160 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-kluang",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "15:10",
+          "minutes": 384
+        }
+      ],
+      "duration_min": [
+        384,
+        384
+      ],
+      "note": "1 train a day in this direction (EG9449 15:10); 384-384 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-kuala-kangsar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "kuala-kangsar",
+      "departures": [
+        {
+          "at": "01:14",
+          "minutes": 28
+        },
+        {
+          "at": "09:44",
+          "minutes": 28
+        },
+        {
+          "at": "10:29",
+          "minutes": 28
+        },
+        {
+          "at": "12:19",
+          "minutes": 28
+        },
+        {
+          "at": "14:48",
+          "minutes": 30
+        },
+        {
+          "at": "16:04",
+          "minutes": 28
+        },
+        {
+          "at": "18:19",
+          "minutes": 28
+        },
+        {
+          "at": "20:56",
+          "minutes": 30
+        },
+        {
+          "at": "22:39",
+          "minutes": 28
+        }
+      ],
+      "duration_min": [
+        28,
+        30
+      ],
+      "note": "9 trains a day in this direction (EP9238 01:14, EP9224 09:44, EP9124 10:29, EP9226 12:19, EG9442 14:48, EP9130 16:04, EP9136 18:19, EG9352 20:56, EP9138 22:39); 28-30 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-padang-besar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "padang-besar",
+      "departures": [
+        {
+          "at": "01:14",
+          "minutes": 177
+        },
+        {
+          "at": "09:44",
+          "minutes": 177
+        },
+        {
+          "at": "12:19",
+          "minutes": 177
+        },
+        {
+          "at": "14:48",
+          "minutes": 185
+        },
+        {
+          "at": "20:04",
+          "minutes": 166
+        }
+      ],
+      "duration_min": [
+        166,
+        185
+      ],
+      "note": "5 trains a day in this direction (EP9238 01:14, EP9224 09:44, EP9226 12:19, EG9442 14:48, EX9214 20:04); 166-185 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-pulau-sebang-tampin",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "pulau-sebang-tampin",
+      "departures": [
+        {
+          "at": "09:36",
+          "minutes": 271
+        },
+        {
+          "at": "15:10",
+          "minutes": 275
+        }
+      ],
+      "duration_min": [
+        271,
+        275
+      ],
+      "note": "2 trains a day in this direction (EG9343 09:36, EG9449 15:10); 271-275 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-segamat",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "09:36",
+          "minutes": 321
+        },
+        {
+          "at": "15:10",
+          "minutes": 326
+        }
+      ],
+      "duration_min": [
+        321,
+        326
+      ],
+      "note": "2 trains a day in this direction (EG9343 09:36, EG9449 15:10); 321-326 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-seremban",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "seremban",
+      "departures": [
+        {
+          "at": "09:36",
+          "minutes": 243
+        },
+        {
+          "at": "15:10",
+          "minutes": 245
+        }
+      ],
+      "duration_min": [
+        243,
+        245
+      ],
+      "note": "2 trains a day in this direction (EG9343 09:36, EG9449 15:10); 243-245 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-taiping",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "taiping",
+      "departures": [
+        {
+          "at": "01:14",
+          "minutes": 44
+        },
+        {
+          "at": "09:44",
+          "minutes": 44
+        },
+        {
+          "at": "10:29",
+          "minutes": 44
+        },
+        {
+          "at": "12:19",
+          "minutes": 44
+        },
+        {
+          "at": "13:41",
+          "minutes": 44
+        },
+        {
+          "at": "14:48",
+          "minutes": 47
+        },
+        {
+          "at": "16:04",
+          "minutes": 44
+        },
+        {
+          "at": "18:19",
+          "minutes": 44
+        },
+        {
+          "at": "20:04",
+          "minutes": 44
+        },
+        {
+          "at": "20:56",
+          "minutes": 47
+        },
+        {
+          "at": "22:39",
+          "minutes": 44
+        }
+      ],
+      "duration_min": [
+        44,
+        47
+      ],
+      "note": "11 trains a day in this direction (EP9238 01:14, EP9224 09:44, EP9124 10:29, EP9226 12:19, EX9108 13:41, EG9442 14:48, EP9130 16:04, EP9136 18:19, EX9214 20:04, EG9352 20:56, EP9138 22:39); 44-47 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-ipoh-tapah-road",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "ipoh",
+      "to": "tapah-road",
+      "departures": [
+        {
+          "at": "05:00",
+          "minutes": 36
+        },
+        {
+          "at": "09:00",
+          "minutes": 36
+        },
+        {
+          "at": "09:36",
+          "minutes": 37
+        },
+        {
+          "at": "12:05",
+          "minutes": 36
+        },
+        {
+          "at": "15:10",
+          "minutes": 37
+        },
+        {
+          "at": "19:00",
+          "minutes": 36
+        }
+      ],
+      "duration_min": [
+        36,
+        37
+      ],
+      "note": "6 trains a day in this direction (EG9041 05:00, EG9045 09:00, EG9343 09:36, EG9049 12:05, EG9449 15:10, EG9055 19:00); 36-37 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-alor-setar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "alor-setar",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 577
+        }
+      ],
+      "duration_min": [
+        577,
+        577
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 577-577 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-arau",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "arau",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 600
+        }
+      ],
+      "duration_min": [
+        600,
+        600
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 600-600 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 132
+        },
+        {
+          "at": "08:40",
+          "minutes": 122
+        },
+        {
+          "at": "12:45",
+          "minutes": 122
+        },
+        {
+          "at": "16:20",
+          "minutes": 122
+        },
+        {
+          "at": "20:30",
+          "minutes": 122
+        }
+      ],
+      "duration_min": [
+        122,
+        132
+      ],
+      "note": "5 trains a day in this direction (EG9442 07:35, EP9524 08:40, EP9528 12:45, EP9532 16:20, EP9536 20:30); 122-132 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 433
+        }
+      ],
+      "duration_min": [
+        433,
+        433
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 433-433 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 281
+        },
+        {
+          "at": "08:40",
+          "minutes": 260
+        },
+        {
+          "at": "12:45",
+          "minutes": 260
+        },
+        {
+          "at": "16:20",
+          "minutes": 260
+        },
+        {
+          "at": "20:30",
+          "minutes": 260
+        }
+      ],
+      "duration_min": [
+        260,
+        281
+      ],
+      "note": "5 trains a day in this direction (EG9442 07:35, EP9524 08:40, EP9528 12:45, EP9532 16:20, EP9536 20:30); 260-281 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-kluang",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 63
+        },
+        {
+          "at": "08:40",
+          "minutes": 53
+        },
+        {
+          "at": "12:45",
+          "minutes": 53
+        },
+        {
+          "at": "16:20",
+          "minutes": 53
+        },
+        {
+          "at": "20:30",
+          "minutes": 53
+        }
+      ],
+      "duration_min": [
+        53,
+        63
+      ],
+      "note": "5 trains a day in this direction (EG9442 07:35, EP9524 08:40, EP9528 12:45, EP9532 16:20, EP9536 20:30); 53-63 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-kuala-kangsar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "kuala-kangsar",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 463
+        }
+      ],
+      "duration_min": [
+        463,
+        463
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 463-463 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-padang-besar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "padang-besar",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 618
+        }
+      ],
+      "duration_min": [
+        618,
+        618
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 618-618 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-pulau-sebang-tampin",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "pulau-sebang-tampin",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 163
+        },
+        {
+          "at": "08:40",
+          "minutes": 154
+        },
+        {
+          "at": "12:45",
+          "minutes": 154
+        },
+        {
+          "at": "16:20",
+          "minutes": 154
+        },
+        {
+          "at": "20:30",
+          "minutes": 154
+        }
+      ],
+      "duration_min": [
+        154,
+        163
+      ],
+      "note": "5 trains a day in this direction (EG9442 07:35, EP9524 08:40, EP9528 12:45, EP9532 16:20, EP9536 20:30); 154-163 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-segamat",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 115
+        },
+        {
+          "at": "08:40",
+          "minutes": 105
+        },
+        {
+          "at": "12:45",
+          "minutes": 105
+        },
+        {
+          "at": "16:20",
+          "minutes": 105
+        },
+        {
+          "at": "20:30",
+          "minutes": 105
+        }
+      ],
+      "duration_min": [
+        105,
+        115
+      ],
+      "note": "5 trains a day in this direction (EG9442 07:35, EP9524 08:40, EP9528 12:45, EP9532 16:20, EP9536 20:30); 105-115 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-seremban",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "seremban",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 193
+        },
+        {
+          "at": "08:40",
+          "minutes": 183
+        },
+        {
+          "at": "12:45",
+          "minutes": 183
+        },
+        {
+          "at": "16:20",
+          "minutes": 183
+        },
+        {
+          "at": "20:30",
+          "minutes": 183
+        }
+      ],
+      "duration_min": [
+        183,
+        193
+      ],
+      "note": "5 trains a day in this direction (EG9442 07:35, EP9524 08:40, EP9528 12:45, EP9532 16:20, EP9536 20:30); 183-193 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-taiping",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "taiping",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 480
+        }
+      ],
+      "duration_min": [
+        480,
+        480
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 480-480 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-jb-sentral-tapah-road",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "jb-sentral",
+      "to": "tapah-road",
+      "departures": [
+        {
+          "at": "07:35",
+          "minutes": 397
+        }
+      ],
+      "duration_min": [
+        397,
+        397
+      ],
+      "note": "1 train a day in this direction (EG9442 07:35); 397-397 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-alor-setar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "alor-setar",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 283
+        },
+        {
+          "at": "09:55",
+          "minutes": 283
+        },
+        {
+          "at": "12:16",
+          "minutes": 296
+        },
+        {
+          "at": "18:00",
+          "minutes": 255
+        },
+        {
+          "at": "22:50",
+          "minutes": 283
+        }
+      ],
+      "duration_min": [
+        255,
+        296
+      ],
+      "note": "5 trains a day in this direction (EP9224 07:20, EP9226 09:55, EG9442 12:16, EX9214 18:00, EP9238 22:50); 255-296 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-arau",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "arau",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 304
+        },
+        {
+          "at": "09:55",
+          "minutes": 304
+        },
+        {
+          "at": "12:16",
+          "minutes": 319
+        },
+        {
+          "at": "18:00",
+          "minutes": 274
+        },
+        {
+          "at": "22:50",
+          "minutes": 304
+        }
+      ],
+      "duration_min": [
+        274,
+        319
+      ],
+      "note": "5 trains a day in this direction (EP9224 07:20, EP9226 09:55, EG9442 12:16, EX9214 18:00, EP9238 22:50); 274-319 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "08:05",
+          "minutes": 245
+        },
+        {
+          "at": "11:40",
+          "minutes": 215
+        },
+        {
+          "at": "13:40",
+          "minutes": 245
+        },
+        {
+          "at": "15:55",
+          "minutes": 245
+        },
+        {
+          "at": "18:22",
+          "minutes": 260
+        },
+        {
+          "at": "20:15",
+          "minutes": 245
+        }
+      ],
+      "duration_min": [
+        215,
+        260
+      ],
+      "note": "6 trains a day in this direction (EP9124 08:05, EX9108 11:40, EP9130 13:40, EP9136 15:55, EG9352 18:22, EP9138 20:15); 215-260 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "07:55",
+          "minutes": 140
+        },
+        {
+          "at": "12:15",
+          "minutes": 147
+        },
+        {
+          "at": "15:15",
+          "minutes": 140
+        },
+        {
+          "at": "17:35",
+          "minutes": 140
+        },
+        {
+          "at": "17:50",
+          "minutes": 150
+        },
+        {
+          "at": "21:10",
+          "minutes": 140
+        }
+      ],
+      "duration_min": [
+        140,
+        150
+      ],
+      "note": "6 trains a day in this direction (EP9523 07:55, EG9343 12:15, EP9531 15:15, EP9533 17:35, EG9449 17:50, EP9537 21:10); 140-150 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 144
+        },
+        {
+          "at": "08:05",
+          "minutes": 144
+        },
+        {
+          "at": "08:55",
+          "minutes": 154
+        },
+        {
+          "at": "09:55",
+          "minutes": 144
+        },
+        {
+          "at": "11:40",
+          "minutes": 121
+        },
+        {
+          "at": "12:00",
+          "minutes": 120
+        },
+        {
+          "at": "12:16",
+          "minutes": 152
+        },
+        {
+          "at": "13:40",
+          "minutes": 144
+        },
+        {
+          "at": "15:00",
+          "minutes": 154
+        },
+        {
+          "at": "15:55",
+          "minutes": 144
+        },
+        {
+          "at": "18:00",
+          "minutes": 124
+        },
+        {
+          "at": "18:22",
+          "minutes": 154
+        },
+        {
+          "at": "19:05",
+          "minutes": 154
+        },
+        {
+          "at": "20:15",
+          "minutes": 144
+        },
+        {
+          "at": "22:00",
+          "minutes": 154
+        },
+        {
+          "at": "22:50",
+          "minutes": 144
+        }
+      ],
+      "duration_min": [
+        120,
+        154
+      ],
+      "note": "16 trains a day in this direction (EP9224 07:20, EP9124 08:05, EG9044 08:55, EP9226 09:55, EX9108 11:40, EX9008 12:00, EG9442 12:16, EP9130 13:40, EG9052 15:00, EP9136 15:55, EX9214 18:00, EG9352 18:22, EG9056 19:05, EP9138 20:15, EG9058 22:00, EP9238 22:50); 120-154 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "07:55",
+          "minutes": 260
+        },
+        {
+          "at": "15:15",
+          "minutes": 260
+        },
+        {
+          "at": "17:35",
+          "minutes": 260
+        },
+        {
+          "at": "17:50",
+          "minutes": 280
+        },
+        {
+          "at": "21:10",
+          "minutes": 260
+        }
+      ],
+      "duration_min": [
+        260,
+        280
+      ],
+      "note": "5 trains a day in this direction (EP9523 07:55, EP9531 15:15, EP9533 17:35, EG9449 17:50, EP9537 21:10); 260-280 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-kluang",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "07:55",
+          "minutes": 214
+        },
+        {
+          "at": "15:15",
+          "minutes": 214
+        },
+        {
+          "at": "17:35",
+          "minutes": 214
+        },
+        {
+          "at": "17:50",
+          "minutes": 224
+        },
+        {
+          "at": "21:10",
+          "minutes": 214
+        }
+      ],
+      "duration_min": [
+        214,
+        224
+      ],
+      "note": "5 trains a day in this direction (EP9523 07:55, EP9531 15:15, EP9533 17:35, EG9449 17:50, EP9537 21:10); 214-224 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-kuala-kangsar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "kuala-kangsar",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 172
+        },
+        {
+          "at": "08:05",
+          "minutes": 172
+        },
+        {
+          "at": "09:55",
+          "minutes": 172
+        },
+        {
+          "at": "12:16",
+          "minutes": 182
+        },
+        {
+          "at": "13:40",
+          "minutes": 172
+        },
+        {
+          "at": "15:55",
+          "minutes": 172
+        },
+        {
+          "at": "18:22",
+          "minutes": 184
+        },
+        {
+          "at": "20:15",
+          "minutes": 172
+        },
+        {
+          "at": "22:50",
+          "minutes": 172
+        }
+      ],
+      "duration_min": [
+        172,
+        184
+      ],
+      "note": "9 trains a day in this direction (EP9224 07:20, EP9124 08:05, EP9226 09:55, EG9442 12:16, EP9130 13:40, EP9136 15:55, EG9352 18:22, EP9138 20:15, EP9238 22:50); 172-184 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-padang-besar",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "padang-besar",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 321
+        },
+        {
+          "at": "09:55",
+          "minutes": 321
+        },
+        {
+          "at": "12:16",
+          "minutes": 337
+        },
+        {
+          "at": "18:00",
+          "minutes": 290
+        },
+        {
+          "at": "22:50",
+          "minutes": 321
+        }
+      ],
+      "duration_min": [
+        290,
+        337
+      ],
+      "note": "5 trains a day in this direction (EP9224 07:20, EP9226 09:55, EG9442 12:16, EX9214 18:00, EP9238 22:50); 290-337 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-pulau-sebang-tampin",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "pulau-sebang-tampin",
+      "departures": [
+        {
+          "at": "07:55",
+          "minutes": 107
+        },
+        {
+          "at": "12:15",
+          "minutes": 112
+        },
+        {
+          "at": "15:15",
+          "minutes": 107
+        },
+        {
+          "at": "17:35",
+          "minutes": 107
+        },
+        {
+          "at": "17:50",
+          "minutes": 115
+        },
+        {
+          "at": "21:10",
+          "minutes": 107
+        }
+      ],
+      "duration_min": [
+        107,
+        115
+      ],
+      "note": "6 trains a day in this direction (EP9523 07:55, EG9343 12:15, EP9531 15:15, EP9533 17:35, EG9449 17:50, EP9537 21:10); 107-115 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-segamat",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "07:55",
+          "minutes": 156
+        },
+        {
+          "at": "12:15",
+          "minutes": 162
+        },
+        {
+          "at": "15:15",
+          "minutes": 156
+        },
+        {
+          "at": "17:35",
+          "minutes": 156
+        },
+        {
+          "at": "17:50",
+          "minutes": 166
+        },
+        {
+          "at": "21:10",
+          "minutes": 156
+        }
+      ],
+      "duration_min": [
+        156,
+        166
+      ],
+      "note": "6 trains a day in this direction (EP9523 07:55, EG9343 12:15, EP9531 15:15, EP9533 17:35, EG9449 17:50, EP9537 21:10); 156-166 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-seremban",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "seremban",
+      "departures": [
+        {
+          "at": "07:55",
+          "minutes": 78
+        },
+        {
+          "at": "12:15",
+          "minutes": 84
+        },
+        {
+          "at": "15:15",
+          "minutes": 78
+        },
+        {
+          "at": "17:35",
+          "minutes": 78
+        },
+        {
+          "at": "17:50",
+          "minutes": 85
+        },
+        {
+          "at": "21:10",
+          "minutes": 78
+        }
+      ],
+      "duration_min": [
+        78,
+        85
+      ],
+      "note": "6 trains a day in this direction (EP9523 07:55, EG9343 12:15, EP9531 15:15, EP9533 17:35, EG9449 17:50, EP9537 21:10); 78-85 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-taiping",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "taiping",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 188
+        },
+        {
+          "at": "08:05",
+          "minutes": 188
+        },
+        {
+          "at": "09:55",
+          "minutes": 188
+        },
+        {
+          "at": "11:40",
+          "minutes": 165
+        },
+        {
+          "at": "12:16",
+          "minutes": 199
+        },
+        {
+          "at": "13:40",
+          "minutes": 188
+        },
+        {
+          "at": "15:55",
+          "minutes": 188
+        },
+        {
+          "at": "18:00",
+          "minutes": 168
+        },
+        {
+          "at": "18:22",
+          "minutes": 201
+        },
+        {
+          "at": "20:15",
+          "minutes": 188
+        },
+        {
+          "at": "22:50",
+          "minutes": 188
+        }
+      ],
+      "duration_min": [
+        165,
+        201
+      ],
+      "note": "11 trains a day in this direction (EP9224 07:20, EP9124 08:05, EP9226 09:55, EX9108 11:40, EG9442 12:16, EP9130 13:40, EP9136 15:55, EX9214 18:00, EG9352 18:22, EP9138 20:15, EP9238 22:50); 165-201 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kl-sentral-tapah-road",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kl-sentral",
+      "to": "tapah-road",
+      "departures": [
+        {
+          "at": "08:55",
+          "minutes": 118
+        },
+        {
+          "at": "12:16",
+          "minutes": 116
+        },
+        {
+          "at": "15:00",
+          "minutes": 118
+        },
+        {
+          "at": "18:22",
+          "minutes": 116
+        },
+        {
+          "at": "19:05",
+          "minutes": 118
+        },
+        {
+          "at": "22:00",
+          "minutes": 118
+        }
+      ],
+      "duration_min": [
+        116,
+        118
+      ],
+      "note": "6 trains a day in this direction (EG9044 08:55, EG9442 12:16, EG9052 15:00, EG9352 18:22, EG9056 19:05, EG9058 22:00); 116-118 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kluang-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kluang",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "08:38",
+          "minutes": 69
+        },
+        {
+          "at": "09:33",
+          "minutes": 69
+        },
+        {
+          "at": "13:38",
+          "minutes": 69
+        },
+        {
+          "at": "17:13",
+          "minutes": 69
+        },
+        {
+          "at": "21:23",
+          "minutes": 69
+        }
+      ],
+      "duration_min": [
+        69,
+        69
+      ],
+      "note": "5 trains a day in this direction (EG9442 08:38, EP9524 09:33, EP9528 13:38, EP9532 17:13, EP9536 21:23); 69-69 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kluang-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kluang",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "08:38",
+          "minutes": 370
+        }
+      ],
+      "duration_min": [
+        370,
+        370
+      ],
+      "note": "1 train a day in this direction (EG9442 08:38); 370-370 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kluang-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kluang",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "00:44",
+          "minutes": 46
+        },
+        {
+          "at": "11:29",
+          "minutes": 46
+        },
+        {
+          "at": "18:49",
+          "minutes": 46
+        },
+        {
+          "at": "21:09",
+          "minutes": 46
+        },
+        {
+          "at": "21:34",
+          "minutes": 56
+        }
+      ],
+      "duration_min": [
+        46,
+        56
+      ],
+      "note": "5 trains a day in this direction (EP9537 00:44, EP9523 11:29, EP9531 18:49, EP9533 21:09, EG9449 21:34); 46-56 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kluang-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kluang",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "08:38",
+          "minutes": 218
+        },
+        {
+          "at": "09:33",
+          "minutes": 207
+        },
+        {
+          "at": "13:38",
+          "minutes": 207
+        },
+        {
+          "at": "17:13",
+          "minutes": 207
+        },
+        {
+          "at": "21:23",
+          "minutes": 207
+        }
+      ],
+      "duration_min": [
+        207,
+        218
+      ],
+      "note": "5 trains a day in this direction (EG9442 08:38, EP9524 09:33, EP9528 13:38, EP9532 17:13, EP9536 21:23); 207-218 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kuala-kangsar-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kuala-kangsar",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "10:57",
+          "minutes": 73
+        },
+        {
+          "at": "16:32",
+          "minutes": 73
+        },
+        {
+          "at": "18:47",
+          "minutes": 73
+        },
+        {
+          "at": "21:26",
+          "minutes": 76
+        },
+        {
+          "at": "23:07",
+          "minutes": 73
+        }
+      ],
+      "duration_min": [
+        73,
+        76
+      ],
+      "note": "5 trains a day in this direction (EP9124 10:57, EP9130 16:32, EP9136 18:47, EG9352 21:26, EP9138 23:07); 73-76 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kuala-kangsar-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kuala-kangsar",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "09:06",
+          "minutes": 336
+        },
+        {
+          "at": "14:39",
+          "minutes": 341
+        }
+      ],
+      "duration_min": [
+        336,
+        341
+      ],
+      "note": "2 trains a day in this direction (EG9343 09:06, EG9449 14:39); 336-341 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kuala-kangsar-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kuala-kangsar",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "06:27",
+          "minutes": 29
+        },
+        {
+          "at": "07:42",
+          "minutes": 29
+        },
+        {
+          "at": "09:06",
+          "minutes": 30
+        },
+        {
+          "at": "09:52",
+          "minutes": 29
+        },
+        {
+          "at": "12:17",
+          "minutes": 29
+        },
+        {
+          "at": "14:39",
+          "minutes": 31
+        },
+        {
+          "at": "17:17",
+          "minutes": 29
+        },
+        {
+          "at": "19:31",
+          "minutes": 29
+        },
+        {
+          "at": "19:57",
+          "minutes": 29
+        }
+      ],
+      "duration_min": [
+        29,
+        31
+      ],
+      "note": "9 trains a day in this direction (EP9121 06:27, EP9123 07:42, EG9343 09:06, EP9223 09:52, EP9225 12:17, EG9449 14:39, EP9133 17:17, EP9233 19:31, EP9135 19:57); 29-31 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kuala-kangsar-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kuala-kangsar",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "14:39",
+          "minutes": 471
+        }
+      ],
+      "duration_min": [
+        471,
+        471
+      ],
+      "note": "1 train a day in this direction (EG9449 14:39); 471-471 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-kuala-kangsar-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "kuala-kangsar",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "06:27",
+          "minutes": 173
+        },
+        {
+          "at": "07:42",
+          "minutes": 173
+        },
+        {
+          "at": "09:06",
+          "minutes": 189
+        },
+        {
+          "at": "09:52",
+          "minutes": 173
+        },
+        {
+          "at": "12:17",
+          "minutes": 173
+        },
+        {
+          "at": "14:39",
+          "minutes": 191
+        },
+        {
+          "at": "17:17",
+          "minutes": 173
+        },
+        {
+          "at": "19:31",
+          "minutes": 174
+        },
+        {
+          "at": "19:57",
+          "minutes": 173
+        }
+      ],
+      "duration_min": [
+        173,
+        191
+      ],
+      "note": "9 trains a day in this direction (EP9121 06:27, EP9123 07:42, EG9343 09:06, EP9223 09:52, EP9225 12:17, EG9449 14:39, EP9133 17:17, EP9233 19:31, EP9135 19:57); 173-191 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-padang-besar-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "padang-besar",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "12:05",
+          "minutes": 495
+        }
+      ],
+      "duration_min": [
+        495,
+        495
+      ],
+      "note": "1 train a day in this direction (EG9449 12:05); 495-495 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-padang-besar-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "padang-besar",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 181
+        },
+        {
+          "at": "09:45",
+          "minutes": 181
+        },
+        {
+          "at": "12:05",
+          "minutes": 185
+        },
+        {
+          "at": "13:50",
+          "minutes": 167
+        },
+        {
+          "at": "17:00",
+          "minutes": 180
+        }
+      ],
+      "duration_min": [
+        167,
+        185
+      ],
+      "note": "5 trains a day in this direction (EP9223 07:20, EP9225 09:45, EG9449 12:05, EX9209 13:50, EP9233 17:00); 167-185 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-padang-besar-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "padang-besar",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "12:05",
+          "minutes": 625
+        }
+      ],
+      "duration_min": [
+        625,
+        625
+      ],
+      "note": "1 train a day in this direction (EG9449 12:05); 625-625 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-padang-besar-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "padang-besar",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "07:20",
+          "minutes": 325
+        },
+        {
+          "at": "09:45",
+          "minutes": 325
+        },
+        {
+          "at": "12:05",
+          "minutes": 345
+        },
+        {
+          "at": "13:50",
+          "minutes": 290
+        },
+        {
+          "at": "17:00",
+          "minutes": 325
+        }
+      ],
+      "duration_min": [
+        290,
+        345
+      ],
+      "note": "5 trains a day in this direction (EP9223 07:20, EP9225 09:45, EG9449 12:05, EX9209 13:50, EP9233 17:00); 290-345 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-pulau-sebang-tampin-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "pulau-sebang-tampin",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "16:23",
+          "minutes": 379
+        }
+      ],
+      "duration_min": [
+        379,
+        379
+      ],
+      "note": "1 train a day in this direction (EG9352 16:23); 379-379 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-pulau-sebang-tampin-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "pulau-sebang-tampin",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "09:42",
+          "minutes": 33
+        },
+        {
+          "at": "14:07",
+          "minutes": 35
+        },
+        {
+          "at": "17:02",
+          "minutes": 33
+        },
+        {
+          "at": "19:22",
+          "minutes": 33
+        },
+        {
+          "at": "19:45",
+          "minutes": 35
+        },
+        {
+          "at": "22:57",
+          "minutes": 33
+        }
+      ],
+      "duration_min": [
+        33,
+        35
+      ],
+      "note": "6 trains a day in this direction (EP9523 09:42, EG9343 14:07, EP9531 17:02, EP9533 19:22, EG9449 19:45, EP9537 22:57); 33-35 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-pulau-sebang-tampin-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "pulau-sebang-tampin",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "10:18",
+          "minutes": 270
+        },
+        {
+          "at": "16:23",
+          "minutes": 273
+        }
+      ],
+      "duration_min": [
+        270,
+        273
+      ],
+      "note": "2 trains a day in this direction (EG9442 10:18, EG9352 16:23); 270-273 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-pulau-sebang-tampin-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "pulau-sebang-tampin",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "09:42",
+          "minutes": 153
+        },
+        {
+          "at": "17:02",
+          "minutes": 153
+        },
+        {
+          "at": "19:22",
+          "minutes": 153
+        },
+        {
+          "at": "19:45",
+          "minutes": 165
+        },
+        {
+          "at": "22:57",
+          "minutes": 153
+        }
+      ],
+      "duration_min": [
+        153,
+        165
+      ],
+      "note": "5 trains a day in this direction (EP9523 09:42, EP9531 17:02, EP9533 19:22, EG9449 19:45, EP9537 22:57); 153-165 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-pulau-sebang-tampin-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "pulau-sebang-tampin",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "10:18",
+          "minutes": 118
+        },
+        {
+          "at": "11:14",
+          "minutes": 106
+        },
+        {
+          "at": "15:19",
+          "minutes": 106
+        },
+        {
+          "at": "16:23",
+          "minutes": 119
+        },
+        {
+          "at": "18:54",
+          "minutes": 106
+        },
+        {
+          "at": "23:04",
+          "minutes": 106
+        }
+      ],
+      "duration_min": [
+        106,
+        119
+      ],
+      "note": "6 trains a day in this direction (EG9442 10:18, EP9524 11:14, EP9528 15:19, EG9352 16:23, EP9532 18:54, EP9536 23:04); 106-119 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-segamat-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "segamat",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "15:35",
+          "minutes": 427
+        }
+      ],
+      "duration_min": [
+        427,
+        427
+      ],
+      "note": "1 train a day in this direction (EG9352 15:35); 427-427 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-segamat-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "segamat",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "09:30",
+          "minutes": 17
+        },
+        {
+          "at": "10:25",
+          "minutes": 17
+        },
+        {
+          "at": "14:30",
+          "minutes": 17
+        },
+        {
+          "at": "15:35",
+          "minutes": 17
+        },
+        {
+          "at": "18:05",
+          "minutes": 17
+        },
+        {
+          "at": "22:15",
+          "minutes": 17
+        }
+      ],
+      "duration_min": [
+        17,
+        17
+      ],
+      "note": "6 trains a day in this direction (EG9442 09:30, EP9524 10:25, EP9528 14:30, EG9352 15:35, EP9532 18:05, EP9536 22:15); 17-17 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-segamat-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "segamat",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "09:30",
+          "minutes": 318
+        },
+        {
+          "at": "15:35",
+          "minutes": 321
+        }
+      ],
+      "duration_min": [
+        318,
+        321
+      ],
+      "note": "2 trains a day in this direction (EG9442 09:30, EG9352 15:35); 318-321 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-segamat-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "segamat",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "10:31",
+          "minutes": 104
+        },
+        {
+          "at": "17:51",
+          "minutes": 104
+        },
+        {
+          "at": "20:11",
+          "minutes": 104
+        },
+        {
+          "at": "20:36",
+          "minutes": 114
+        },
+        {
+          "at": "23:46",
+          "minutes": 104
+        }
+      ],
+      "duration_min": [
+        104,
+        114
+      ],
+      "note": "5 trains a day in this direction (EP9523 10:31, EP9531 17:51, EP9533 20:11, EG9449 20:36, EP9537 23:46); 104-114 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-segamat-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "segamat",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "09:30",
+          "minutes": 166
+        },
+        {
+          "at": "10:25",
+          "minutes": 155
+        },
+        {
+          "at": "14:30",
+          "minutes": 155
+        },
+        {
+          "at": "15:35",
+          "minutes": 167
+        },
+        {
+          "at": "18:05",
+          "minutes": 155
+        },
+        {
+          "at": "22:15",
+          "minutes": 155
+        }
+      ],
+      "duration_min": [
+        155,
+        167
+      ],
+      "note": "6 trains a day in this direction (EG9442 09:30, EP9524 10:25, EP9528 14:30, EG9352 15:35, EP9532 18:05, EP9536 22:15); 155-167 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-seremban-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "seremban",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "16:54",
+          "minutes": 348
+        }
+      ],
+      "duration_min": [
+        348,
+        348
+      ],
+      "note": "1 train a day in this direction (EG9352 16:54); 348-348 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-seremban-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "seremban",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "09:13",
+          "minutes": 62
+        },
+        {
+          "at": "13:39",
+          "minutes": 63
+        },
+        {
+          "at": "16:33",
+          "minutes": 62
+        },
+        {
+          "at": "18:53",
+          "minutes": 62
+        },
+        {
+          "at": "19:15",
+          "minutes": 65
+        },
+        {
+          "at": "22:28",
+          "minutes": 62
+        }
+      ],
+      "duration_min": [
+        62,
+        65
+      ],
+      "note": "6 trains a day in this direction (EP9523 09:13, EG9343 13:39, EP9531 16:33, EP9533 18:53, EG9449 19:15, EP9537 22:28); 62-65 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-seremban-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "seremban",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "10:48",
+          "minutes": 240
+        },
+        {
+          "at": "16:54",
+          "minutes": 242
+        }
+      ],
+      "duration_min": [
+        240,
+        242
+      ],
+      "note": "2 trains a day in this direction (EG9442 10:48, EG9352 16:54); 240-242 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-seremban-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "seremban",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "09:13",
+          "minutes": 182
+        },
+        {
+          "at": "16:33",
+          "minutes": 182
+        },
+        {
+          "at": "18:53",
+          "minutes": 182
+        },
+        {
+          "at": "19:15",
+          "minutes": 195
+        },
+        {
+          "at": "22:28",
+          "minutes": 182
+        }
+      ],
+      "duration_min": [
+        182,
+        195
+      ],
+      "note": "5 trains a day in this direction (EP9523 09:13, EP9531 16:33, EP9533 18:53, EG9449 19:15, EP9537 22:28); 182-195 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-seremban-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "seremban",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "10:48",
+          "minutes": 88
+        },
+        {
+          "at": "11:43",
+          "minutes": 77
+        },
+        {
+          "at": "15:48",
+          "minutes": 77
+        },
+        {
+          "at": "16:54",
+          "minutes": 88
+        },
+        {
+          "at": "19:23",
+          "minutes": 77
+        },
+        {
+          "at": "23:33",
+          "minutes": 77
+        }
+      ],
+      "duration_min": [
+        77,
+        88
+      ],
+      "note": "6 trains a day in this direction (EG9442 10:48, EP9524 11:43, EP9528 15:48, EG9352 16:54, EP9532 19:23, EP9536 23:33); 77-88 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-taiping-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "taiping",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "11:13",
+          "minutes": 57
+        },
+        {
+          "at": "14:25",
+          "minutes": 50
+        },
+        {
+          "at": "16:48",
+          "minutes": 57
+        },
+        {
+          "at": "19:03",
+          "minutes": 57
+        },
+        {
+          "at": "21:43",
+          "minutes": 59
+        },
+        {
+          "at": "23:23",
+          "minutes": 57
+        }
+      ],
+      "duration_min": [
+        50,
+        59
+      ],
+      "note": "6 trains a day in this direction (EP9124 11:13, EX9108 14:25, EP9130 16:48, EP9136 19:03, EG9352 21:43, EP9138 23:23); 50-59 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-taiping-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "taiping",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "08:49",
+          "minutes": 353
+        },
+        {
+          "at": "14:22",
+          "minutes": 358
+        }
+      ],
+      "duration_min": [
+        353,
+        358
+      ],
+      "note": "2 trains a day in this direction (EG9343 08:49, EG9449 14:22); 353-358 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-taiping-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "taiping",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "06:11",
+          "minutes": 45
+        },
+        {
+          "at": "07:26",
+          "minutes": 45
+        },
+        {
+          "at": "08:49",
+          "minutes": 47
+        },
+        {
+          "at": "09:36",
+          "minutes": 45
+        },
+        {
+          "at": "12:01",
+          "minutes": 45
+        },
+        {
+          "at": "13:56",
+          "minutes": 44
+        },
+        {
+          "at": "14:22",
+          "minutes": 48
+        },
+        {
+          "at": "15:54",
+          "minutes": 43
+        },
+        {
+          "at": "17:01",
+          "minutes": 45
+        },
+        {
+          "at": "19:15",
+          "minutes": 45
+        },
+        {
+          "at": "19:41",
+          "minutes": 45
+        }
+      ],
+      "duration_min": [
+        43,
+        48
+      ],
+      "note": "11 trains a day in this direction (EP9121 06:11, EP9123 07:26, EG9343 08:49, EP9223 09:36, EP9225 12:01, EX9109 13:56, EG9449 14:22, EX9209 15:54, EP9133 17:01, EP9233 19:15, EP9135 19:41); 43-48 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-taiping-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "taiping",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "14:22",
+          "minutes": 488
+        }
+      ],
+      "duration_min": [
+        488,
+        488
+      ],
+      "note": "1 train a day in this direction (EG9449 14:22); 488-488 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-taiping-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "taiping",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "06:11",
+          "minutes": 189
+        },
+        {
+          "at": "07:26",
+          "minutes": 189
+        },
+        {
+          "at": "08:49",
+          "minutes": 206
+        },
+        {
+          "at": "09:36",
+          "minutes": 189
+        },
+        {
+          "at": "12:01",
+          "minutes": 189
+        },
+        {
+          "at": "13:56",
+          "minutes": 164
+        },
+        {
+          "at": "14:22",
+          "minutes": 208
+        },
+        {
+          "at": "15:54",
+          "minutes": 166
+        },
+        {
+          "at": "17:01",
+          "minutes": 189
+        },
+        {
+          "at": "19:15",
+          "minutes": 190
+        },
+        {
+          "at": "19:41",
+          "minutes": 189
+        }
+      ],
+      "duration_min": [
+        164,
+        208
+      ],
+      "note": "11 trains a day in this direction (EP9121 06:11, EP9123 07:26, EG9343 08:49, EP9223 09:36, EP9225 12:01, EX9109 13:56, EG9449 14:22, EX9209 15:54, EP9133 17:01, EP9233 19:15, EP9135 19:41); 164-208 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-tapah-road-butterworth",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "tapah-road",
+      "to": "butterworth",
+      "departures": [
+        {
+          "at": "20:18",
+          "minutes": 144
+        }
+      ],
+      "duration_min": [
+        144,
+        144
+      ],
+      "note": "1 train a day in this direction (EG9352 20:18); 144-144 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-tapah-road-gemas",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "tapah-road",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "10:13",
+          "minutes": 269
+        },
+        {
+          "at": "15:47",
+          "minutes": 273
+        }
+      ],
+      "duration_min": [
+        269,
+        273
+      ],
+      "note": "2 trains a day in this direction (EG9343 10:13, EG9449 15:47); 269-273 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-tapah-road-ipoh",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "tapah-road",
+      "to": "ipoh",
+      "departures": [
+        {
+          "at": "10:53",
+          "minutes": 36
+        },
+        {
+          "at": "14:12",
+          "minutes": 36
+        },
+        {
+          "at": "16:58",
+          "minutes": 36
+        },
+        {
+          "at": "20:18",
+          "minutes": 38
+        },
+        {
+          "at": "21:03",
+          "minutes": 36
+        },
+        {
+          "at": "23:58",
+          "minutes": 36
+        }
+      ],
+      "duration_min": [
+        36,
+        38
+      ],
+      "note": "6 trains a day in this direction (EG9044 10:53, EG9442 14:12, EG9052 16:58, EG9352 20:18, EG9056 21:03, EG9058 23:58); 36-38 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-tapah-road-jb-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "tapah-road",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "15:47",
+          "minutes": 403
+        }
+      ],
+      "duration_min": [
+        403,
+        403
+      ],
+      "note": "1 train a day in this direction (EG9449 15:47); 403-403 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-ets-tapah-road-kl-sentral",
+      "mode": "rail",
+      "line": "KTM ETS",
+      "from": "tapah-road",
+      "to": "kl-sentral",
+      "departures": [
+        {
+          "at": "05:36",
+          "minutes": 118
+        },
+        {
+          "at": "09:36",
+          "minutes": 118
+        },
+        {
+          "at": "10:13",
+          "minutes": 122
+        },
+        {
+          "at": "12:41",
+          "minutes": 118
+        },
+        {
+          "at": "15:47",
+          "minutes": 123
+        },
+        {
+          "at": "19:36",
+          "minutes": 118
+        }
+      ],
+      "duration_min": [
+        118,
+        123
+      ],
+      "note": "6 trains a day in this direction (EG9041 05:36, EG9045 09:36, EG9343 10:13, EG9049 12:41, EG9449 15:47, EG9055 19:36); 118-123 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "23:30",
+          "minutes": 557
+        }
+      ],
+      "duration_min": [
+        557,
+        557
+      ],
+      "note": "1 train a day in this direction (ERT27 23:30); 557-557 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "07:13",
+          "minutes": 146
+        },
+        {
+          "at": "10:28",
+          "minutes": 113
+        },
+        {
+          "at": "19:01",
+          "minutes": 152
+        },
+        {
+          "at": "23:30",
+          "minutes": 130
+        }
+      ],
+      "duration_min": [
+        113,
+        152
+      ],
+      "note": "4 trains a day in this direction (SH51 07:13, SH53 10:28, SH57 19:01, ERT27 23:30); 113-152 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "23:30",
+          "minutes": 750
+        }
+      ],
+      "duration_min": [
+        750,
+        750
+      ],
+      "note": "1 train a day in this direction (ERT27 23:30); 750-750 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "23:30",
+          "minutes": 321
+        }
+      ],
+      "duration_min": [
+        321,
+        321
+      ],
+      "note": "1 train a day in this direction (ERT27 23:30); 321-321 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "23:30",
+          "minutes": 656
+        }
+      ],
+      "duration_min": [
+        656,
+        656
+      ],
+      "note": "1 train a day in this direction (ERT27 23:30); 656-656 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "06:12",
+          "minutes": 133
+        },
+        {
+          "at": "09:22",
+          "minutes": 103
+        },
+        {
+          "at": "14:55",
+          "minutes": 103
+        },
+        {
+          "at": "17:56",
+          "minutes": 100
+        },
+        {
+          "at": "19:22",
+          "minutes": 102
+        }
+      ],
+      "duration_min": [
+        100,
+        133
+      ],
+      "note": "5 trains a day in this direction (ERT26 06:12, SH52 09:22, SH56 14:55, SH58 17:56, SH60 19:22); 100-133 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "07:13",
+          "minutes": 247
+        },
+        {
+          "at": "23:30",
+          "minutes": 267
+        }
+      ],
+      "duration_min": [
+        247,
+        267
+      ],
+      "note": "2 trains a day in this direction (SH51 07:13, ERT27 23:30); 247-267 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "23:30",
+          "minutes": 582
+        }
+      ],
+      "duration_min": [
+        582,
+        582
+      ],
+      "note": "1 train a day in this direction (ERT27 23:30); 582-582 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "06:12",
+          "minutes": 253
+        },
+        {
+          "at": "09:22",
+          "minutes": 206
+        },
+        {
+          "at": "14:55",
+          "minutes": 206
+        },
+        {
+          "at": "17:56",
+          "minutes": 226
+        },
+        {
+          "at": "19:22",
+          "minutes": 225
+        }
+      ],
+      "duration_min": [
+        206,
+        253
+      ],
+      "note": "5 trains a day in this direction (ERT26 06:12, SH52 09:22, SH56 14:55, SH58 17:56, SH60 19:22); 206-253 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-dabong-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "dabong",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "06:12",
+          "minutes": 235
+        },
+        {
+          "at": "09:22",
+          "minutes": 190
+        },
+        {
+          "at": "14:55",
+          "minutes": 190
+        },
+        {
+          "at": "17:56",
+          "minutes": 211
+        },
+        {
+          "at": "19:22",
+          "minutes": 210
+        }
+      ],
+      "duration_min": [
+        190,
+        235
+      ],
+      "note": "5 trains a day in this direction (ERT26 06:12, SH52 09:22, SH56 14:55, SH58 17:56, SH60 19:22); 190-235 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "21:25",
+          "minutes": 527
+        }
+      ],
+      "duration_min": [
+        527,
+        527
+      ],
+      "note": "1 train a day in this direction (ERT26 21:25); 527-527 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "21:25",
+          "minutes": 398
+        }
+      ],
+      "duration_min": [
+        398,
+        398
+      ],
+      "note": "1 train a day in this direction (ERT26 21:25); 398-398 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "08:47",
+          "minutes": 193
+        }
+      ],
+      "duration_min": [
+        193,
+        193
+      ],
+      "note": "1 train a day in this direction (ERT27 08:47); 193-193 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "09:00",
+          "minutes": 224
+        },
+        {
+          "at": "15:35",
+          "minutes": 224
+        },
+        {
+          "at": "21:25",
+          "minutes": 227
+        }
+      ],
+      "duration_min": [
+        224,
+        227
+      ],
+      "note": "3 trains a day in this direction (SH34 09:00, SH38 15:35, ERT26 21:25); 224-227 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "08:47",
+          "minutes": 99
+        }
+      ],
+      "duration_min": [
+        99,
+        99
+      ],
+      "note": "1 train a day in this direction (ERT27 08:47); 99-99 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "21:25",
+          "minutes": 660
+        }
+      ],
+      "duration_min": [
+        660,
+        660
+      ],
+      "note": "1 train a day in this direction (ERT26 21:25); 660-660 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "09:00",
+          "minutes": 285
+        },
+        {
+          "at": "15:35",
+          "minutes": 285
+        },
+        {
+          "at": "21:25",
+          "minutes": 290
+        }
+      ],
+      "duration_min": [
+        285,
+        290
+      ],
+      "note": "3 trains a day in this direction (SH34 09:00, SH38 15:35, ERT26 21:25); 285-290 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "08:47",
+          "minutes": 25
+        }
+      ],
+      "duration_min": [
+        25,
+        25
+      ],
+      "note": "1 train a day in this direction (ERT27 08:47); 25-25 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "21:25",
+          "minutes": 780
+        }
+      ],
+      "duration_min": [
+        780,
+        780
+      ],
+      "note": "1 train a day in this direction (ERT26 21:25); 780-780 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gemas-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gemas",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "21:25",
+          "minutes": 762
+        }
+      ],
+      "duration_min": [
+        762,
+        762
+      ],
+      "note": "1 train a day in this direction (ERT26 21:25); 762-762 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "04:03",
+          "minutes": 129
+        },
+        {
+          "at": "07:20",
+          "minutes": 122
+        },
+        {
+          "at": "16:00",
+          "minutes": 116
+        },
+        {
+          "at": "17:25",
+          "minutes": 117
+        }
+      ],
+      "duration_min": [
+        116,
+        129
+      ],
+      "note": "4 trains a day in this direction (ERT26 04:03, SH52 07:20, SH58 16:00, SH60 17:25); 116-129 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "01:40",
+          "minutes": 427
+        }
+      ],
+      "duration_min": [
+        427,
+        427
+      ],
+      "note": "1 train a day in this direction (ERT27 01:40); 427-427 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "01:40",
+          "minutes": 620
+        }
+      ],
+      "duration_min": [
+        620,
+        620
+      ],
+      "note": "1 train a day in this direction (ERT27 01:40); 620-620 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "01:40",
+          "minutes": 191
+        }
+      ],
+      "duration_min": [
+        191,
+        191
+      ],
+      "note": "1 train a day in this direction (ERT27 01:40); 191-191 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "01:40",
+          "minutes": 526
+        }
+      ],
+      "duration_min": [
+        526,
+        526
+      ],
+      "note": "1 train a day in this direction (ERT27 01:40); 526-526 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "04:03",
+          "minutes": 262
+        },
+        {
+          "at": "07:20",
+          "minutes": 225
+        },
+        {
+          "at": "16:00",
+          "minutes": 216
+        },
+        {
+          "at": "17:25",
+          "minutes": 219
+        }
+      ],
+      "duration_min": [
+        216,
+        262
+      ],
+      "note": "4 trains a day in this direction (ERT26 04:03, SH52 07:20, SH58 16:00, SH60 17:25); 216-262 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "01:40",
+          "minutes": 137
+        },
+        {
+          "at": "09:39",
+          "minutes": 101
+        },
+        {
+          "at": "21:40",
+          "minutes": 101
+        }
+      ],
+      "duration_min": [
+        101,
+        137
+      ],
+      "note": "3 trains a day in this direction (ERT27 01:40, SH51 09:39, SH59 21:40); 101-137 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "01:40",
+          "minutes": 452
+        }
+      ],
+      "duration_min": [
+        452,
+        452
+      ],
+      "note": "1 train a day in this direction (ERT27 01:40); 452-452 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "04:03",
+          "minutes": 382
+        },
+        {
+          "at": "07:20",
+          "minutes": 328
+        },
+        {
+          "at": "16:00",
+          "minutes": 342
+        },
+        {
+          "at": "17:25",
+          "minutes": 342
+        }
+      ],
+      "duration_min": [
+        328,
+        382
+      ],
+      "note": "4 trains a day in this direction (ERT26 04:03, SH52 07:20, SH58 16:00, SH60 17:25); 328-382 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-gua-musang-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "gua-musang",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "04:03",
+          "minutes": 364
+        },
+        {
+          "at": "07:20",
+          "minutes": 312
+        },
+        {
+          "at": "16:00",
+          "minutes": 327
+        },
+        {
+          "at": "17:25",
+          "minutes": 327
+        }
+      ],
+      "duration_min": [
+        312,
+        364
+      ],
+      "note": "4 trains a day in this direction (ERT26 04:03, SH52 07:20, SH58 16:00, SH60 17:25); 312-364 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 732
+        }
+      ],
+      "duration_min": [
+        732,
+        732
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 732-732 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 205
+        }
+      ],
+      "duration_min": [
+        205,
+        205
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 205-205 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 603
+        }
+      ],
+      "duration_min": [
+        603,
+        603
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 603-603 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 432
+        }
+      ],
+      "duration_min": [
+        432,
+        432
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 432-432 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 97
+        }
+      ],
+      "duration_min": [
+        97,
+        97
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 97-97 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 865
+        }
+      ],
+      "duration_min": [
+        865,
+        865
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 865-865 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 495
+        }
+      ],
+      "duration_min": [
+        495,
+        495
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 495-495 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 172
+        }
+      ],
+      "duration_min": [
+        172,
+        172
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 172-172 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 985
+        }
+      ],
+      "duration_min": [
+        985,
+        985
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 985-985 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jb-sentral-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jb-sentral",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "18:00",
+          "minutes": 967
+        }
+      ],
+      "duration_min": [
+        967,
+        967
+      ],
+      "note": "1 train a day in this direction (ERT26 18:00); 967-967 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "01:12",
+          "minutes": 300
+        }
+      ],
+      "duration_min": [
+        300,
+        300
+      ],
+      "note": "1 train a day in this direction (ERT26 01:12); 300-300 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "04:51",
+          "minutes": 236
+        },
+        {
+          "at": "10:30",
+          "minutes": 245
+        },
+        {
+          "at": "17:05",
+          "minutes": 245
+        }
+      ],
+      "duration_min": [
+        236,
+        245
+      ],
+      "note": "3 trains a day in this direction (ERT27 04:51, SH35 10:30, SH39 17:05); 236-245 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "01:12",
+          "minutes": 171
+        }
+      ],
+      "duration_min": [
+        171,
+        171
+      ],
+      "note": "1 train a day in this direction (ERT26 01:12); 171-171 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "04:51",
+          "minutes": 429
+        }
+      ],
+      "duration_min": [
+        429,
+        429
+      ],
+      "note": "1 train a day in this direction (ERT27 04:51); 429-429 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "04:51",
+          "minutes": 335
+        }
+      ],
+      "duration_min": [
+        335,
+        335
+      ],
+      "note": "1 train a day in this direction (ERT27 04:51); 335-335 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "01:12",
+          "minutes": 433
+        }
+      ],
+      "duration_min": [
+        433,
+        433
+      ],
+      "note": "1 train a day in this direction (ERT26 01:12); 433-433 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "01:12",
+          "minutes": 63
+        },
+        {
+          "at": "12:44",
+          "minutes": 61
+        },
+        {
+          "at": "19:19",
+          "minutes": 61
+        }
+      ],
+      "duration_min": [
+        61,
+        63
+      ],
+      "note": "3 trains a day in this direction (ERT26 01:12, SH34 12:44, SH38 19:19); 61-63 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "04:51",
+          "minutes": 261
+        }
+      ],
+      "duration_min": [
+        261,
+        261
+      ],
+      "note": "1 train a day in this direction (ERT27 04:51); 261-261 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "01:12",
+          "minutes": 553
+        }
+      ],
+      "duration_min": [
+        553,
+        553
+      ],
+      "note": "1 train a day in this direction (ERT26 01:12); 553-553 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-jerantut-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "jerantut",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "01:12",
+          "minutes": 535
+        }
+      ],
+      "duration_min": [
+        535,
+        535
+      ],
+      "note": "1 train a day in this direction (ERT26 01:12); 535-535 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 635
+        }
+      ],
+      "duration_min": [
+        635,
+        635
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 635-635 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 108
+        }
+      ],
+      "duration_min": [
+        108,
+        108
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 108-108 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 506
+        }
+      ],
+      "duration_min": [
+        506,
+        506
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 506-506 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "10:26",
+          "minutes": 94
+        }
+      ],
+      "duration_min": [
+        94,
+        94
+      ],
+      "note": "1 train a day in this direction (ERT27 10:26); 94-94 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 335
+        }
+      ],
+      "duration_min": [
+        335,
+        335
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 335-335 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 768
+        }
+      ],
+      "duration_min": [
+        768,
+        768
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 768-768 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 398
+        }
+      ],
+      "duration_min": [
+        398,
+        398
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 398-398 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 75
+        }
+      ],
+      "duration_min": [
+        75,
+        75
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 75-75 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 888
+        }
+      ],
+      "duration_min": [
+        888,
+        888
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 888-888 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kluang-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kluang",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "19:37",
+          "minutes": 870
+        }
+      ],
+      "duration_min": [
+        870,
+        870
+      ],
+      "note": "1 train a day in this direction (ERT26 19:37); 870-870 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "05:30",
+          "minutes": 103
+        },
+        {
+          "at": "08:11",
+          "minutes": 137
+        },
+        {
+          "at": "11:57",
+          "minutes": 102
+        },
+        {
+          "at": "16:23",
+          "minutes": 158
+        },
+        {
+          "at": "21:23",
+          "minutes": 127
+        }
+      ],
+      "duration_min": [
+        102,
+        158
+      ],
+      "note": "5 trains a day in this direction (SH51 05:30, SH53 08:11, SH55 11:57, SH57 16:23, ERT27 21:23); 102-158 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "21:23",
+          "minutes": 684
+        }
+      ],
+      "duration_min": [
+        684,
+        684
+      ],
+      "note": "1 train a day in this direction (ERT27 21:23); 684-684 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "05:30",
+          "minutes": 249
+        },
+        {
+          "at": "08:11",
+          "minutes": 250
+        },
+        {
+          "at": "16:23",
+          "minutes": 310
+        },
+        {
+          "at": "21:23",
+          "minutes": 257
+        }
+      ],
+      "duration_min": [
+        249,
+        310
+      ],
+      "note": "4 trains a day in this direction (SH51 05:30, SH53 08:11, SH57 16:23, ERT27 21:23); 249-310 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "21:23",
+          "minutes": 877
+        }
+      ],
+      "duration_min": [
+        877,
+        877
+      ],
+      "note": "1 train a day in this direction (ERT27 21:23); 877-877 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "21:23",
+          "minutes": 448
+        }
+      ],
+      "duration_min": [
+        448,
+        448
+      ],
+      "note": "1 train a day in this direction (ERT27 21:23); 448-448 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "21:23",
+          "minutes": 783
+        }
+      ],
+      "duration_min": [
+        783,
+        783
+      ],
+      "note": "1 train a day in this direction (ERT27 21:23); 783-783 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "05:30",
+          "minutes": 350
+        },
+        {
+          "at": "21:23",
+          "minutes": 394
+        }
+      ],
+      "duration_min": [
+        350,
+        394
+      ],
+      "note": "2 trains a day in this direction (SH51 05:30, ERT27 21:23); 350-394 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "21:23",
+          "minutes": 709
+        }
+      ],
+      "duration_min": [
+        709,
+        709
+      ],
+      "note": "1 train a day in this direction (ERT27 21:23); 709-709 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "08:25",
+          "minutes": 120
+        },
+        {
+          "at": "11:05",
+          "minutes": 103
+        },
+        {
+          "at": "16:38",
+          "minutes": 103
+        },
+        {
+          "at": "19:36",
+          "minutes": 126
+        },
+        {
+          "at": "21:04",
+          "minutes": 123
+        }
+      ],
+      "duration_min": [
+        103,
+        126
+      ],
+      "note": "5 trains a day in this direction (ERT26 08:25, SH52 11:05, SH56 16:38, SH58 19:36, SH60 21:04); 103-126 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-krai-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-krai",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "08:25",
+          "minutes": 102
+        },
+        {
+          "at": "11:05",
+          "minutes": 87
+        },
+        {
+          "at": "16:38",
+          "minutes": 87
+        },
+        {
+          "at": "19:36",
+          "minutes": 111
+        },
+        {
+          "at": "21:04",
+          "minutes": 108
+        }
+      ],
+      "duration_min": [
+        87,
+        111
+      ],
+      "note": "5 trains a day in this direction (ERT26 08:25, SH52 11:05, SH56 16:38, SH58 19:36, SH60 21:04); 87-111 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "02:15",
+          "minutes": 237
+        },
+        {
+          "at": "15:40",
+          "minutes": 222
+        }
+      ],
+      "duration_min": [
+        222,
+        237
+      ],
+      "note": "2 trains a day in this direction (ERT26 02:15, SH60 15:40); 222-237 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "03:57",
+          "minutes": 290
+        },
+        {
+          "at": "09:30",
+          "minutes": 305
+        },
+        {
+          "at": "16:05",
+          "minutes": 305
+        }
+      ],
+      "duration_min": [
+        290,
+        305
+      ],
+      "note": "3 trains a day in this direction (ERT27 03:57, SH35 09:30, SH39 16:05); 290-305 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "02:15",
+          "minutes": 108
+        },
+        {
+          "at": "05:35",
+          "minutes": 101
+        },
+        {
+          "at": "15:40",
+          "minutes": 105
+        }
+      ],
+      "duration_min": [
+        101,
+        108
+      ],
+      "note": "3 trains a day in this direction (ERT26 02:15, SH50 05:35, SH60 15:40); 101-108 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "03:57",
+          "minutes": 483
+        }
+      ],
+      "duration_min": [
+        483,
+        483
+      ],
+      "note": "1 train a day in this direction (ERT27 03:57); 483-483 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "03:57",
+          "minutes": 54
+        },
+        {
+          "at": "09:30",
+          "minutes": 60
+        },
+        {
+          "at": "16:05",
+          "minutes": 60
+        }
+      ],
+      "duration_min": [
+        54,
+        60
+      ],
+      "note": "3 trains a day in this direction (ERT27 03:57, SH35 09:30, SH39 16:05); 54-60 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "03:57",
+          "minutes": 389
+        }
+      ],
+      "duration_min": [
+        389,
+        389
+      ],
+      "note": "1 train a day in this direction (ERT27 03:57); 389-389 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "02:15",
+          "minutes": 370
+        },
+        {
+          "at": "15:40",
+          "minutes": 324
+        }
+      ],
+      "duration_min": [
+        324,
+        370
+      ],
+      "note": "2 trains a day in this direction (ERT26 02:15, SH60 15:40); 324-370 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "03:57",
+          "minutes": 315
+        }
+      ],
+      "duration_min": [
+        315,
+        315
+      ],
+      "note": "1 train a day in this direction (ERT27 03:57); 315-315 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "02:15",
+          "minutes": 490
+        },
+        {
+          "at": "15:40",
+          "minutes": 447
+        }
+      ],
+      "duration_min": [
+        447,
+        490
+      ],
+      "note": "2 trains a day in this direction (ERT26 02:15, SH60 15:40); 447-490 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-kuala-lipis-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "kuala-lipis",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "02:15",
+          "minutes": 472
+        },
+        {
+          "at": "15:40",
+          "minutes": 432
+        }
+      ],
+      "duration_min": [
+        432,
+        472
+      ],
+      "note": "2 trains a day in this direction (ERT26 02:15, SH60 15:40); 432-472 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 560
+        }
+      ],
+      "duration_min": [
+        560,
+        560
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 560-560 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 33
+        }
+      ],
+      "duration_min": [
+        33,
+        33
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 33-33 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 431
+        }
+      ],
+      "duration_min": [
+        431,
+        431
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 431-431 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "09:12",
+          "minutes": 168
+        }
+      ],
+      "duration_min": [
+        168,
+        168
+      ],
+      "note": "1 train a day in this direction (ERT27 09:12); 168-168 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 260
+        }
+      ],
+      "duration_min": [
+        260,
+        260
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 260-260 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "09:12",
+          "minutes": 74
+        }
+      ],
+      "duration_min": [
+        74,
+        74
+      ],
+      "note": "1 train a day in this direction (ERT27 09:12); 74-74 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 693
+        }
+      ],
+      "duration_min": [
+        693,
+        693
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 693-693 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 323
+        }
+      ],
+      "duration_min": [
+        323,
+        323
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 323-323 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 813
+        }
+      ],
+      "duration_min": [
+        813,
+        813
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 813-813 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-segamat-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "segamat",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "20:52",
+          "minutes": 795
+        }
+      ],
+      "duration_min": [
+        795,
+        795
+      ],
+      "note": "1 train a day in this direction (ERT26 20:52); 795-795 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "03:50",
+          "minutes": 203
+        },
+        {
+          "at": "06:35",
+          "minutes": 233
+        },
+        {
+          "at": "09:35",
+          "minutes": 244
+        },
+        {
+          "at": "14:40",
+          "minutes": 261
+        },
+        {
+          "at": "19:25",
+          "minutes": 245
+        }
+      ],
+      "duration_min": [
+        203,
+        261
+      ],
+      "note": "5 trains a day in this direction (SH51 03:50, SH53 06:35, SH55 09:35, SH57 14:40, ERT27 19:25); 203-261 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "19:25",
+          "minutes": 802
+        }
+      ],
+      "duration_min": [
+        802,
+        802
+      ],
+      "note": "1 train a day in this direction (ERT27 19:25); 802-802 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "03:50",
+          "minutes": 349
+        },
+        {
+          "at": "06:35",
+          "minutes": 346
+        },
+        {
+          "at": "14:40",
+          "minutes": 413
+        },
+        {
+          "at": "19:25",
+          "minutes": 375
+        }
+      ],
+      "duration_min": [
+        346,
+        413
+      ],
+      "note": "4 trains a day in this direction (SH51 03:50, SH53 06:35, SH57 14:40, ERT27 19:25); 346-413 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "19:25",
+          "minutes": 995
+        }
+      ],
+      "duration_min": [
+        995,
+        995
+      ],
+      "note": "1 train a day in this direction (ERT27 19:25); 995-995 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "19:25",
+          "minutes": 566
+        }
+      ],
+      "duration_min": [
+        566,
+        566
+      ],
+      "note": "1 train a day in this direction (ERT27 19:25); 566-566 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "19:25",
+          "minutes": 901
+        }
+      ],
+      "duration_min": [
+        901,
+        901
+      ],
+      "note": "1 train a day in this direction (ERT27 19:25); 901-901 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "03:50",
+          "minutes": 100
+        },
+        {
+          "at": "06:35",
+          "minutes": 96
+        },
+        {
+          "at": "09:35",
+          "minutes": 142
+        },
+        {
+          "at": "14:40",
+          "minutes": 103
+        },
+        {
+          "at": "19:25",
+          "minutes": 118
+        }
+      ],
+      "duration_min": [
+        96,
+        142
+      ],
+      "note": "5 trains a day in this direction (SH51 03:50, SH53 06:35, SH55 09:35, SH57 14:40, ERT27 19:25); 96-142 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "03:50",
+          "minutes": 450
+        },
+        {
+          "at": "19:25",
+          "minutes": 512
+        }
+      ],
+      "duration_min": [
+        450,
+        512
+      ],
+      "note": "2 trains a day in this direction (SH51 03:50, ERT27 19:25); 450-512 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "19:25",
+          "minutes": 827
+        }
+      ],
+      "duration_min": [
+        827,
+        827
+      ],
+      "note": "1 train a day in this direction (ERT27 19:25); 827-827 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-tumpat-wakaf-bharu",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "tumpat",
+      "to": "wakaf-bharu",
+      "departures": [
+        {
+          "at": "03:50",
+          "minutes": 16
+        },
+        {
+          "at": "06:35",
+          "minutes": 16
+        },
+        {
+          "at": "09:35",
+          "minutes": 15
+        },
+        {
+          "at": "14:40",
+          "minutes": 17
+        },
+        {
+          "at": "19:25",
+          "minutes": 21
+        }
+      ],
+      "duration_min": [
+        15,
+        21
+      ],
+      "note": "5 trains a day in this direction (SH51 03:50, SH53 06:35, SH55 09:35, SH57 14:40, ERT27 19:25); 15-21 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-dabong",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "dabong",
+      "departures": [
+        {
+          "at": "04:06",
+          "minutes": 187
+        },
+        {
+          "at": "06:51",
+          "minutes": 217
+        },
+        {
+          "at": "09:50",
+          "minutes": 229
+        },
+        {
+          "at": "14:57",
+          "minutes": 244
+        },
+        {
+          "at": "19:46",
+          "minutes": 224
+        }
+      ],
+      "duration_min": [
+        187,
+        244
+      ],
+      "note": "5 trains a day in this direction (SH51 04:06, SH53 06:51, SH55 09:50, SH57 14:57, ERT27 19:46); 187-244 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-gemas",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "gemas",
+      "departures": [
+        {
+          "at": "19:46",
+          "minutes": 781
+        }
+      ],
+      "duration_min": [
+        781,
+        781
+      ],
+      "note": "1 train a day in this direction (ERT27 19:46); 781-781 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-gua-musang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "gua-musang",
+      "departures": [
+        {
+          "at": "04:06",
+          "minutes": 333
+        },
+        {
+          "at": "06:51",
+          "minutes": 330
+        },
+        {
+          "at": "14:57",
+          "minutes": 396
+        },
+        {
+          "at": "19:46",
+          "minutes": 354
+        }
+      ],
+      "duration_min": [
+        330,
+        396
+      ],
+      "note": "4 trains a day in this direction (SH51 04:06, SH53 06:51, SH57 14:57, ERT27 19:46); 330-396 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-jb-sentral",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "jb-sentral",
+      "departures": [
+        {
+          "at": "19:46",
+          "minutes": 974
+        }
+      ],
+      "duration_min": [
+        974,
+        974
+      ],
+      "note": "1 train a day in this direction (ERT27 19:46); 974-974 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-jerantut",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "jerantut",
+      "departures": [
+        {
+          "at": "19:46",
+          "minutes": 545
+        }
+      ],
+      "duration_min": [
+        545,
+        545
+      ],
+      "note": "1 train a day in this direction (ERT27 19:46); 545-545 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-kluang",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "kluang",
+      "departures": [
+        {
+          "at": "19:46",
+          "minutes": 880
+        }
+      ],
+      "duration_min": [
+        880,
+        880
+      ],
+      "note": "1 train a day in this direction (ERT27 19:46); 880-880 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-kuala-krai",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "kuala-krai",
+      "departures": [
+        {
+          "at": "04:06",
+          "minutes": 84
+        },
+        {
+          "at": "06:51",
+          "minutes": 80
+        },
+        {
+          "at": "09:50",
+          "minutes": 127
+        },
+        {
+          "at": "14:57",
+          "minutes": 86
+        },
+        {
+          "at": "19:46",
+          "minutes": 97
+        }
+      ],
+      "duration_min": [
+        80,
+        127
+      ],
+      "note": "5 trains a day in this direction (SH51 04:06, SH53 06:51, SH55 09:50, SH57 14:57, ERT27 19:46); 80-127 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-kuala-lipis",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "kuala-lipis",
+      "departures": [
+        {
+          "at": "04:06",
+          "minutes": 434
+        },
+        {
+          "at": "19:46",
+          "minutes": 491
+        }
+      ],
+      "duration_min": [
+        434,
+        491
+      ],
+      "note": "2 trains a day in this direction (SH51 04:06, ERT27 19:46); 434-491 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-segamat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "segamat",
+      "departures": [
+        {
+          "at": "19:46",
+          "minutes": 806
+        }
+      ],
+      "duration_min": [
+        806,
+        806
+      ],
+      "note": "1 train a day in this direction (ERT27 19:46); 806-806 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-intercity-wakaf-bharu-tumpat",
+      "mode": "rail",
+      "line": "KTM Intercity East Coast",
+      "from": "wakaf-bharu",
+      "to": "tumpat",
+      "departures": [
+        {
+          "at": "10:07",
+          "minutes": 18
+        },
+        {
+          "at": "12:32",
+          "minutes": 16
+        },
+        {
+          "at": "18:05",
+          "minutes": 16
+        },
+        {
+          "at": "21:27",
+          "minutes": 15
+        },
+        {
+          "at": "22:52",
+          "minutes": 15
+        }
+      ],
+      "duration_min": [
+        15,
+        18
+      ],
+      "note": "5 trains a day in this direction (ERT26 10:07, SH52 12:32, SH56 18:05, SH58 21:27, SH60 22:52); 15-18 minutes, from KTMB's published timetable."
+    },
+    {
+      "id": "rail-klia-ekspres-kl-sentral-klia-t1",
+      "mode": "rail",
+      "line": "KLIA Ekspres",
+      "from": "kl-sentral",
+      "to": "klia-t1",
+      "window": [
+        "05:00",
+        "00:00"
+      ],
+      "every_min": [
+        20,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        28,
+        37
+      ],
+      "both_ways": true,
+      "note": "Every 20 minutes 05:00-00:00 (operator's schedule from 8 December 2025); 28 minutes, about 37 after 23:00 when trains stop at all stations."
+    },
+    {
+      "id": "rail-klia-ekspres-kl-sentral-klia-t2",
+      "mode": "rail",
+      "line": "KLIA Ekspres",
+      "from": "kl-sentral",
+      "to": "klia-t2",
+      "window": [
+        "05:00",
+        "00:00"
+      ],
+      "every_min": [
+        20,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        33,
+        40
+      ],
+      "both_ways": true,
+      "note": "Every 20 minutes 05:00-00:00 (operator's schedule from 8 December 2025); 33 minutes, about 40 after 23:00."
+    },
+    {
+      "id": "bus-tbs-melaka-sentral",
+      "mode": "bus",
+      "line": "Express bus",
+      "from": "tbs",
+      "to": "melaka-sentral",
+      "window": [
+        "07:00",
+        "22:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        130,
+        165
+      ],
+      "both_ways": true,
+      "note": "Approximate: many operators, a bus about every 20-40 minutes 07:00-22:30; about 2 h 10 min-2 h 45 min with traffic. From a ticket-agent listing, not an operator timetable."
+    },
+    {
+      "id": "bus-tbs-tanah-rata",
+      "mode": "bus",
+      "line": "Express bus",
+      "from": "tbs",
+      "to": "tanah-rata",
+      "window": [
+        "08:15",
+        "17:00"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        210,
+        240
+      ],
+      "both_ways": true,
+      "note": "Approximate: about 10 buses a day 08:15-17:00 (several operators); about 3.5-4 hours. From a ticket-agent listing; the return times are assumed to mirror it."
+    },
+    {
+      "id": "bus-tbs-kuantan-sentral",
+      "mode": "bus",
+      "line": "Express bus",
+      "from": "tbs",
+      "to": "kuantan-sentral",
+      "window": [
+        "07:00",
+        "23:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        210,
+        250
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 15-30 minutes 07:00-23:00; about 3.5-4 hours. From a ticket-agent listing, not an operator timetable."
+    },
+    {
+      "id": "bus-tbs-kuala-perlis",
+      "mode": "bus",
+      "line": "Express bus",
+      "from": "tbs",
+      "to": "kuala-perlis",
+      "window": [
+        "08:00",
+        "23:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        390,
+        440
+      ],
+      "both_ways": true,
+      "note": "Approximate: a bus about every 20-40 minutes, many overnight; about 6.5-7.5 hours, to the Langkawi ferry terminal. From a ticket-agent listing."
+    },
+    {
+      "id": "bus-penang-sentral-kuala-perlis",
+      "mode": "bus",
+      "line": "Express bus",
+      "from": "penang-sentral",
+      "to": "kuala-perlis",
+      "window": [
+        "07:45",
+        "19:30"
+      ],
+      "every_min": [
+        120,
+        240
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: about 6 buses a day 07:45-19:30; about 2.5-3 hours. From a ticket-agent listing; the return times are assumed to mirror it."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "my",
+  "name": "Malaysia, Singapore, and Brunei",
+  "countries": [
+    "MY",
+    "SG",
+    "BN"
+  ],
+  "pbf_url": "https://download.geofabrik.de/asia/malaysia-singapore-brunei/malaysia-singapore-brunei-latest.osm.pbf",
+  "default_timezone": "Asia/Kuala_Lumpur",
+  "currency": "MYR",
+  "elevation": false,
+  "tariffs": {
+    "value_of_time_per_hour": null,
+    "fuel": {
+      "petrol_per_litre": null,
+      "diesel_per_litre": null,
+      "electricity_per_kwh": null
+    },
+    "consumption_per_100km": {
+      "petrol": 7.5,
+      "diesel": 6.0,
+      "hybrid": 4.5,
+      "electric": 17.0
+    },
+    "taxi": null
+  }
+}
