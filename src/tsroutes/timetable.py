@@ -14,7 +14,7 @@ from collections.abc import Callable
 from .errors import ApiError
 from .geo import haversine_m
 
-# A station farther than this from the point is not offered.
+# A station farther than this from the point is not offered. A file may set its own "max_access_m".
 MAX_ACCESS_M = 15_000
 # Up to this many metres the first and last leg are walked; beyond it they are driven.
 WALK_ACCESS_M = 1_500
@@ -46,6 +46,7 @@ class ScheduledTransit:
         self._stations = {station["id"]: station for station in data["stations"]}
         self._street = street_leg
         self._unverified = data.get("status") != "verified"
+        self._max_access_m = data.get("max_access_m") or MAX_ACCESS_M
         # Services that can be ridden, as (service, from id, to id) in each usable direction.
         self._edges: list[tuple[dict, str, str]] = []
         for service in data["services"]:
@@ -59,7 +60,7 @@ class ScheduledTransit:
         found = []
         for station in self._stations.values():
             metres = haversine_m(point[0], point[1], station["lat"], station["lon"])
-            if metres <= MAX_ACCESS_M:
+            if metres <= self._max_access_m:
                 found.append((station, metres))
         found.sort(key=lambda item: item[1])
         return found[:NEAR_STATIONS]

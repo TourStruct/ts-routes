@@ -184,3 +184,73 @@ def test_a_drive_to_or_from_a_station_carries_the_no_live_traffic_caveat(transit
     walk_only = transit.plan(COLOMBO_FORT, KANDY, dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 9, None, False)
     rail = [item for item in walk_only if item["legs"][0]["mode"] == "walk" and item["legs"][-1]["mode"] == "walk"][0]
     assert "NO_LIVE_TRAFFIC" not in rail["summary"]["caveats"]
+
+
+# China: frequency-only high-speed lines between large-city stations.
+SHANGHAI = dt.timezone(dt.timedelta(hours=8))
+
+
+@pytest.fixture(scope="module")
+def cn_data() -> dict:
+    return json.loads((ROOT / "config" / "transit" / "cn.json").read_text())
+
+
+def _cn_point(data: dict, station_id: str) -> tuple[float, float]:
+    station = next(s for s in data["stations"] if s["id"] == station_id)
+    return station["lat"], station["lon"]
+
+
+def test_china_file_is_consistent(cn_data):
+    ids = {station["id"] for station in cn_data["stations"]}
+    assert cn_data["status"] == "not-verified" and cn_data["time_zone"] == "Asia/Shanghai"
+    assert len(ids) == len(cn_data["stations"])
+    for station in cn_data["stations"]:
+        assert 18.0 < station["lat"] < 54.0 and 73.0 < station["lon"] < 135.0
+        assert station["osm"].startswith(("node/", "way/"))
+    for service in cn_data["services"]:
+        assert service["from"] in ids and service["to"] in ids
+        assert not service["departures"] and service["window"] and service["both_ways"]
+        low, high = service["duration_min"]
+        assert 0 < low <= high
+        assert service["window"][0] < service["window"][1]
+
+
+def test_china_beijing_to_shanghai_is_one_ride_with_an_estimated_wait(cn_data):
+    transit = ScheduledTransit(cn_data, street)
+    found = transit.plan(_cn_point(cn_data, "beijing-south"), _cn_point(cn_data, "shanghai-hongqiao"), dt.datetime(2026, 12, 7, 8, 0, tzinfo=SHANGHAI), False, 3, None, False)
+    best = found[0]
+    assert best["summary"]["transfers"] == 0
+    assert [leg["mode"] for leg in best["legs"]] == ["walk", "rail", "walk"]
+    assert best["legs"][1]["duration_range_min"] == [270, 360]
+    for caveat in ("INDICATIVE_TIMETABLE", "TIMETABLE_UNVERIFIED", "WAIT_ESTIMATED"):
+        assert caveat in best["summary"]["caveats"]
+
+
+def test_china_beijing_to_chengdu_changes_once(cn_data):
+    transit = ScheduledTransit(cn_data, street)
+    found = transit.plan(_cn_point(cn_data, "beijing-west"), _cn_point(cn_data, "chengdu-east"), dt.datetime(2026, 12, 7, 7, 30, tzinfo=SHANGHAI), False, 3, None, False)
+    assert found[0]["summary"]["transfers"] == 1
+    assert "TRANSFER_TIME_ASSUMED" in found[0]["summary"]["caveats"]
+
+
+def test_china_late_evening_rolls_to_the_next_morning(cn_data):
+    transit = ScheduledTransit(cn_data, street)
+    found = transit.plan(_cn_point(cn_data, "guangzhou-south"), _cn_point(cn_data, "shenzhen-north"), dt.datetime(2026, 12, 7, 23, 0, tzinfo=SHANGHAI), False, 1, 0, False)
+    assert found[0]["legs"][1]["depart_at"].startswith("2026-12-08T06:")
+
+
+def test_china_city_centre_reaches_a_station_up_to_thirty_km_away(cn_data):
+    """Guangzhou Tianhe is about 17 km from Guangzhou South: beyond Sri Lanka's 15 km, inside China's 30 km."""
+    assert cn_data["max_access_m"] == 30_000
+    transit = ScheduledTransit(cn_data, street)
+    found = transit.plan((23.135, 113.327), (22.541, 114.058), dt.datetime(2026, 12, 8, 8, 0, tzinfo=SHANGHAI), False, 5, None, False)
+    assert found
+    rides = {(leg["from"], leg["to"]) for item in found for leg in item["legs"] if leg["mode"] == "rail"}
+    assert ("Guangzhou East (广州东站)", "Shenzhen (深圳站, Luohu)") in rides or ("Guangzhou South (广州南站)", "Shenzhen Futian (福田站)") in rides
+
+
+def test_a_file_without_its_own_limit_keeps_fifteen_km():
+    data = _two_ride_data()
+    transit = ScheduledTransit(data, street)
+    with pytest.raises(ApiError):
+        transit.plan((5.8, 80.0), (7.0, 80.0), dt.datetime(2026, 12, 7, 7, 0, tzinfo=ZONE), False, 1, None, False)  # about 22 km from A

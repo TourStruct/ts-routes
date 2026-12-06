@@ -76,7 +76,7 @@ A backend that [uses the engine directly](docs/use-the-engine.md) enters at `lam
 | `lambda_handler.py` | The region function's entry point; adds the `x-tsroutes-metrics` header. |
 | `config.py`, `geo.py`, `http.py` | Settings, geometry helpers (metres, WGS84), body decoding and outside HTTP calls. |
 | `transit.py`, `weather.py` | Optional MOTIS public transport and Open-Meteo weather. |
-| `timetable.py` | Indicative public transport from `config/transit/<region>.json` (a walk or drive to a station, one scheduled ride, a walk or drive out). Used only when no MOTIS server is set. |
+| `timetable.py` | Indicative public transport from `config/transit/<region>.json` (a walk or drive to a station, one scheduled ride or two with one change, a walk or drive out). Used only when no MOTIS server is set. Sri Lanka (`lk.json`) and China (`cn.json`) ship one; a file may set `max_access_m` (default 15 km) for how far a station may be. |
 
 ### The public side: `src/tsroutes/platform/`
 

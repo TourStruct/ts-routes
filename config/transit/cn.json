@@ -1,0 +1,1871 @@
+{
+  "region": "cn",
+  "status": "not-verified",
+  "checked_on": null,
+  "time_zone": "Asia/Shanghai",
+  "source": "Station positions from the OpenStreetMap places of the cn build on 2026-12-05. Services written on 2026-12-06 as approximate frequencies and journey-time ranges for the main high-speed lines between large cities; owner-approved 'frequency only'. Not fetched from China Railway (12306) or any timetable, and not verified.",
+  "limitations": [
+    "Main-line high-speed rail between about 37 large-city stations, plus the Guangzhou–Shenzhen intercity: no other conventional trains, metro, city buses or long-distance coaches.",
+    "No fixed departure times: each service has a window, an interval and a journey-time range, so the departure is the next slot in the window and the wait is an estimate.",
+    "Window, interval and journey times are approximate, not from the operator; real trains stop at different stations and some run only on certain days.",
+    "At most one change, at a listed station. A trip between two cities with no listed line or common station is not offered.",
+    "Tickets often sell out, especially around holidays; the file knows nothing of seat availability or fares.",
+    "A station is offered up to 30 km away (max_access_m), because big-city main stations are often far from the centre; beyond 1.5 km the way to the station is a drive."
+  ],
+  "max_access_m": 30000,
+  "stations": [
+    {
+      "id": "beijing-south",
+      "name": "Beijing South (北京南站)",
+      "mode": "rail",
+      "lat": 39.8651083,
+      "lon": 116.3708359,
+      "osm": "way/155610958",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "beijing-west",
+      "name": "Beijing West (北京西站)",
+      "mode": "rail",
+      "lat": 39.8950647,
+      "lon": 116.3182115,
+      "osm": "way/113969009",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "beijing-chaoyang",
+      "name": "Beijing Chaoyang (北京朝阳站)",
+      "mode": "rail",
+      "lat": 39.9433162,
+      "lon": 116.5024181,
+      "osm": "node/1824913462",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tianjin",
+      "name": "Tianjin (天津站)",
+      "mode": "rail",
+      "lat": 39.1370869,
+      "lon": 117.2037031,
+      "osm": "way/1461885836",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "tianjin-west",
+      "name": "Tianjin West (天津西站)",
+      "mode": "rail",
+      "lat": 39.157355,
+      "lon": 117.1571195,
+      "osm": "node/4126740846",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "jinan-west",
+      "name": "Jinan West (济南西站)",
+      "mode": "rail",
+      "lat": 36.6691043,
+      "lon": 116.8882533,
+      "osm": "way/656253294",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "qingdao-north",
+      "name": "Qingdao North (青岛北站)",
+      "mode": "rail",
+      "lat": 36.1694796,
+      "lon": 120.3719797,
+      "osm": "node/5303810100",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nanjing-south",
+      "name": "Nanjing South (南京南站)",
+      "mode": "rail",
+      "lat": 31.9712115,
+      "lon": 118.7927797,
+      "osm": "node/9164163257",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shanghai-hongqiao",
+      "name": "Shanghai Hongqiao (上海虹桥站)",
+      "mode": "rail",
+      "lat": 31.1959975,
+      "lon": 121.3137324,
+      "osm": "node/4460193672",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "suzhou",
+      "name": "Suzhou (苏州站)",
+      "mode": "rail",
+      "lat": 31.3329103,
+      "lon": 120.6064286,
+      "osm": "node/5218876253",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "hangzhou-east",
+      "name": "Hangzhou East (杭州东站)",
+      "mode": "rail",
+      "lat": 30.2932552,
+      "lon": 120.2078951,
+      "osm": "way/533803773",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "hefei-south",
+      "name": "Hefei South (合肥南站)",
+      "mode": "rail",
+      "lat": 31.8009597,
+      "lon": 117.2864849,
+      "osm": "way/512059647",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shijiazhuang",
+      "name": "Shijiazhuang (石家庄站)",
+      "mode": "rail",
+      "lat": 38.0093311,
+      "lon": 114.4806136,
+      "osm": "node/7845001789",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "taiyuan-south",
+      "name": "Taiyuan South (太原南站)",
+      "mode": "rail",
+      "lat": 37.7916634,
+      "lon": 112.6057655,
+      "osm": "node/12603838360",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "zhengzhou-east",
+      "name": "Zhengzhou East (郑州东站)",
+      "mode": "rail",
+      "lat": 34.7600858,
+      "lon": 113.7700204,
+      "osm": "node/5926793058",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "xian-north",
+      "name": "Xi'an North (西安北站)",
+      "mode": "rail",
+      "lat": 34.3810219,
+      "lon": 108.9341245,
+      "osm": "node/9452865058",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "lanzhou-west",
+      "name": "Lanzhou West (兰州西站)",
+      "mode": "rail",
+      "lat": 36.0704443,
+      "lon": 103.7479456,
+      "osm": "node/4329885608",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "wuhan",
+      "name": "Wuhan (武汉站)",
+      "mode": "rail",
+      "lat": 30.6098504,
+      "lon": 114.4189431,
+      "osm": "node/579971406",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "changsha-south",
+      "name": "Changsha South (长沙南站)",
+      "mode": "rail",
+      "lat": 28.1500782,
+      "lon": 113.0598811,
+      "osm": "node/2803078099",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nanchang-west",
+      "name": "Nanchang West (南昌西站)",
+      "mode": "rail",
+      "lat": 28.6266445,
+      "lon": 115.7881925,
+      "osm": "node/2375668088",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "guangzhou-south",
+      "name": "Guangzhou South (广州南站)",
+      "mode": "rail",
+      "lat": 22.991726,
+      "lon": 113.2645482,
+      "osm": "node/5581818525",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shenzhen-north",
+      "name": "Shenzhen North (深圳北站)",
+      "mode": "rail",
+      "lat": 22.6133806,
+      "lon": 114.0250545,
+      "osm": "way/370233869",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "guilin-north",
+      "name": "Guilin North (桂林北站)",
+      "mode": "rail",
+      "lat": 25.3316397,
+      "lon": 110.2988827,
+      "osm": "node/6499726298",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "nanning-east",
+      "name": "Nanning East (南宁东站)",
+      "mode": "rail",
+      "lat": 22.8447744,
+      "lon": 108.4099277,
+      "osm": "node/7691075908",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "guiyang-north",
+      "name": "Guiyang North (贵阳北站)",
+      "mode": "rail",
+      "lat": 26.622752,
+      "lon": 106.6723915,
+      "osm": "node/11434697422",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "kunming-south",
+      "name": "Kunming South (昆明南站)",
+      "mode": "rail",
+      "lat": 24.8730809,
+      "lon": 102.8594017,
+      "osm": "node/4583028884",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "chengdu-east",
+      "name": "Chengdu East (成都东站)",
+      "mode": "rail",
+      "lat": 30.6317593,
+      "lon": 104.1371745,
+      "osm": "node/5616916019",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "chongqing-north",
+      "name": "Chongqing North (重庆北站)",
+      "mode": "rail",
+      "lat": 29.6123216,
+      "lon": 106.5472729,
+      "osm": "node/654769359",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "fuzhou-south",
+      "name": "Fuzhou South (福州南站)",
+      "mode": "rail",
+      "lat": 25.9892567,
+      "lon": 119.3866957,
+      "osm": "node/7719582540",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "xiamen-north",
+      "name": "Xiamen North (厦门北站)",
+      "mode": "rail",
+      "lat": 24.6400179,
+      "lon": 118.0683222,
+      "osm": "node/4525554463",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shenyang-north",
+      "name": "Shenyang North (沈阳北站)",
+      "mode": "rail",
+      "lat": 41.8144633,
+      "lon": 123.4311124,
+      "osm": "node/11224161741",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "dalian-north",
+      "name": "Dalian North (大连北站)",
+      "mode": "rail",
+      "lat": 39.014008,
+      "lon": 121.6028243,
+      "osm": "node/9006301318",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "changchun-west",
+      "name": "Changchun West (长春西站)",
+      "mode": "rail",
+      "lat": 43.8754116,
+      "lon": 125.1959895,
+      "osm": "node/3706316741",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "harbin-west",
+      "name": "Harbin West (哈尔滨西站)",
+      "mode": "rail",
+      "lat": 45.7038298,
+      "lon": 126.5744634,
+      "osm": "node/12756561968",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "guangzhou-east",
+      "name": "Guangzhou East (广州东站)",
+      "mode": "rail",
+      "lat": 23.1536521,
+      "lon": 113.3196207,
+      "osm": "node/7890691571",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shenzhen-futian",
+      "name": "Shenzhen Futian (福田站)",
+      "mode": "rail",
+      "lat": 22.5413178,
+      "lon": 114.0511799,
+      "osm": "node/2310688619",
+      "position": "OpenStreetMap"
+    },
+    {
+      "id": "shenzhen",
+      "name": "Shenzhen (深圳站, Luohu)",
+      "mode": "rail",
+      "lat": 22.534276,
+      "lon": 114.1120945,
+      "osm": "node/7097725032",
+      "position": "OpenStreetMap"
+    }
+  ],
+  "services": [
+    {
+      "id": "rail-beijing-south-tianjin",
+      "mode": "rail",
+      "line": "Beijing–Tianjin intercity",
+      "from": "beijing-south",
+      "to": "tianjin",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        30,
+        40
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 22:00, about 30-40 minutes."
+    },
+    {
+      "id": "rail-beijing-south-tianjin-west",
+      "mode": "rail",
+      "line": "Beijing–Shanghai high-speed",
+      "from": "beijing-south",
+      "to": "tianjin-west",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        40,
+        60
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 22:00, about 40-60 minutes."
+    },
+    {
+      "id": "rail-beijing-south-jinan-west",
+      "mode": "rail",
+      "line": "Beijing–Shanghai high-speed",
+      "from": "beijing-south",
+      "to": "jinan-west",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        85,
+        120
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 85-120 minutes."
+    },
+    {
+      "id": "rail-beijing-south-nanjing-south",
+      "mode": "rail",
+      "line": "Beijing–Shanghai high-speed",
+      "from": "beijing-south",
+      "to": "nanjing-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        195,
+        270
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 195-270 minutes."
+    },
+    {
+      "id": "rail-beijing-south-shanghai-hongqiao",
+      "mode": "rail",
+      "line": "Beijing–Shanghai high-speed",
+      "from": "beijing-south",
+      "to": "shanghai-hongqiao",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        270,
+        360
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 07:00 and 17:30, about 270-360 minutes."
+    },
+    {
+      "id": "rail-beijing-south-qingdao-north",
+      "mode": "rail",
+      "line": "Jinan–Qingdao high-speed",
+      "from": "beijing-south",
+      "to": "qingdao-north",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        260,
+        330
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 07:00 and 17:30, about 260-330 minutes."
+    },
+    {
+      "id": "rail-tianjin-west-jinan-west",
+      "mode": "rail",
+      "line": "Beijing–Shanghai high-speed",
+      "from": "tianjin-west",
+      "to": "jinan-west",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 22:00, about 60-90 minutes."
+    },
+    {
+      "id": "rail-jinan-west-nanjing-south",
+      "mode": "rail",
+      "line": "Beijing–Shanghai high-speed",
+      "from": "jinan-west",
+      "to": "nanjing-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        140,
+        190
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 140-190 minutes."
+    },
+    {
+      "id": "rail-jinan-west-qingdao-north",
+      "mode": "rail",
+      "line": "Jinan–Qingdao high-speed",
+      "from": "jinan-west",
+      "to": "qingdao-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        110,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 110-160 minutes."
+    },
+    {
+      "id": "rail-nanjing-south-shanghai-hongqiao",
+      "mode": "rail",
+      "line": "Beijing–Shanghai / Shanghai–Nanjing",
+      "from": "nanjing-south",
+      "to": "shanghai-hongqiao",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        110
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 22:00, about 60-110 minutes."
+    },
+    {
+      "id": "rail-suzhou-shanghai-hongqiao",
+      "mode": "rail",
+      "line": "Shanghai–Nanjing intercity",
+      "from": "suzhou",
+      "to": "shanghai-hongqiao",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        25,
+        40
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 22:00, about 25-40 minutes."
+    },
+    {
+      "id": "rail-suzhou-nanjing-south",
+      "mode": "rail",
+      "line": "Shanghai–Nanjing intercity",
+      "from": "suzhou",
+      "to": "nanjing-south",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        100
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 60-100 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-hangzhou-east",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "hangzhou-east",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        45,
+        70
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 22:00, about 45-70 minutes."
+    },
+    {
+      "id": "rail-nanjing-south-hangzhou-east",
+      "mode": "rail",
+      "line": "Nanjing–Hangzhou high-speed",
+      "from": "nanjing-south",
+      "to": "hangzhou-east",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 60-90 minutes."
+    },
+    {
+      "id": "rail-nanjing-south-hefei-south",
+      "mode": "rail",
+      "line": "Hefei–Nanjing high-speed",
+      "from": "nanjing-south",
+      "to": "hefei-south",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 60-90 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-hefei-south",
+      "mode": "rail",
+      "line": "Shanghai–Hefei high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "hefei-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 120-180 minutes."
+    },
+    {
+      "id": "rail-hefei-south-wuhan",
+      "mode": "rail",
+      "line": "Hefei–Wuhan high-speed",
+      "from": "hefei-south",
+      "to": "wuhan",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 120-180 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-wuhan",
+      "mode": "rail",
+      "line": "Shanghai–Wuhan high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "wuhan",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        270,
+        330
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 07:00 and 17:30, about 270-330 minutes."
+    },
+    {
+      "id": "rail-beijing-west-shijiazhuang",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "beijing-west",
+      "to": "shijiazhuang",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        65,
+        100
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 65-100 minutes."
+    },
+    {
+      "id": "rail-beijing-west-taiyuan-south",
+      "mode": "rail",
+      "line": "Shijiazhuang–Taiyuan high-speed",
+      "from": "beijing-west",
+      "to": "taiyuan-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        200
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 06:30 and 20:00, about 150-200 minutes."
+    },
+    {
+      "id": "rail-shijiazhuang-taiyuan-south",
+      "mode": "rail",
+      "line": "Shijiazhuang–Taiyuan high-speed",
+      "from": "shijiazhuang",
+      "to": "taiyuan-south",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 22:00, about 60-90 minutes."
+    },
+    {
+      "id": "rail-beijing-west-zhengzhou-east",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "beijing-west",
+      "to": "zhengzhou-east",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        200
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 150-200 minutes."
+    },
+    {
+      "id": "rail-beijing-west-wuhan",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "beijing-west",
+      "to": "wuhan",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        255,
+        330
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 07:00 and 17:30, about 255-330 minutes."
+    },
+    {
+      "id": "rail-beijing-west-changsha-south",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "beijing-west",
+      "to": "changsha-south",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        340,
+        420
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 07:00 and 17:30, about 340-420 minutes."
+    },
+    {
+      "id": "rail-beijing-west-guangzhou-south",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "beijing-west",
+      "to": "guangzhou-south",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        480,
+        600
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 07:00 and 17:30, about 480-600 minutes."
+    },
+    {
+      "id": "rail-beijing-west-shenzhen-north",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou–Shenzhen high-speed",
+      "from": "beijing-west",
+      "to": "shenzhen-north",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        510,
+        630
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 510-630 minutes."
+    },
+    {
+      "id": "rail-beijing-west-xian-north",
+      "mode": "rail",
+      "line": "Zhengzhou–Xi'an high-speed",
+      "from": "beijing-west",
+      "to": "xian-north",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        270,
+        330
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 07:00 and 17:30, about 270-330 minutes."
+    },
+    {
+      "id": "rail-shijiazhuang-zhengzhou-east",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "shijiazhuang",
+      "to": "zhengzhou-east",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        90,
+        130
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 90-130 minutes."
+    },
+    {
+      "id": "rail-zhengzhou-east-wuhan",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "zhengzhou-east",
+      "to": "wuhan",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 120-160 minutes."
+    },
+    {
+      "id": "rail-zhengzhou-east-xian-north",
+      "mode": "rail",
+      "line": "Zhengzhou–Xi'an high-speed",
+      "from": "zhengzhou-east",
+      "to": "xian-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        110,
+        150
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 110-150 minutes."
+    },
+    {
+      "id": "rail-wuhan-changsha-south",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "wuhan",
+      "to": "changsha-south",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        65,
+        100
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 65-100 minutes."
+    },
+    {
+      "id": "rail-wuhan-guangzhou-south",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "wuhan",
+      "to": "guangzhou-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        230,
+        300
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 230-300 minutes."
+    },
+    {
+      "id": "rail-changsha-south-guangzhou-south",
+      "mode": "rail",
+      "line": "Beijing–Guangzhou high-speed",
+      "from": "changsha-south",
+      "to": "guangzhou-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        140,
+        190
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:30 and 20:00, about 140-190 minutes."
+    },
+    {
+      "id": "rail-changsha-south-nanchang-west",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "changsha-south",
+      "to": "nanchang-west",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        90,
+        120
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:00 and 22:00, about 90-120 minutes."
+    },
+    {
+      "id": "rail-nanchang-west-hangzhou-east",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "nanchang-west",
+      "to": "hangzhou-east",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        160,
+        210
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 160-210 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-nanchang-west",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "nanchang-west",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        210,
+        300
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 06:30 and 20:00, about 210-300 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-changsha-south",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "changsha-south",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        270,
+        360
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 07:00 and 17:30, about 270-360 minutes."
+    },
+    {
+      "id": "rail-guangzhou-south-shenzhen-north",
+      "mode": "rail",
+      "line": "Guangzhou–Shenzhen high-speed",
+      "from": "guangzhou-south",
+      "to": "shenzhen-north",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        30,
+        50
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 22:00, about 30-50 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-guangzhou-south",
+      "mode": "rail",
+      "line": "Shanghai–Guangzhou high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "guangzhou-south",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        420,
+        540
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 420-540 minutes."
+    },
+    {
+      "id": "rail-wuhan-chongqing-north",
+      "mode": "rail",
+      "line": "Shanghai–Wuhan–Chengdu high-speed",
+      "from": "wuhan",
+      "to": "chongqing-north",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        330,
+        420
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 07:00 and 17:30, about 330-420 minutes."
+    },
+    {
+      "id": "rail-chongqing-north-chengdu-east",
+      "mode": "rail",
+      "line": "Chengdu–Chongqing high-speed",
+      "from": "chongqing-north",
+      "to": "chengdu-east",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        62,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 10-20 minutes between 06:00 and 22:00, about 62-90 minutes."
+    },
+    {
+      "id": "rail-xian-north-chengdu-east",
+      "mode": "rail",
+      "line": "Xi'an–Chengdu high-speed",
+      "from": "xian-north",
+      "to": "chengdu-east",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        180,
+        260
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 180-260 minutes."
+    },
+    {
+      "id": "rail-xian-north-chongqing-north",
+      "mode": "rail",
+      "line": "Xi'an–Chongqing high-speed",
+      "from": "xian-north",
+      "to": "chongqing-north",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        300,
+        360
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 300-360 minutes."
+    },
+    {
+      "id": "rail-xian-north-lanzhou-west",
+      "mode": "rail",
+      "line": "Xuzhou–Lanzhou high-speed",
+      "from": "xian-north",
+      "to": "lanzhou-west",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        170,
+        220
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 170-220 minutes."
+    },
+    {
+      "id": "rail-chengdu-east-guiyang-north",
+      "mode": "rail",
+      "line": "Chengdu–Guiyang high-speed",
+      "from": "chengdu-east",
+      "to": "guiyang-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        180,
+        240
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 06:30 and 20:00, about 180-240 minutes."
+    },
+    {
+      "id": "rail-chongqing-north-guiyang-north",
+      "mode": "rail",
+      "line": "Chongqing–Guiyang high-speed",
+      "from": "chongqing-north",
+      "to": "guiyang-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        150
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 120-150 minutes."
+    },
+    {
+      "id": "rail-guiyang-north-kunming-south",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "guiyang-north",
+      "to": "kunming-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        180
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 120-180 minutes."
+    },
+    {
+      "id": "rail-changsha-south-guiyang-north",
+      "mode": "rail",
+      "line": "Shanghai–Kunming high-speed",
+      "from": "changsha-south",
+      "to": "guiyang-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        180,
+        240
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 06:30 and 20:00, about 180-240 minutes."
+    },
+    {
+      "id": "rail-guangzhou-south-guiyang-north",
+      "mode": "rail",
+      "line": "Guiyang–Guangzhou high-speed",
+      "from": "guangzhou-south",
+      "to": "guiyang-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        240,
+        300
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 06:30 and 20:00, about 240-300 minutes."
+    },
+    {
+      "id": "rail-guangzhou-south-guilin-north",
+      "mode": "rail",
+      "line": "Guiyang–Guangzhou high-speed",
+      "from": "guangzhou-south",
+      "to": "guilin-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        190
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 150-190 minutes."
+    },
+    {
+      "id": "rail-guilin-north-guiyang-north",
+      "mode": "rail",
+      "line": "Guiyang–Guangzhou high-speed",
+      "from": "guilin-north",
+      "to": "guiyang-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        120,
+        160
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 06:30 and 20:00, about 120-160 minutes."
+    },
+    {
+      "id": "rail-guangzhou-south-nanning-east",
+      "mode": "rail",
+      "line": "Nanning–Guangzhou high-speed",
+      "from": "guangzhou-south",
+      "to": "nanning-east",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        190,
+        240
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 190-240 minutes."
+    },
+    {
+      "id": "rail-guangzhou-south-kunming-south",
+      "mode": "rail",
+      "line": "Kunming–Nanning–Guangzhou high-speed",
+      "from": "guangzhou-south",
+      "to": "kunming-south",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        420,
+        480
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 420-480 minutes."
+    },
+    {
+      "id": "rail-nanning-east-kunming-south",
+      "mode": "rail",
+      "line": "Yunnan–Guangxi high-speed",
+      "from": "nanning-east",
+      "to": "kunming-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        240,
+        300
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 06:30 and 20:00, about 240-300 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-fuzhou-south",
+      "mode": "rail",
+      "line": "Hangzhou–Fuzhou–Shenzhen high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "fuzhou-south",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        40,
+        90
+      ],
+      "departures": null,
+      "duration_min": [
+        270,
+        360
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 40-90 minutes between 07:00 and 17:30, about 270-360 minutes."
+    },
+    {
+      "id": "rail-hangzhou-east-fuzhou-south",
+      "mode": "rail",
+      "line": "Hangzhou–Fuzhou–Shenzhen high-speed",
+      "from": "hangzhou-east",
+      "to": "fuzhou-south",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        230,
+        300
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 230-300 minutes."
+    },
+    {
+      "id": "rail-fuzhou-south-xiamen-north",
+      "mode": "rail",
+      "line": "Fuzhou–Xiamen high-speed",
+      "from": "fuzhou-south",
+      "to": "xiamen-north",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        15,
+        30
+      ],
+      "departures": null,
+      "duration_min": [
+        55,
+        100
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 15-30 minutes between 06:00 and 22:00, about 55-100 minutes."
+    },
+    {
+      "id": "rail-shanghai-hongqiao-xiamen-north",
+      "mode": "rail",
+      "line": "Hangzhou–Fuzhou–Shenzhen high-speed",
+      "from": "shanghai-hongqiao",
+      "to": "xiamen-north",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        330,
+        450
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 330-450 minutes."
+    },
+    {
+      "id": "rail-xiamen-north-shenzhen-north",
+      "mode": "rail",
+      "line": "Xiamen–Shenzhen high-speed",
+      "from": "xiamen-north",
+      "to": "shenzhen-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        210,
+        270
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 210-270 minutes."
+    },
+    {
+      "id": "rail-beijing-chaoyang-shenyang-north",
+      "mode": "rail",
+      "line": "Beijing–Harbin high-speed",
+      "from": "beijing-chaoyang",
+      "to": "shenyang-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        230
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 150-230 minutes."
+    },
+    {
+      "id": "rail-beijing-chaoyang-harbin-west",
+      "mode": "rail",
+      "line": "Beijing–Harbin high-speed",
+      "from": "beijing-chaoyang",
+      "to": "harbin-west",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        300,
+        390
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 300-390 minutes."
+    },
+    {
+      "id": "rail-beijing-chaoyang-changchun-west",
+      "mode": "rail",
+      "line": "Beijing–Harbin high-speed",
+      "from": "beijing-chaoyang",
+      "to": "changchun-west",
+      "window": [
+        "07:00",
+        "17:30"
+      ],
+      "every_min": [
+        60,
+        120
+      ],
+      "departures": null,
+      "duration_min": [
+        240,
+        320
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 60-120 minutes between 07:00 and 17:30, about 240-320 minutes."
+    },
+    {
+      "id": "rail-shenyang-north-changchun-west",
+      "mode": "rail",
+      "line": "Harbin–Dalian high-speed",
+      "from": "shenyang-north",
+      "to": "changchun-west",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        80,
+        120
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 22:00, about 80-120 minutes."
+    },
+    {
+      "id": "rail-shenyang-north-harbin-west",
+      "mode": "rail",
+      "line": "Harbin–Dalian high-speed",
+      "from": "shenyang-north",
+      "to": "harbin-west",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        30,
+        60
+      ],
+      "departures": null,
+      "duration_min": [
+        150,
+        210
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 30-60 minutes between 06:30 and 20:00, about 150-210 minutes."
+    },
+    {
+      "id": "rail-changchun-west-harbin-west",
+      "mode": "rail",
+      "line": "Harbin–Dalian high-speed",
+      "from": "changchun-west",
+      "to": "harbin-west",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        60,
+        90
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:00 and 22:00, about 60-90 minutes."
+    },
+    {
+      "id": "rail-shenyang-north-dalian-north",
+      "mode": "rail",
+      "line": "Harbin–Dalian high-speed",
+      "from": "shenyang-north",
+      "to": "dalian-north",
+      "window": [
+        "06:30",
+        "20:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        90,
+        130
+      ],
+      "both_ways": true,
+      "note": "Approximate: a high-speed train about every 20-40 minutes between 06:30 and 20:00, about 90-130 minutes."
+    },
+    {
+      "id": "rail-guangzhou-east-shenzhen",
+      "mode": "rail",
+      "line": "Guangzhou–Shenzhen railway (intercity)",
+      "from": "guangzhou-east",
+      "to": "shenzhen",
+      "window": [
+        "06:00",
+        "22:00"
+      ],
+      "every_min": [
+        10,
+        20
+      ],
+      "departures": null,
+      "duration_min": [
+        70,
+        100
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 10-20 minutes between 06:00 and 22:00, about 70-100 minutes."
+    },
+    {
+      "id": "rail-guangzhou-south-shenzhen-futian",
+      "mode": "rail",
+      "line": "Guangzhou–Shenzhen–Hong Kong high-speed",
+      "from": "guangzhou-south",
+      "to": "shenzhen-futian",
+      "window": [
+        "06:30",
+        "22:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        30,
+        45
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 20-40 minutes between 06:30 and 22:00, about 30-45 minutes."
+    },
+    {
+      "id": "rail-shenzhen-futian-shenzhen-north",
+      "mode": "rail",
+      "line": "Guangzhou–Shenzhen–Hong Kong high-speed",
+      "from": "shenzhen-futian",
+      "to": "shenzhen-north",
+      "window": [
+        "06:30",
+        "22:00"
+      ],
+      "every_min": [
+        20,
+        40
+      ],
+      "departures": null,
+      "duration_min": [
+        10,
+        15
+      ],
+      "both_ways": true,
+      "note": "Approximate: a train about every 20-40 minutes between 06:30 and 22:00, about 10-15 minutes."
+    }
+  ]
+}
