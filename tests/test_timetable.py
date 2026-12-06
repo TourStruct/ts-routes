@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from tsroutes.errors import ApiError
+from tsroutes.geo import haversine_m
 from tsroutes.timetable import ScheduledTransit
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -366,3 +367,133 @@ def test_malaysia_jungle_line_overnight_train_arrives_the_next_morning(my_data):
     found = transit.plan(_cn_point(my_data, "gemas"), _cn_point(my_data, "wakaf-bharu"), dt.datetime(2026, 12, 7, 20, 0, tzinfo=KL_ZONE), False, 1, 0, False)
     ride = found[0]["legs"][1]
     assert ride["depart_at"].startswith("2026-12-07T21:25") and ride["arrive_at"].startswith("2026-12-08T10:07")
+
+
+# Klang Valley urban rail: lines with stop lists, interchanges between station entries, and one-change trips that never double back.
+HOTEL_ROYAL_KL = (3.14525, 101.71239)
+IPOH_OLD_TOWN = (4.5965, 101.0790)
+
+
+def _station(data: dict, station_id: str) -> dict:
+    return next(s for s in data["stations"] if s["id"] == station_id)
+
+
+def test_malaysia_lines_and_interchanges_are_consistent(my_data):
+    ids = {station["id"] for station in my_data["stations"]}
+    for line in my_data["lines"]:
+        assert set(line["stops"]) <= ids and len(set(line["stops"])) == len(line["stops"])
+        if line.get("trips"):
+            assert all(len(trip) == len(line["stops"]) for trip in line["trips"])
+        else:
+            assert line["minutes"][0] == 0 and line["minutes"] == sorted(line["minutes"]) and len(line["minutes"]) == len(line["stops"])
+            assert line["both_ways"] and line["window"] and line["every_min"]
+    for link in my_data["interchanges"]:
+        a, b = (_station(my_data, station_id) for station_id in link["stations"])
+        assert haversine_m(a["lat"], a["lon"], b["lat"], b["lon"]) <= 400 and 3 <= link["walk_min"] <= 10
+
+
+def test_malaysia_hotel_near_bukit_bintang_takes_the_monorail_to_the_ets(my_data):
+    transit = ScheduledTransit(my_data, street)
+    best = transit.plan(HOTEL_ROYAL_KL, IPOH_OLD_TOWN, dt.datetime(2026, 12, 10, 9, 0, tzinfo=KL_ZONE), False, 3, None, False)[0]
+    assert [leg["mode"] for leg in best["legs"]] == ["walk", "rail", "walk", "rail", "walk"]
+    monorail, walk, ets = best["legs"][1:4]
+    assert monorail["line"] == "KL Monorail" and monorail["from"] == "Bukit Bintang (Monorail)" and monorail["to"] == "KL Sentral (Monorail)"
+    assert walk["to"] == "KL Sentral" and ets["line"] == "KTM ETS" and ets["to"] == "Ipoh"
+    assert best["legs"][0]["distance_m"] < 400 and best["summary"]["transfers"] == 1
+
+
+def test_malaysia_one_change_trips_never_ride_past_the_end_and_back(my_data):
+    transit = ScheduledTransit(my_data, street)
+    for leave in ("2026-12-10T06:00", "2026-12-10T09:00", "2026-12-10T13:00"):
+        found = transit.plan(HOTEL_ROYAL_KL, IPOH_OLD_TOWN, dt.datetime.fromisoformat(leave).replace(tzinfo=KL_ZONE), False, 20, None, False)
+        stations = {leg.get("to") for item in found for leg in item["legs"]} | {leg.get("from") for item in found for leg in item["legs"]}
+        assert not stations & {"Taiping", "Kuala Kangsar", "Butterworth", "Seremban", "Pulau Sebang/Tampin"}, leave
+
+
+def test_a_change_past_the_end_is_refused_but_a_genuine_change_is_kept():
+    stations = [
+        {"id": "a", "name": "A", "mode": "rail", "lat": 3.0, "lon": 101.0},
+        {"id": "b", "name": "B", "mode": "rail", "lat": 4.0, "lon": 101.0},
+        {"id": "c", "name": "C", "mode": "rail", "lat": 4.5, "lon": 101.0},
+        {"id": "d", "name": "D", "mode": "rail", "lat": 4.0, "lon": 102.0},
+    ]
+    services = [
+        {"id": "a-b", "mode": "rail", "line": "Main", "from": "a", "to": "b", "departures": ["10:00"], "duration_min": [60, 60]},
+        {"id": "a-c", "mode": "rail", "line": "Main", "from": "a", "to": "c", "departures": ["08:00"], "duration_min": [80, 80]},
+        {"id": "c-b", "mode": "rail", "line": "Main", "from": "c", "to": "b", "departures": ["09:30"], "duration_min": [20, 20]},
+        {"id": "b-d", "mode": "rail", "line": "Branch", "from": "b", "to": "d", "departures": ["11:30"], "duration_min": [60, 60]},
+    ]
+    transit = ScheduledTransit({"status": "indicative", "stations": stations, "services": services}, street)
+    when = dt.datetime(2026, 12, 7, 7, 0, tzinfo=KL_ZONE)
+    to_b = transit.plan((3.0, 101.0), (4.0, 101.0), when, False, 9, None, False)
+    assert [item["summary"]["transfers"] for item in to_b] == [0]  # A-C-B arrives 09:50, earlier, but rides past B and back
+    to_d = transit.plan((3.0, 101.0), (4.0, 102.0), when, False, 9, None, False)
+    assert to_d[0]["summary"]["transfers"] == 1 and [leg["to"] for leg in to_d[0]["legs"][1:3]] == ["B", "D"]
+
+
+def test_an_interchange_walk_joins_two_station_entries():
+    stations = [
+        {"id": "x", "name": "X", "mode": "rail", "lat": 3.00, "lon": 101.00},
+        {"id": "hub-metro", "name": "Hub (Metro)", "mode": "rail", "lat": 3.05, "lon": 101.00},
+        {"id": "hub", "name": "Hub", "mode": "rail", "lat": 3.0518, "lon": 101.00},
+        {"id": "far", "name": "Far", "mode": "rail", "lat": 4.0, "lon": 101.0},
+    ]
+    data = {
+        "status": "indicative",
+        "stations": stations,
+        "services": [{"id": "hub-far", "mode": "rail", "line": "Intercity", "from": "hub", "to": "far", "departures": ["10:00"], "duration_min": [90, 90]}],
+        "lines": [{"id": "metro", "mode": "rail", "line": "Metro", "stops": ["x", "hub-metro"], "minutes": [0, 12], "both_ways": True, "window": ["06:00", "23:30"], "every_min": [4, 8]}],
+        "interchanges": [{"stations": ["hub-metro", "hub"], "walk_min": 4}],
+    }
+    found = ScheduledTransit(data, street).plan((3.0, 101.0), (4.0, 101.0), dt.datetime(2026, 12, 7, 9, 0, tzinfo=KL_ZONE), False, 1, None, False)[0]
+    assert [leg["mode"] for leg in found["legs"]] == ["walk", "rail", "walk", "rail", "walk"]
+    assert found["legs"][2]["from"] == "Hub (Metro)" and found["legs"][2]["to"] == "Hub" and found["legs"][2]["duration_s"] == 240
+    assert found["legs"][1]["duration_s"] == 12 * 60 and found["legs"][3]["depart_at"].startswith("2026-12-07T10:00")
+
+
+def test_malaysia_kl_sentral_to_klcc_rides_the_lrt(my_data):
+    transit = ScheduledTransit(my_data, street)
+    best = transit.plan((3.1340, 101.6865), (3.1580, 101.7119), dt.datetime(2026, 12, 10, 9, 0, tzinfo=KL_ZONE), False, 3, None, False)[0]
+    ride = best["legs"][1]
+    assert ride["line"] == "LRT Kelana Jaya Line" and ride["from"] == "KL Sentral (LRT)" and ride["to"] == "KLCC (LRT)"
+    assert ride["duration_s"] == 11 * 60 and "car" not in {leg["mode"] for leg in best["legs"]}
+
+
+def test_malaysia_komuter_rides_each_trains_own_times(my_data):
+    transit = ScheduledTransit(my_data, street)
+    tanjung_malim = next(s for s in my_data["stations"] if s["name"] == "Tanjung Malim (KTM Komuter)")
+    found = transit.plan(_cn_point(my_data, "kl-sentral"), (tanjung_malim["lat"], tanjung_malim["lon"]), dt.datetime(2026, 12, 10, 9, 55, tzinfo=KL_ZONE), False, 1, 0, False)
+    ride = found[0]["legs"][1]
+    assert ride["line"].startswith("KTM Komuter Tanjung Malim") and ride["depart_at"].startswith("2026-12-10T10:10") and ride["arrive_at"].startswith("2026-12-10T11:35")
+
+
+def test_a_window_that_ends_after_midnight_still_runs(my_data):
+    transit = ScheduledTransit(my_data, street)
+    found = transit.plan(_cn_point(my_data, "klia-t1"), _cn_point(my_data, "kl-sentral"), dt.datetime(2026, 12, 10, 9, 0, tzinfo=KL_ZONE), False, 5, 0, False)
+    assert "KLIA Ekspres" in {item["legs"][1]["line"] for item in found}  # window 05:00-00:00
+
+
+def test_with_a_change_the_traveller_leaves_late_enough_for_the_connection(my_data):
+    transit = ScheduledTransit(my_data, street)
+    found = transit.plan(HOTEL_ROYAL_KL, IPOH_OLD_TOWN, dt.datetime(2026, 12, 10, 6, 0, tzinfo=KL_ZONE), False, 5, None, False)
+    monorail = next(item for item in found if item["legs"][1].get("line") == "KL Monorail")
+    walk, ets = monorail["legs"][2], monorail["legs"][3]
+    assert ets["depart_at"].startswith("2026-12-10T07:20")
+    gap = dt.datetime.fromisoformat(ets["depart_at"]) - dt.datetime.fromisoformat(walk["arrive_at"])
+    assert gap <= dt.timedelta(minutes=12)  # the ten minute change, not a 45 minute wait at KL Sentral
+
+
+def test_no_walk_away_to_ride_back_to_the_station_next_to_the_start(my_data):
+    transit = ScheduledTransit(my_data, street)
+    found = transit.plan((3.1340, 101.6865), (4.5975, 101.0901), dt.datetime(2026, 12, 10, 9, 0, tzinfo=KL_ZONE), False, 10, None, False)
+    for item in found:
+        rides = [leg for leg in item["legs"] if leg.get("realtime") is False]
+        assert rides[0]["from"] != "Kuala Lumpur (KTM Komuter)"  # 1 km from the start, only to ride back to KL Sentral beside it
+
+
+def test_no_change_after_both_rides_pass_the_same_station(my_data):
+    transit = ScheduledTransit(my_data, street)
+    found = transit.plan(_cn_point(my_data, "kl-sentral"), _cn_point(my_data, "jerantut"), dt.datetime(2026, 12, 10, 7, 0, tzinfo=KL_ZONE), False, 10, None, False)
+    changes = {leg["to"] for item in found for leg in item["legs"][1:2]}
+    assert "JB Sentral (Johor Bahru)" not in changes and "Segamat" not in changes  # both rides would pass Gemas
+    assert "Gemas" in changes
