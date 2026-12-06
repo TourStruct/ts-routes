@@ -76,7 +76,8 @@ class App:
 
     def _timetable_street_leg(self, a: tuple[float, float], b: tuple[float, float], mode: str) -> dict:
         route = self.engine.route(self.engine.route_request([a, b], mode, {}, 0, None))[0]
-        return {"duration_s": route["duration_s"], "distance_m": route["distance_m"]}
+        # The street line too, so a client can draw the walk or drive to and from the station (precision-6 polyline).
+        return {"duration_s": route["duration_s"], "distance_m": route["distance_m"], "shape": route["legs"][0]["shape"]}
 
     def _point(self, location: dict) -> tuple[float, float]:
         if location.get("location_id"):

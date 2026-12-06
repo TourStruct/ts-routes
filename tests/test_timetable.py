@@ -497,3 +497,40 @@ def test_no_change_after_both_rides_pass_the_same_station(my_data):
     changes = {leg["to"] for item in found for leg in item["legs"][1:2]}
     assert "JB Sentral (Johor Bahru)" not in changes and "Segamat" not in changes  # both rides would pass Gemas
     assert "Gemas" in changes
+
+
+# Every leg carries its points, so a client can place the stations and draw the trip.
+
+
+def _at(station: dict) -> dict:
+    return {"lat": round(station["lat"], 6), "lon": round(station["lon"], 6)}
+
+
+def street_with_shape(a, b, mode):
+    return {**street(a, b, mode), "shape": f"shape:{mode}"}
+
+
+def test_every_leg_carries_its_points_and_access_legs_their_street_line(my_data):
+    transit = ScheduledTransit(my_data, street_with_shape)
+    best = transit.plan(HOTEL_ROYAL_KL, IPOH_OLD_TOWN, dt.datetime(2026, 12, 10, 9, 0, tzinfo=KL_ZONE), False, 3, None, False)[0]
+    first, monorail, walk, ets, last = best["legs"]
+    bukit_bintang, kl_sentral_monorail = _station(my_data, "bukit-bintang-monorail"), _station(my_data, "kl-sentral-monorail")
+    assert first["from_point"] == {"lat": HOTEL_ROYAL_KL[0], "lon": HOTEL_ROYAL_KL[1]}
+    assert first["to_point"] == monorail["from_point"] == _at(bukit_bintang)
+    assert monorail["to_point"] == walk["from_point"] == _at(kl_sentral_monorail)
+    assert walk["to_point"] == ets["from_point"] and ets["to_point"] == last["from_point"]
+    assert last["to_point"] == {"lat": IPOH_OLD_TOWN[0], "lon": IPOH_OLD_TOWN[1]}
+    # The monorail's stops between Bukit Bintang and KL Sentral, in the order it calls at them.
+    assert monorail["via_points"] == [
+        _at(_station(my_data, stop))
+        for stop in ("imbi-monorail", "hang-tuah-monorail", "maharajalela-monorail", "tun-sambanthan-monorail")
+    ]
+    assert "via_points" not in ets  # a service without a stop list draws straight between its two stations
+    assert first["shape"] == last["shape"] == "shape:walk" and "shape" not in walk  # an interchange walk has no street line
+
+
+def test_legs_without_a_street_line_leave_shape_out():
+    transit = ScheduledTransit(_two_ride_data(), street)
+    found = transit.plan((6.0, 80.0), (7.0, 80.0), dt.datetime(2026, 12, 7, 7, 0, tzinfo=ZONE), False, 1, None, False)[0]
+    assert all("shape" not in leg for leg in found["legs"])
+    assert found["legs"][1]["to_point"] == found["legs"][2]["from_point"] == {"lat": 6.5, "lon": 80.0}

@@ -291,6 +291,7 @@ def main() -> None:
     w(block(payload) + "\n")
     w("**Good to know**\n")
     w("- With a provider, each itinerary has `legs` with `line`, `headsign`, `agency`, `depart_at` and `arrive_at`, plus `walk_distance_m`, `transfers` and `wait_duration_s`.")
+    w("- With the indicative timetable (`config/transit/<id>.json`), every leg also has `from_point` and `to_point` (`{lat, lon}`: the request's points at the two ends, the stations' points elsewhere); a ride on a line with a stop list has `via_points`, its stations in between in travel order; the walk or drive to the first station and from the last has `shape`, the street line as a precision-6 polyline.")
     w("- `fare` is filled only when the provider returns exactly one ticket option. Otherwise it is `null` and the cost is reported as unknown.")
     w("- `attributes.wheelchair` is `accessible`, `not_accessible` or `unknown`. It is never guessed.")
     w("- This adapter is tested against the provider's published response format, not yet against a live server.")

@@ -61,6 +61,11 @@ def _clock(value: str, day: dt.datetime) -> dt.datetime:
     return day.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(minutes=_minutes(value))
 
 
+def _point(value: tuple[float, float]) -> dict:
+    """A WGS-84 point as the API writes it."""
+    return {"lat": round(value[0], 6), "lon": round(value[1], 6)}
+
+
 def _stamp(value: dt.datetime) -> str:
     return value.isoformat(timespec="seconds")
 
@@ -162,6 +167,11 @@ class ScheduledTransit:
         for edge in self._edges:
             self._line_stations.setdefault(edge.line, set()).update((edge.start, edge.end))
         self._passed_cache: dict[int, frozenset[str]] = {}
+
+    def _station_point(self, station_id: str) -> dict:
+        """A station's point as the file gives it (matched to OpenStreetMap), for drawing the leg."""
+        station = self._stations[station_id]
+        return _point((station["lat"], station["lon"]))
 
     def _same_place(self, a: str, b: str) -> bool:
         return a == b or b in self._walks.get(a, {})
@@ -282,7 +292,7 @@ class ScheduledTransit:
             leg = self._street(a, b, mode)
         except ApiError:
             return None
-        return {"mode": mode, **leg}
+        return {"mode": mode, **leg, "from_point": _point(a), "to_point": _point(b)}
 
     def plan(self, origin: tuple[float, float], destination: tuple[float, float], when: dt.datetime, arrive_by: bool, num: int, max_transfers: int | None, wheelchair: bool) -> list[dict]:
         allow_change = max_transfers is None or max_transfers >= 1
@@ -384,7 +394,7 @@ class ScheduledTransit:
     def _itinerary(self, path: list[_Edge], first, last, leave: dt.datetime) -> dict | None:
         """Forward plan: leave the origin at `leave`, walk or drive to the first station, then ride on."""
         clock = leave + dt.timedelta(seconds=first["duration_s"])
-        legs = [{"mode": first["mode"], "to": self._stations[path[0].start]["name"], "depart_at": _stamp(leave), "arrive_at": _stamp(clock), "duration_s": first["duration_s"], "distance_m": first["distance_m"]}]
+        legs = [{"mode": first["mode"], "to": self._stations[path[0].start]["name"], "depart_at": _stamp(leave), "arrive_at": _stamp(clock), "duration_s": first["duration_s"], "distance_m": first["distance_m"], "from_point": first["from_point"], "to_point": first["to_point"], "shape": first.get("shape")}]
         estimated_wait = 0
         interchange_s = 0
         for index, edge in enumerate(path):
@@ -393,7 +403,7 @@ class ScheduledTransit:
                 # A walk between two linked stations, counted on top of the change time.
                 walk_s = self._walks[path[index - 1].end][edge.start] * 60
                 interchange_s += walk_s
-                legs.append({"mode": "walk", "from": self._stations[path[index - 1].end]["name"], "to": self._stations[edge.start]["name"], "depart_at": _stamp(clock), "arrive_at": _stamp(clock + dt.timedelta(seconds=walk_s)), "duration_s": walk_s, "distance_m": round(self._distance(path[index - 1].end, edge.start))})
+                legs.append({"mode": "walk", "from": self._stations[path[index - 1].end]["name"], "to": self._stations[edge.start]["name"], "depart_at": _stamp(clock), "arrive_at": _stamp(clock + dt.timedelta(seconds=walk_s)), "duration_s": walk_s, "distance_m": round(self._distance(path[index - 1].end, edge.start)), "from_point": self._station_point(path[index - 1].end), "to_point": self._station_point(edge.start)})
                 clock += dt.timedelta(seconds=walk_s)
             ready = clock + dt.timedelta(seconds=TRANSFER_S if index else BOARDING_S)
             found = self._depart_after(service, ready)
@@ -413,6 +423,9 @@ class ScheduledTransit:
                     "arrive_at": _stamp(clock),
                     "duration_s": ride_s,
                     "line": service.get("line"),
+                    "from_point": self._station_point(edge.start),
+                    "to_point": self._station_point(edge.end),
+                    "via_points": [self._station_point(stop) for stop in edge.passes] if edge.passes else None,
                     "realtime": False,
                     "cancelled": False,
                     "stops": [],
@@ -420,7 +433,7 @@ class ScheduledTransit:
                 }
             )
         arrive = clock + dt.timedelta(seconds=last["duration_s"])
-        legs.append({"mode": last["mode"], "from": self._stations[path[-1].end]["name"], "depart_at": _stamp(clock), "arrive_at": _stamp(arrive), "duration_s": last["duration_s"], "distance_m": last["distance_m"]})
+        legs.append({"mode": last["mode"], "from": self._stations[path[-1].end]["name"], "depart_at": _stamp(clock), "arrive_at": _stamp(arrive), "duration_s": last["duration_s"], "distance_m": last["distance_m"], "from_point": last["from_point"], "to_point": last["to_point"], "shape": last.get("shape")})
         legs = [{key: value for key, value in leg.items() if value is not None} for leg in legs]
         # The traveller leaves when the first ride needs them to: close up any slack before it, but keep the boarding time.
         slack = int((dt.datetime.fromisoformat(legs[1]["depart_at"]) - dt.datetime.fromisoformat(legs[0]["arrive_at"])).total_seconds())
