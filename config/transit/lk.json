@@ -3,9 +3,15 @@
  "status": "not-verified",
  "checked_on": null,
  "time_zone": "Asia/Colombo",
- "source": "Manually collected on 2026-12-04 from the owner's paste and a public train-list page for one Friday. Not verified against Sri Lanka Railways, SLTB or any official feed.",
+ "source": "Manually collected on 2026-12-04 from the owner's paste and a public train-list page for one Friday. Not verified against Sri Lanka Railways, SLTB or any official feed. Main Line (Colombo Fort, Kandy, Peradeniya Junction, Hatton, Nanu Oya, Haputale, Ella, Badulla) added 2026-12-07 as per-train lines: times from the seat61.com Sri Lanka table, which cites Sri Lanka Railways, and for the hill-country stops (Pattipola, Ohiya, Idalgashinna, Bandarawela, Demodara) from the trainschedule.lk aggregator. Neither is the operator's own timetable page (railway.gov.lk would not load); no Google data.",
  "limitations": [
-  "Rail departure times are from Colombo Fort only; there is no stop-by-stop timetable, so a train is offered only from Colombo Fort to a stop.",
+  "Rail departure times from Colombo Fort only (no stop-by-stop timetable) remain for the Coast, Puttalam, Northern, Batticaloa and Trincomalee lines, and for Colombo Fort to Pattipola and Bandarawela.",
+  "Main Line: each train is offered every day. Trains that run only on some days (the Dunhinda Odyssey 1001, 1031, 1032, 1040) are left out, and so is train 6 (its source row is out of order). Poya and holiday changes are not modelled.",
+  "Main Line stops with no source time for a train are not offered for that train: Ragama, Gampaha, Veyangoda, Polgahawela, Rambukkana, Kadugannawa, Gampola, Nawalapitiya and Talawakele have no times at all, and Podi Menike 1005 has no Badulla time. Kandy is a branch: some trains run into Kandy and back to Peradeniya Junction, the rest pass Peradeniya and never go there.",
+  "The seat61 table and trainschedule.lk disagree on the Nanu Oya to Badulla trains by about 25 minutes (14:54 against 14:30); both are in the file as separate trains.",
+  "A bus with a window and a frequency has no fixed times: the departure is the next slot in the window and the wait is an estimate.",
+  "Main Line sections between Gampola and Nanu Oya are periodically closed for maintenance.",
+  "Panadura to Colombo Fort and Colombo Fort to Kelaniya come from one Friday's list on trainschedule.lk, not the operator; weekend and holiday trains may differ, and the return directions are not in the file.",
   "A bus with a window and a frequency has no fixed times: the departure is the next slot in the window and the wait is an estimate.",
   "Main Line sections between Gampola and Nanu Oya are periodically closed for maintenance.",
   "Panadura to Colombo Fort and Colombo Fort to Kelaniya come from one Friday's list on trainschedule.lk, not the operator; weekend and holiday trains may differ, and the return directions are not in the file."
@@ -78,9 +84,9 @@
    "id": "bandarawela",
    "name": "Bandarawela",
    "mode": "rail",
-   "lat": 6.829772,
-   "lon": 80.9884632,
-   "osm": "node/4432557292",
+   "lat": 6.82892576,
+   "lon": 80.98760314,
+   "osm": "way/245405528",
    "position": "OpenStreetMap"
   },
   {
@@ -96,10 +102,10 @@
    "id": "badulla",
    "name": "Badulla",
    "mode": "rail",
-   "lat": 6.9934,
-   "lon": 81.055,
-   "osm": null,
-   "position": "pasted, not matched to OpenStreetMap"
+   "lat": 6.97991332380952,
+   "lon": 81.0596561809524,
+   "osm": "way/972643046",
+   "position": "OpenStreetMap"
   },
   {
    "id": "negombo",
@@ -316,78 +322,36 @@
    "lon": 79.8944725,
    "osm": "node/2648621439",
    "position": "OpenStreetMap"
+  },
+  {
+   "id": "ohiya",
+   "name": "Ohiya",
+   "mode": "rail",
+   "lat": 6.8177121,
+   "lon": 80.8430198,
+   "osm": "node/1178458796",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "idalgashinna",
+   "name": "Idalgashinna",
+   "mode": "rail",
+   "lat": 6.7793989,
+   "lon": 80.8968826,
+   "osm": "node/1178458977",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "demodara",
+   "name": "Demodara",
+   "mode": "rail",
+   "lat": 6.9029362,
+   "lon": 81.0627711,
+   "osm": "node/1179884454",
+   "position": "OpenStreetMap"
   }
  ],
  "services": [
-  {
-   "id": "rail-colombo-fort-kandy",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "kandy",
-   "departures": [
-    "05:55",
-    "07:00",
-    "08:30",
-    "10:35",
-    "15:35",
-    "17:45"
-   ],
-   "duration_min": [
-    150,
-    180
-   ],
-   "note": "About 7-10 trains a day from Colombo Fort (05:55, 07:00, 08:30, 10:35, 15:35, 17:45); about 2.5-3 hours."
-  },
-  {
-   "id": "rail-colombo-fort-peradeniya",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "peradeniya",
-   "departures": null,
-   "duration_min": [
-    150,
-    150
-   ],
-   "note": "About 8-10 trains a day, 5-10 minutes before Kandy; about 2.5 hours."
-  },
-  {
-   "id": "rail-colombo-fort-hatton",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "hatton",
-   "departures": [
-    "05:55",
-    "08:30",
-    "09:45",
-    "20:30"
-   ],
-   "duration_min": [
-    270,
-    330
-   ],
-   "note": "About 4-5 trains a day (05:55, 08:30, 09:45, 20:30 night mail); about 4.5-5.5 hours."
-  },
-  {
-   "id": "rail-colombo-fort-nanu-oya",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "nanu-oya",
-   "departures": [
-    "05:55",
-    "08:30",
-    "09:45",
-    "20:30"
-   ],
-   "duration_min": [
-    360,
-    420
-   ],
-   "note": "About 4-5 trains a day (05:55, 08:30, 09:45, 20:30); about 6-7 hours."
-  },
   {
    "id": "rail-colombo-fort-pattipola",
    "mode": "rail",
@@ -406,24 +370,6 @@
    "note": "About 4 trains a day (Podi Menike 05:55, Udarata Menike 08:30, 20:30); about 7-7.5 hours."
   },
   {
-   "id": "rail-colombo-fort-haputale",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "haputale",
-   "departures": [
-    "05:55",
-    "08:30",
-    "09:45",
-    "20:30"
-   ],
-   "duration_min": [
-    480,
-    510
-   ],
-   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 8-8.5 hours."
-  },
-  {
    "id": "rail-colombo-fort-bandarawela",
    "mode": "rail",
    "line": "Main Line",
@@ -440,42 +386,6 @@
     540
    ],
    "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 8.5-9 hours."
-  },
-  {
-   "id": "rail-colombo-fort-ella",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "ella",
-   "departures": [
-    "05:55",
-    "08:30",
-    "09:45",
-    "20:30"
-   ],
-   "duration_min": [
-    540,
-    570
-   ],
-   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 9-9.5 hours, about 3 hours from Nanu Oya."
-  },
-  {
-   "id": "rail-colombo-fort-badulla",
-   "mode": "rail",
-   "line": "Main Line",
-   "from": "colombo-fort",
-   "to": "badulla",
-   "departures": [
-    "05:55",
-    "08:30",
-    "09:45",
-    "20:30"
-   ],
-   "duration_min": [
-    600,
-    630
-   ],
-   "note": "About 4 trains a day (05:55, 08:30, 09:45, 20:30); about 10-10.5 hours."
   },
   {
    "id": "rail-colombo-fort-negombo",
@@ -1267,6 +1177,363 @@
     39
    ],
    "note": "40 trains, each with its own journey time (one express takes 39 minutes). Source: trainschedule.lk (an aggregator, not the operator), page read 2026-12-04 for Friday 2026-12-04; one day's list, no weekend or holiday variation stated"
+  }
+ ],
+ "lines": [
+  {
+   "id": "main-colombo-badulla-via-kandy",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "colombo-fort",
+    "kandy",
+    "hatton",
+    "nanu-oya",
+    "haputale",
+    "ella",
+    "badulla"
+   ],
+   "trips": [
+    [
+     null,
+     "04:00",
+     "07:04",
+     "09:03",
+     "11:17",
+     "12:34",
+     "13:30"
+    ],
+    [
+     "05:55",
+     "08:55",
+     "11:19",
+     "12:50",
+     "14:36",
+     "16:18",
+     null
+    ],
+    [
+     "08:30",
+     "11:15",
+     "13:30",
+     "14:54",
+     "16:25",
+     "17:23",
+     "18:12"
+    ],
+    [
+     "12:50",
+     "17:20",
+     "20:08",
+     "21:27",
+     null,
+     null,
+     null
+    ]
+   ],
+   "note": "Up-country trains that run into Kandy and back out to Peradeniya Junction: the Kandy-origin train 1126 (Kandy 04:00), Podi Menike 1005, Udarata Menike 1015 and train 1023 (to Nanu Oya). Kandy shows the train's departure time. 1005 has no Badulla time in the source. Source: seat61.com Sri Lanka page (Colombo > Kandy > Nuwara Eliya, Haputale, Ella, Badulla tables, which cite Sri Lanka Railways), read 2026-12-07."
+  },
+  {
+   "id": "main-colombo-badulla-via-peradeniya",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "colombo-fort",
+    "peradeniya",
+    "hatton",
+    "nanu-oya",
+    "haputale",
+    "ella",
+    "badulla"
+   ],
+   "trips": [
+    [
+     "09:45",
+     "12:25",
+     "14:35",
+     "15:57",
+     "17:42",
+     "18:41",
+     "19:45"
+    ],
+    [
+     "20:30",
+     "23:38",
+     "02:28",
+     "03:49",
+     "05:42",
+     "06:46",
+     "07:40"
+    ]
+   ],
+   "note": "Up-country trains that pass Peradeniya Junction without going into Kandy: 1007 (09:45) and the Night Mail 1045 (20:30). Source: seat61.com Sri Lanka page (Colombo > Kandy > Nuwara Eliya, Haputale, Ella, Badulla tables, which cite Sri Lanka Railways), read 2026-12-07."
+  },
+  {
+   "id": "main-colombo-kandy",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "colombo-fort",
+    "peradeniya",
+    "kandy"
+   ],
+   "trips": [
+    [
+     "07:00",
+     "09:22",
+     "09:33"
+    ],
+    [
+     "10:35",
+     "13:27",
+     "13:43"
+    ],
+    [
+     "15:35",
+     "17:56",
+     "18:09"
+    ],
+    [
+     "16:35",
+     null,
+     "20:22"
+    ],
+    [
+     "17:15",
+     "19:53",
+     "20:05"
+    ],
+    [
+     "17:55",
+     "21:03",
+     "21:15"
+    ]
+   ],
+   "note": "Trains from Colombo Fort that end at Kandy (1009, 1019, 1029, 1035, 1037, 1039). 1035 has no Peradeniya time here because the source's figure for it does not fit the others. Source: seat61.com Sri Lanka page (Colombo > Kandy > Nuwara Eliya, Haputale, Ella, Badulla tables, which cite Sri Lanka Railways), read 2026-12-07."
+  },
+  {
+   "id": "main-badulla-colombo-via-kandy",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "badulla",
+    "ella",
+    "haputale",
+    "nanu-oya",
+    "hatton",
+    "kandy",
+    "peradeniya",
+    "colombo-fort"
+   ],
+   "trips": [
+    [
+     "05:50",
+     "06:51",
+     "07:50",
+     "09:23",
+     "10:44",
+     "13:20",
+     "13:32",
+     "16:00"
+    ],
+    [
+     "08:50",
+     "09:42",
+     "10:39",
+     "12:14",
+     "13:35",
+     "16:35",
+     "16:46",
+     "19:24"
+    ],
+    [
+     null,
+     null,
+     null,
+     "06:00",
+     "07:25",
+     "10:40",
+     "11:02",
+     "14:04"
+    ],
+    [
+     null,
+     null,
+     null,
+     "03:05",
+     "05:00",
+     "07:51",
+     null,
+     null
+    ],
+    [
+     "11:30",
+     "12:37",
+     "13:55",
+     "16:20",
+     "18:03",
+     "21:23",
+     null,
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "04:30",
+     "04:41",
+     "07:12"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "06:15",
+     "06:25",
+     "08:47"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "06:20",
+     "06:34",
+     "09:42"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "15:00",
+     "15:10",
+     "17:36"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "15:25",
+     "15:36",
+     "18:25"
+    ]
+   ],
+   "note": "Down-country trains that run through Kandy: 1016 (Badulla 05:50), Podi Menike 1006 (Badulla 08:50), 1024 (from Nanu Oya), 1520 (Nanu Oya to Kandy), 1596 (Badulla 11:30 to Kandy), and the Kandy-origin 1038, 1030, 1036, 1010 and 1020. Kandy shows the train's departure time (the arrival time where the train ends there). Source: seat61.com Sri Lanka page (Colombo > Kandy > Nuwara Eliya, Haputale, Ella, Badulla tables, which cite Sri Lanka Railways), read 2026-12-07."
+  },
+  {
+   "id": "main-badulla-colombo-via-peradeniya",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "badulla",
+    "ella",
+    "haputale",
+    "nanu-oya",
+    "hatton",
+    "peradeniya",
+    "colombo-fort"
+   ],
+   "trips": [
+    [
+     "09:45",
+     "11:14",
+     "12:30",
+     "14:15",
+     "15:50",
+     "18:08",
+     "21:17"
+    ],
+    [
+     "18:30",
+     "19:24",
+     "20:35",
+     "22:50",
+     "00:13",
+     "02:40",
+     "05:59"
+    ]
+   ],
+   "note": "Down-country trains that pass Peradeniya Junction without going into Kandy: 1008 (Badulla 09:45) and the Night Mail 1046 (Badulla 18:30). Source: seat61.com Sri Lanka page (Colombo > Kandy > Nuwara Eliya, Haputale, Ella, Badulla tables, which cite Sri Lanka Railways), read 2026-12-07."
+  },
+  {
+   "id": "main-nanu-oya-badulla-local",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "nanu-oya",
+    "pattipola",
+    "ohiya",
+    "idalgashinna",
+    "haputale",
+    "bandarawela",
+    "ella",
+    "demodara",
+    "badulla"
+   ],
+   "trips": [
+    [
+     "09:00",
+     "09:38",
+     "09:53",
+     "10:12",
+     "10:28",
+     "10:56",
+     "11:27",
+     "11:41",
+     "12:16"
+    ],
+    [
+     "14:30",
+     "15:08",
+     "15:23",
+     "15:42",
+     "15:58",
+     "16:26",
+     "16:57",
+     "17:11",
+     "17:46"
+    ]
+   ],
+   "note": "Two daily Nanu Oya to Badulla trains with every hill-country stop (listed there as 1005 SPL and 1015, type \"Slow\"). They are the only source for Pattipola, Ohiya, Idalgashinna, Bandarawela and Demodara. Their 14:30 train runs about 25 minutes earlier than the 1015 in the seat61 table, so the two sources disagree. Source: trainschedule.lk station pages (an aggregator, not the operator), read 2026-12-07."
+  },
+  {
+   "id": "main-badulla-nanu-oya-local",
+   "mode": "rail",
+   "line": "Main Line",
+   "stops": [
+    "badulla",
+    "demodara",
+    "ella",
+    "bandarawela",
+    "haputale",
+    "idalgashinna",
+    "ohiya",
+    "pattipola",
+    "nanu-oya"
+   ],
+   "trips": [
+    [
+     "15:00",
+     "15:37",
+     "15:52",
+     "16:23",
+     "16:49",
+     "17:05",
+     "17:24",
+     "17:39",
+     "18:16"
+    ]
+   ],
+   "note": "A daily Badulla to Nanu Oya train with every hill-country stop (listed there as 1006). The seat61 table has the Podi Menike 1006 leaving Badulla at 08:50, so the two sources disagree. Source: trainschedule.lk station pages (an aggregator, not the operator), read 2026-12-07."
   }
  ]
 }

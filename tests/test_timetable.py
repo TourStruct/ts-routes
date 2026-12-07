@@ -37,7 +37,7 @@ def test_shipped_file_is_consistent(data):
     ids = {station["id"] for station in data["stations"]}
     assert data["status"] == "not-verified"
     untimed = [service["id"] for service in data["services"] if not (service.get("departures") or service.get("window"))]
-    assert untimed == ["rail-colombo-fort-peradeniya"]  # the paste gives no clock time; the module never offers it
+    assert untimed == []  # Peradeniya now rides on the Main Line trains, which carry their own times
     for service in data["services"]:
         assert service["from"] in ids and service["to"] in ids
         low, high = service["duration_min"]
@@ -59,7 +59,9 @@ def test_next_train_from_colombo_fort_to_kandy(transit):
 def test_late_request_rolls_to_next_day(transit):
     when = dt.datetime(2026, 12, 7, 20, 0, tzinfo=ZONE)
     trains = [item for item in transit.plan(COLOMBO_FORT, KANDY, when, False, 9, None, False) if item["legs"][1]["mode"] == "rail"]
-    assert trains[0]["legs"][1]["depart_at"].startswith("2026-12-08T05:55")
+    # Tonight's Night Mail 1045 passes Peradeniya Junction without going into Kandy; the first train that does is tomorrow's 05:55.
+    assert trains[0]["legs"][1]["depart_at"].startswith("2026-12-07T20:30") and trains[0]["legs"][1]["to"] == "Peradeniya"
+    assert [item for item in trains if item["legs"][1]["to"] == "Kandy"][0]["legs"][1]["depart_at"].startswith("2026-12-08T05:55")
 
 
 def test_far_access_is_driven(transit):
@@ -68,14 +70,16 @@ def test_far_access_is_driven(transit):
     assert first["legs"][0]["mode"] == "car"
 
 
-def test_rail_is_not_offered_back_to_colombo(transit):
+def test_rail_is_offered_back_to_colombo_now_the_main_line_has_down_trains(transit):
     found = transit.plan(KANDY, COLOMBO_FORT, dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 9, None, False)
-    assert {item["legs"][1]["mode"] for item in found} == {"bus"}
+    rail = [item for item in found if item["legs"][1]["mode"] == "rail"]
+    assert rail and rail[0]["legs"][1]["depart_at"].startswith("2026-12-07T06:15")  # train 1030, Kandy 06:15
+    assert any(item["legs"][1]["mode"] == "bus" for item in found)
 
 
-def test_no_service_between_unconnected_stations(transit):
+def test_no_service_between_unconnected_stations(transit):  # Ella to Pottuvil: the Pottuvil bus only runs to Colombo
     with pytest.raises(ApiError) as caught:
-        transit.plan((6.8756, 81.0472), (9.6653, 80.0211), dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 1, None, False)
+        transit.plan((6.8756, 81.0472), (6.8726, 81.8337), dt.datetime(2026, 12, 7, 6, 0, tzinfo=ZONE), False, 1, None, False)
     assert caught.value.code == "NO_ROUTE_FOUND"
 
 
@@ -611,3 +615,48 @@ def test_thailand_day_trips_to_ayutthaya_kanchanaburi_and_pattaya(th_data):
     assert ride["from"] == "Thon Buri" and ride["depart_at"].startswith("2026-12-10T07:45") and ride["to"].startswith("River Kwai Bridge")
     pattaya = _th_plan(th_data, SIAM_SQUARE_HOTEL, (12.9270, 100.8722), "2026-12-10T06:00")[0]
     assert pattaya["legs"][1]["from"] == "Bangkok (Hua Lamphong)" and pattaya["legs"][1]["to"] == "Pattaya"
+
+
+# Sri Lanka Main Line: per-train lines Colombo Fort - Kandy / Peradeniya Junction - Hatton - Nanu Oya - Haputale - Ella - Badulla, both ways.
+KANDY_PT = (7.2894, 80.6322)
+ELLA_PT = (6.8761, 81.0475)
+NANU_OYA_PT = (6.9423, 80.7439)
+HATTON_PT = (6.8933, 80.5981)
+HAPUTALE_PT = (6.7683, 80.9576)
+
+
+def rail_legs(transit, origin, destination, hour, num=6):
+    when = dt.datetime(2026, 12, 8, hour, 0, tzinfo=ZONE)
+    return [[leg for leg in item["legs"] if leg["mode"] == "rail"] for item in transit.plan(origin, destination, when, False, num, None, False)]
+
+
+def test_lk_main_line_lines_are_consistent(data):
+    ids = {station["id"] for station in data["stations"]}
+    assert len(data["lines"]) == 7
+    for line in data["lines"]:
+        assert set(line["stops"]) <= ids
+        for trip in line["trips"]:
+            assert len(trip) == len(line["stops"]) and sum(time is not None for time in trip) >= 2
+    for station in ("ohiya", "idalgashinna", "demodara"):
+        assert station in ids
+
+
+def test_lk_kandy_to_ella_rides_the_kandy_trains_without_leaving_the_line(transit):
+    first = rail_legs(transit, KANDY_PT, ELLA_PT, 6)[0]
+    assert len(first) == 1 and first[0]["from"] == "Kandy"
+    assert first[0]["depart_at"].startswith("2026-12-08T08:55")
+    ella = [legs for legs in rail_legs(transit, KANDY_PT, ELLA_PT, 6) if legs[-1]["to"] == "Ella"]
+    assert ella and ella[0][0]["arrive_at"].startswith("2026-12-08T16:18")
+
+
+def test_lk_ella_trains_are_offered_from_nanu_oya_hatton_and_back_to_kandy(transit):
+    assert any(legs[-1]["to"] == "Ella" for legs in rail_legs(transit, NANU_OYA_PT, ELLA_PT, 6))
+    assert any(legs[0]["from"] == "Hatton" and legs[-1]["to"] == "Haputale" for legs in rail_legs(transit, HATTON_PT, HAPUTALE_PT, 6))
+    back = [legs for legs in rail_legs(transit, ELLA_PT, KANDY_PT, 5) if legs[-1]["to"] == "Kandy"]
+    assert back and back[0][0]["depart_at"].startswith("2026-12-08T06:51")
+
+
+def test_lk_colombo_fort_to_kandy_and_galle_still_work(transit):
+    kandy = [legs for legs in rail_legs(transit, COLOMBO_FORT, KANDY_PT, 6) if legs and legs[-1]["to"] == "Kandy"]
+    assert kandy and kandy[0][0]["depart_at"].startswith("2026-12-08T07:00")
+    assert rail_legs(transit, COLOMBO_FORT, (6.0329, 80.2168), 6)[0][0]["line"] == "Coast Line"
