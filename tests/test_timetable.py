@@ -534,3 +534,80 @@ def test_legs_without_a_street_line_leave_shape_out():
     found = transit.plan((6.0, 80.0), (7.0, 80.0), dt.datetime(2026, 12, 7, 7, 0, tzinfo=ZONE), False, 1, None, False)[0]
     assert all("shape" not in leg for leg in found["legs"])
     assert found["legs"][1]["to_point"] == found["legs"][2]["from_point"] == {"lat": 6.5, "lon": 80.0}
+
+
+# Thailand: SRT trains at each train's own time (Thai Tracks), Bangkok urban rail as frequency lines, interchanges with walks.
+BKK_ZONE = dt.timezone(dt.timedelta(hours=7))
+SIAM_SQUARE_HOTEL = (13.7445, 100.5326)
+SUKHUMVIT_SOI_11 = (13.7437, 100.5546)
+
+
+@pytest.fixture(scope="module")
+def th_data() -> dict:
+    return json.loads((ROOT / "config" / "transit" / "th.json").read_text())
+
+
+def _th_plan(th_data, a, b, when, count=3):
+    return ScheduledTransit(th_data, street).plan(a, b, dt.datetime.fromisoformat(when).replace(tzinfo=BKK_ZONE), False, count, None, False)
+
+
+def test_thailand_file_is_consistent(th_data):
+    ids = {station["id"] for station in th_data["stations"]}
+    assert th_data["status"] == "not-verified" and th_data["time_zone"] == "Asia/Bangkok" and not th_data["services"]
+    assert len(ids) == len(th_data["stations"])
+    for station in th_data["stations"]:
+        assert 5.6 < station["lat"] < 20.5 and 97.3 < station["lon"] < 105.7
+        assert station["osm"].startswith(("node/", "way/")) and station["position"] == "OpenStreetMap"
+    for line in th_data["lines"]:
+        assert set(line["stops"]) <= ids and len(set(line["stops"])) == len(line["stops"])
+        if line.get("trips"):
+            assert all(len(trip) == len(line["stops"]) and sum(t is not None for t in trip) >= 2 for trip in line["trips"])
+        else:
+            assert line["minutes"][0] == 0 and line["minutes"] == sorted(line["minutes"]) and len(line["minutes"]) == len(line["stops"])
+            assert line["both_ways"] and line["window"] and line["every_min"]
+    for link in th_data["interchanges"]:
+        a, b = (_station(th_data, station_id) for station_id in link["stations"])
+        assert haversine_m(a["lat"], a["lon"], b["lat"], b["lon"]) <= 400 and 3 <= link["walk_min"] <= 10
+
+
+def test_thailand_srt_lines_keep_every_train_in_stop_order(th_data):
+    # A timed line lists its stops in the order every one of its trains calls: clock times rise, past midnight at most once.
+    for line in (line for line in th_data["lines"] if line.get("trips")):
+        for trip in line["trips"]:
+            clock = [int(t[:-3]) * 60 + int(t[-2:]) for t in trip if t is not None]
+            assert sum(b < a for a, b in zip(clock, clock[1:])) <= 1, (line["id"], trip)
+            assert clock[-1] - clock[0] + (1440 if clock[-1] < clock[0] else 0) < 1440
+
+
+def test_thailand_central_bangkok_to_chiang_mai_takes_the_morning_special_express(th_data):
+    best = _th_plan(th_data, SIAM_SQUARE_HOTEL, (18.7877, 98.9933), "2026-12-10T07:00")[0]
+    ride = [leg for leg in best["legs"] if leg["mode"] == "rail"][-1]
+    assert ride["line"] == "SRT Northern Line" and ride["from"] == "Krung Thep Aphiwat Central" and ride["to"] == "Chiang Mai"
+    assert ride["depart_at"].startswith("2026-12-10T07:30") and ride["arrive_at"].startswith("2026-12-10T17:50")  # Special Express 7
+    assert ride["from_point"] and ride["to_point"] and ride["via_points"]
+
+
+def test_thailand_evening_to_chiang_mai_rides_the_mrt_to_krung_thep_aphiwat(th_data):
+    found = _th_plan(th_data, SIAM_SQUARE_HOTEL, (18.7877, 98.9933), "2026-12-10T16:00")
+    mrt = next(item for item in found if any(leg.get("line") == "MRT Blue Line" for leg in item["legs"]))
+    lines = [leg.get("line") for leg in mrt["legs"] if leg["mode"] == "rail"]
+    assert lines == ["MRT Blue Line", "SRT Northern Line"] and mrt["summary"]["transfers"] == 1
+    walk = next(leg for leg in mrt["legs"] if leg["mode"] == "walk" and leg.get("from") == "Bang Sue (MRT)")
+    assert walk["to"] == "Krung Thep Aphiwat Central"
+
+
+def test_thailand_sukhumvit_to_suvarnabhumi_on_the_airport_rail_link_never_doubles_back(th_data):
+    found = _th_plan(th_data, SUKHUMVIT_SOI_11, (13.6900, 100.7501), "2026-12-10T09:00", 10)
+    assert found[0]["legs"][1]["line"] == "Airport Rail Link" and found[0]["legs"][1]["to"] == "Suvarnabhumi Airport"
+    for item in found:  # never west to Phaya Thai and back east past Makkasan
+        assert not any(leg.get("to") in ("Phaya Thai (BTS)", "Phaya Thai (Airport Rail Link)") for leg in item["legs"]), item["legs"]
+
+
+def test_thailand_day_trips_to_ayutthaya_kanchanaburi_and_pattaya(th_data):
+    ayutthaya = _th_plan(th_data, SIAM_SQUARE_HOTEL, (14.3571, 100.5676), "2026-12-10T08:00")[0]
+    assert [leg["to"] for leg in ayutthaya["legs"] if leg["mode"] == "rail"][-1] == "Ayutthaya"
+    kwai = _th_plan(th_data, SIAM_SQUARE_HOTEL, (14.0408, 99.5037), "2026-12-10T06:00")[0]
+    ride = kwai["legs"][1]
+    assert ride["from"] == "Thon Buri" and ride["depart_at"].startswith("2026-12-10T07:45") and ride["to"].startswith("River Kwai Bridge")
+    pattaya = _th_plan(th_data, SIAM_SQUARE_HOTEL, (12.9270, 100.8722), "2026-12-10T06:00")[0]
+    assert pattaya["legs"][1]["from"] == "Bangkok (Hua Lamphong)" and pattaya["legs"][1]["to"] == "Pattaya"

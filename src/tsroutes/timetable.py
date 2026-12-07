@@ -39,6 +39,9 @@ ON_THE_WAY_RATIO = 1.2
 # The same test on any ride: a change is going back when a ride's detour through the other end is at least this share of the
 # straight distance between the two ends (riding 60 km south to catch a train that comes back north through the start).
 DETOUR_SHARE = 0.25
+# A change is also going back when the second ride passes a stop nearer the start than this share of the distance from the
+# start to where that ride was boarded.
+COME_BACK_SHARE = 0.8
 # Each drive to or from a station is ranked as if it arrived this much later, so an all-rail trip that is a little slower comes first.
 # An assumption, not a figure from the file.
 CAR_PENALTY = dt.timedelta(minutes=15)
@@ -239,6 +242,11 @@ class ScheduledTransit:
         if self._on_the_way(second.start, start_id, end_id) and self._distance(second.start, start_id) >= DETOUR_SHARE * straight:
             return True
         if self._same_place(first.end, start_id) or self._same_place(second.start, end_id):
+            return True
+        # The second ride comes back towards the start: it passes a stop clearly nearer the start than where it was boarded
+        # (BTS west from Nana to Phaya Thai, then the Airport Rail Link east again past Makkasan, a walk from Nana).
+        boarded = self._distance(second.start, start_id)
+        if any(self._distance(stop, start_id) < COME_BACK_SHARE * boarded for stop in self._passed(second) if stop in self._stations):
             return True
         # Two rides on one line that also runs straight through.
         return first.line == second.line and any(edge.line == first.line for edge in self._pair.get((start_id, end_id), []))

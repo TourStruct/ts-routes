@@ -1,0 +1,3795 @@
+{
+ "region": "th",
+ "status": "not-verified",
+ "checked_on": null,
+ "time_zone": "Asia/Bangkok",
+ "source": "Station positions from the OpenStreetMap places of the th build on 2026-12-04 (OSM 2026-12-03): SRT stations by name among stations operated by SRT, urban stations by their line codes (N, E, W, S, CEN, BL, PP, A). SRT train times from Thai Tracks (thaitracks.com, Richard Barrow's Thai Train Guide), whose timetable file of every SRT train was updated 2026-12-03 and links each train to SRT's own train page; SRT's site (railway.co.th) could not be reached and its train pages (ttsview.railway.co.th) and booking site sit behind a bot check, so no time was checked against SRT directly. Every daily train is kept at its own time; holiday specials (5/6), weekday-only and weekend-only runs (313/314, 317/318, 339/340, 355/356, 1191-1196, Bangkok Connex 9001-9003, 9006, 9007, 9009) and the weekend excursion trains (909-912) are left out. BTS Sukhumvit and Silom lines from bts.co.th's timetable page (effective 1 January 2026); MRT Blue and Purple lines from BEM's first-last train table and line pages on metro.bemplc.co.th; Airport Rail Link hours from the Thai government portal thailand.go.th and news reports, interval and end-to-end time from Wikipedia (the operator's site could not be reached). All read 2026-12-07. Nothing came from Google.",
+ "limitations": [
+  "SRT intercity trains on the Northern (to Chiang Mai), Northeastern (to Nong Khai and Ubon Ratchathani), Southern (to Hua Hin, Surat Thani, Hat Yai, Trang and Nakhon Si Thammarat), Eastern (to Pattaya) and Kanchanaburi-Nam Tok lines, only between the listed stations; Bangkok urban rail: BTS Sukhumvit and Silom, MRT Blue and Purple, Airport Rail Link.",
+  "No intercity buses or vans: Transport Co. (บขส.) lists its own departures but no journey times, and the ticket-agent listings for Ekkamai-Pattaya and Mo Chit-Chiang Mai disagree on intervals, so none met the bar. No SRT Red Lines, BTS Gold Line, Yellow or Pink monorails, city buses or ferries (Ko Samui, Ko Phangan, Phuket and Krabi islands).",
+  "Rail departures are SRT's daily timetable as Thai Tracks published it; trains are added for holidays and timetables change, and the file is not refreshed.",
+  "Urban lines run at their published interval between the first and last trains; the interval is the line's whole range (peak to off-peak). BTS and MRT minutes between stops come from the operators' last-train tables; Airport Rail Link minutes are its 27-minute end-to-end time shared out by distance. Urban stations are offered only within a 1.5 km walk.",
+  "Long-distance trains often sell out at weekends and holidays; the file knows nothing of seats, classes or fares. At most one change, at a listed station or interchange.",
+  "A station is offered up to 15 km away; beyond 1.5 km the way to the station is a drive.",
+  "Interchanges link station entries of different lines within 400 m of each other in OpenStreetMap; the walk is estimated at 50 m a minute (at least 3 minutes), not measured."
+ ],
+ "stations": [
+  {
+   "id": "11th-infantry-regiment",
+   "name": "11th Infantry Regiment",
+   "mode": "rail",
+   "lat": 13.8675784,
+   "lon": 100.5919727,
+   "osm": "node/6681609024",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ari",
+   "name": "Ari",
+   "mode": "rail",
+   "lat": 13.7797077,
+   "lon": 100.5446201,
+   "osm": "node/5388607091",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "asok",
+   "name": "Asok",
+   "mode": "rail",
+   "lat": 13.7370432,
+   "lon": 100.5603571,
+   "osm": "node/5391625873",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ayutthaya",
+   "name": "Ayutthaya",
+   "mode": "rail",
+   "lat": 14.3567126,
+   "lon": 100.5832004,
+   "osm": "node/237445803",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ban-thap-chang",
+   "name": "Ban Thap Chang",
+   "mode": "rail",
+   "lat": 13.7328881,
+   "lon": 100.6908166,
+   "osm": "node/6711014684",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-bua",
+   "name": "Bang Bua",
+   "mode": "rail",
+   "lat": 13.856049,
+   "lon": 100.5851786,
+   "osm": "node/6681609025",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-chak",
+   "name": "Bang Chak",
+   "mode": "rail",
+   "lat": 13.6967594,
+   "lon": 100.6053402,
+   "osm": "node/5391618414",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-khae",
+   "name": "Bang Khae",
+   "mode": "rail",
+   "lat": 13.7119437,
+   "lon": 100.4223368,
+   "osm": "node/3801037856",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-khun-non",
+   "name": "Bang Khun Non",
+   "mode": "rail",
+   "lat": 13.7633253,
+   "lon": 100.4732959,
+   "osm": "node/2094758837",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-krasor",
+   "name": "Bang Krasor",
+   "mode": "rail",
+   "lat": 13.8616527,
+   "lon": 100.5046524,
+   "osm": "node/5222843683",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-na",
+   "name": "Bang Na",
+   "mode": "rail",
+   "lat": 13.668138,
+   "lon": 100.6046633,
+   "osm": "node/5391610964",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-o",
+   "name": "Bang O",
+   "mode": "rail",
+   "lat": 13.7989803,
+   "lon": 100.5097864,
+   "osm": "node/3801037855",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-phai",
+   "name": "Bang Phai",
+   "mode": "rail",
+   "lat": 13.7246179,
+   "lon": 100.4650788,
+   "osm": "node/3801040558",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-phlat",
+   "name": "Bang Phlat",
+   "mode": "rail",
+   "lat": 13.7924113,
+   "lon": 100.5048882,
+   "osm": "node/3801037852",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-phlu",
+   "name": "Bang Phlu",
+   "mode": "rail",
+   "lat": 13.8757677,
+   "lon": 100.4338011,
+   "osm": "node/5222843677",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-pho",
+   "name": "Bang Pho",
+   "mode": "rail",
+   "lat": 13.8064091,
+   "lon": 100.5210254,
+   "osm": "node/3801040557",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-rak-noi-tha-it",
+   "name": "Bang Rak Noi Tha It",
+   "mode": "rail",
+   "lat": 13.8748084,
+   "lon": 100.4559653,
+   "osm": "node/5222843679",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-rak-yai",
+   "name": "Bang Rak Yai",
+   "mode": "rail",
+   "lat": 13.876607,
+   "lon": 100.4449359,
+   "osm": "node/5222843678",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-son",
+   "name": "Bang Son",
+   "mode": "rail",
+   "lat": 13.820081,
+   "lon": 100.5324581,
+   "osm": "node/5222817656",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-sue-mrt",
+   "name": "Bang Sue (MRT)",
+   "mode": "rail",
+   "lat": 13.8023925,
+   "lon": 100.5410464,
+   "osm": "node/12803915082",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-wa-bts",
+   "name": "Bang Wa (BTS)",
+   "mode": "rail",
+   "lat": 13.72079,
+   "lon": 100.4577913,
+   "osm": "node/7769639096",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-wa-mrt",
+   "name": "Bang Wa (MRT)",
+   "mode": "rail",
+   "lat": 13.7202698,
+   "lon": 100.4570233,
+   "osm": "node/7769639097",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bang-yi-khan",
+   "name": "Bang Yi Khan",
+   "mode": "rail",
+   "lat": 13.777382,
+   "lon": 100.4852556,
+   "osm": "node/3801037853",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bearing",
+   "name": "Bearing",
+   "mode": "rail",
+   "lat": 13.6611846,
+   "lon": 100.6018056,
+   "osm": "node/5391599348",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "bhumibol-adulyadej-hospital",
+   "name": "Bhumibol Adulyadej Hospital",
+   "mode": "rail",
+   "lat": 13.910714,
+   "lon": 100.6173961,
+   "osm": "node/6681609017",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "buri-ram",
+   "name": "Buri Ram",
+   "mode": "rail",
+   "lat": 15.0033141,
+   "lon": 103.1079377,
+   "osm": "node/2389968745",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chachoengsao",
+   "name": "Chachoengsao Junction",
+   "mode": "rail",
+   "lat": 13.695576,
+   "lon": 101.0588808,
+   "osm": "node/13279861391",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chang-erawan",
+   "name": "Chang Erawan",
+   "mode": "rail",
+   "lat": 13.6215944,
+   "lon": 100.5901599,
+   "osm": "node/6124793514",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "charan-13",
+   "name": "Charan 13",
+   "mode": "rail",
+   "lat": 13.7401714,
+   "lon": 100.4707092,
+   "osm": "node/3801037850",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chatuchak-park",
+   "name": "Chatuchak Park",
+   "mode": "rail",
+   "lat": 13.8029643,
+   "lon": 100.5532845,
+   "osm": "node/280240585",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chiang-mai",
+   "name": "Chiang Mai",
+   "mode": "rail",
+   "lat": 18.7835223,
+   "lon": 99.0168234,
+   "osm": "node/8797855637",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chit-lom",
+   "name": "Chit Lom",
+   "mode": "rail",
+   "lat": 13.7440974,
+   "lon": 100.5430684,
+   "osm": "node/5391636575",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chong-nonsi",
+   "name": "Chong Nonsi",
+   "mode": "rail",
+   "lat": 13.7237969,
+   "lon": 100.529325,
+   "osm": "node/257066790",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "chumphon",
+   "name": "Chumphon",
+   "mode": "rail",
+   "lat": 10.5033588,
+   "lon": 99.1759331,
+   "osm": "node/259775569",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "don-mueang",
+   "name": "Don Mueang",
+   "mode": "rail",
+   "lat": 13.914688,
+   "lon": 100.5978685,
+   "osm": "node/7787093478",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ekkamai",
+   "name": "Ekkamai",
+   "mode": "rail",
+   "lat": 13.7195385,
+   "lon": 100.585111,
+   "osm": "node/5405616025",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "fai-chai",
+   "name": "Fai Chai",
+   "mode": "rail",
+   "lat": 13.7558013,
+   "lon": 100.4693198,
+   "osm": "node/7096345624",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ha-yaek-lat-phrao",
+   "name": "Ha Yaek Lat Phrao",
+   "mode": "rail",
+   "lat": 13.8166807,
+   "lon": 100.5620359,
+   "osm": "node/6966466946",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hat-yai",
+   "name": "Hat Yai Junction",
+   "mode": "rail",
+   "lat": 7.0038736,
+   "lon": 100.4673248,
+   "osm": "node/8820285515",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hua-hin",
+   "name": "Hua Hin",
+   "mode": "rail",
+   "lat": 12.5646241,
+   "lon": 99.9551707,
+   "osm": "node/2415640455",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hua-lamphong",
+   "name": "Bangkok (Hua Lamphong)",
+   "mode": "rail",
+   "lat": 13.7393113,
+   "lon": 100.5166499,
+   "osm": "node/7769630266",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hua-lamphong-mrt",
+   "name": "Hua Lamphong (MRT)",
+   "mode": "rail",
+   "lat": 13.7375708,
+   "lon": 100.517135,
+   "osm": "node/280179404",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "hua-mak-arl",
+   "name": "Hua Mak",
+   "mode": "rail",
+   "lat": 13.7380166,
+   "lon": 100.6452618,
+   "osm": "node/970112998",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "huai-khwang",
+   "name": "Huai Khwang",
+   "mode": "rail",
+   "lat": 13.7786878,
+   "lon": 100.5735662,
+   "osm": "node/280239009",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "itsaraphap",
+   "name": "Itsaraphap",
+   "mode": "rail",
+   "lat": 13.7383645,
+   "lon": 100.4857002,
+   "osm": "node/12803915080",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kamphaeng-phet",
+   "name": "Kamphaeng Phet",
+   "mode": "rail",
+   "lat": 13.7979484,
+   "lon": 100.5478837,
+   "osm": "node/280240589",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kanchanaburi",
+   "name": "Kanchanaburi",
+   "mode": "rail",
+   "lat": 14.0342066,
+   "lon": 99.5256113,
+   "osm": "node/528735648",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kasetsart-university",
+   "name": "Kasetsart University",
+   "mode": "rail",
+   "lat": 13.8423141,
+   "lon": 100.577105,
+   "osm": "node/6681609027",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "kheha",
+   "name": "Kheha",
+   "mode": "rail",
+   "lat": 13.5676866,
+   "lon": 100.6076939,
+   "osm": "node/6124793523",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "khlong-bang-phai",
+   "name": "Khlong Bang Phai",
+   "mode": "rail",
+   "lat": 13.8924338,
+   "lon": 100.4082161,
+   "osm": "node/5222843674",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "khlong-toei",
+   "name": "Khlong Toei",
+   "mode": "rail",
+   "lat": 13.7221264,
+   "lon": 100.5543696,
+   "osm": "node/280729450",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "khon-kaen",
+   "name": "Khon Kaen",
+   "mode": "rail",
+   "lat": 16.4268083,
+   "lon": 102.8256655,
+   "osm": "node/387743020",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "khu-khot",
+   "name": "Khu Khot",
+   "mode": "rail",
+   "lat": 13.9323658,
+   "lon": 100.6465227,
+   "osm": "node/8214007176",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "krung-thep-aphiwat",
+   "name": "Krung Thep Aphiwat Central",
+   "mode": "rail",
+   "lat": 13.8040313,
+   "lon": 100.5417111,
+   "osm": "node/8986366369",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "krung-thon-buri",
+   "name": "Krung Thon Buri",
+   "mode": "rail",
+   "lat": 13.7209307,
+   "lon": 100.5027176,
+   "osm": "node/443815144",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lak-song",
+   "name": "Lak Song",
+   "mode": "rail",
+   "lat": 13.7108774,
+   "lon": 100.4094849,
+   "osm": "node/3801040561",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lampang",
+   "name": "Nakhon Lampang",
+   "mode": "rail",
+   "lat": 18.2795849,
+   "lon": 99.4726814,
+   "osm": "node/998990326",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lamphun",
+   "name": "Lamphun",
+   "mode": "rail",
+   "lat": 18.5937573,
+   "lon": 99.0210889,
+   "osm": "node/674670481",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lat-krabang-arl",
+   "name": "Lat Krabang",
+   "mode": "rail",
+   "lat": 13.7276817,
+   "lon": 100.7485985,
+   "osm": "node/6711016582",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lat-phrao",
+   "name": "Lat Phrao",
+   "mode": "rail",
+   "lat": 13.806503,
+   "lon": 100.5728702,
+   "osm": "node/280240577",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lop-buri",
+   "name": "Lop Buri",
+   "mode": "rail",
+   "lat": 14.7985255,
+   "lon": 100.6153786,
+   "osm": "node/249364994",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "lumphini",
+   "name": "Lumphini",
+   "mode": "rail",
+   "lat": 13.7256066,
+   "lon": 100.5457249,
+   "osm": "node/280222462",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "makkasan",
+   "name": "Makkasan",
+   "mode": "rail",
+   "lat": 13.7509089,
+   "lon": 100.5611427,
+   "osm": "node/6711023184",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ministry-of-public-health",
+   "name": "Ministry of Public Health",
+   "mode": "rail",
+   "lat": 13.8485312,
+   "lon": 100.5147152,
+   "osm": "node/5222843685",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "mo-chit",
+   "name": "Mo Chit",
+   "mode": "rail",
+   "lat": 13.8025991,
+   "lon": 100.5537913,
+   "osm": "node/5388599065",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nakhon-pathom",
+   "name": "Nakhon Pathom",
+   "mode": "rail",
+   "lat": 13.8245025,
+   "lon": 100.0587387,
+   "osm": "node/259729390",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nakhon-ratchasima",
+   "name": "Nakhon Ratchasima",
+   "mode": "rail",
+   "lat": 14.9722695,
+   "lon": 102.0788985,
+   "osm": "node/1384419468",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nakhon-sawan",
+   "name": "Nakhon Sawan",
+   "mode": "rail",
+   "lat": 15.6643908,
+   "lon": 100.1582734,
+   "osm": "node/4256125687",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nakhon-si-thammarat",
+   "name": "Nakhon Si Thammarat",
+   "mode": "rail",
+   "lat": 8.4395129,
+   "lon": 99.9596411,
+   "osm": "node/1583925039",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nam-tok",
+   "name": "Nam Tok",
+   "mode": "rail",
+   "lat": 14.2321281,
+   "lon": 99.0678579,
+   "osm": "node/5558367598",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nana",
+   "name": "Nana",
+   "mode": "rail",
+   "lat": 13.7405358,
+   "lon": 100.5554291,
+   "osm": "node/5391628766",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "national-stadium",
+   "name": "National Stadium",
+   "mode": "rail",
+   "lat": 13.74651,
+   "lon": 100.5290855,
+   "osm": "node/11505460640",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nong-khai",
+   "name": "Nong Khai",
+   "mode": "rail",
+   "lat": 17.8644642,
+   "lon": 102.7309677,
+   "osm": "node/675449145",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "nonthaburi-civic-center",
+   "name": "Nonthaburi Civic Center",
+   "mode": "rail",
+   "lat": 13.8601736,
+   "lon": 100.5130671,
+   "osm": "node/5222843684",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "on-nut",
+   "name": "On Nut",
+   "mode": "rail",
+   "lat": 13.7056249,
+   "lon": 100.601004,
+   "osm": "node/5391620400",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pak-chong",
+   "name": "Pak Chong",
+   "mode": "rail",
+   "lat": 14.7050481,
+   "lon": 101.4105911,
+   "osm": "node/506475301",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pak-nam",
+   "name": "Pak Nam",
+   "mode": "rail",
+   "lat": 13.6021243,
+   "lon": 100.5970924,
+   "osm": "node/6124793516",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pattaya",
+   "name": "Pattaya",
+   "mode": "rail",
+   "lat": 12.940201,
+   "lon": 100.9094181,
+   "osm": "node/1757202181",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phahon-yothin",
+   "name": "Phahon Yothin",
+   "mode": "rail",
+   "lat": 13.8128808,
+   "lon": 100.5614634,
+   "osm": "node/280240580",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phahon-yothin-24",
+   "name": "Phahon Yothin 24",
+   "mode": "rail",
+   "lat": 13.8241206,
+   "lon": 100.5664253,
+   "osm": "node/6681609030",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phahon-yothin-59",
+   "name": "Phahon Yothin 59",
+   "mode": "rail",
+   "lat": 13.8824483,
+   "lon": 100.6007312,
+   "osm": "node/6681609020",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phasi-charoen",
+   "name": "Phasi Charoen",
+   "mode": "rail",
+   "lat": 13.7129105,
+   "lon": 100.434326,
+   "osm": "node/3801040559",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phaya-thai-arl",
+   "name": "Phaya Thai (Airport Rail Link)",
+   "mode": "rail",
+   "lat": 13.75671,
+   "lon": 100.5349074,
+   "osm": "node/6711028526",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phaya-thai-bts",
+   "name": "Phaya Thai (BTS)",
+   "mode": "rail",
+   "lat": 13.7569644,
+   "lon": 100.5338214,
+   "osm": "node/5388610344",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phetchaburi-mrt",
+   "name": "Phetchaburi (MRT)",
+   "mode": "rail",
+   "lat": 13.7491853,
+   "lon": 100.5634165,
+   "osm": "node/12805950167",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phetchaburi-srt",
+   "name": "Phetchaburi",
+   "mode": "rail",
+   "lat": 13.1164803,
+   "lon": 99.9411745,
+   "osm": "node/259729393",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phetkasem-48",
+   "name": "Phetkasem 48",
+   "mode": "rail",
+   "lat": 13.7155591,
+   "lon": 100.4454508,
+   "osm": "node/3801040564",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phitsanulok",
+   "name": "Phitsanulok",
+   "mode": "rail",
+   "lat": 16.8149757,
+   "lon": 100.2657009,
+   "osm": "node/249364693",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phloen-chit",
+   "name": "Phloen Chit",
+   "mode": "rail",
+   "lat": 13.7430684,
+   "lon": 100.5489762,
+   "osm": "node/5391631777",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pho-nimit",
+   "name": "Pho Nimit",
+   "mode": "rail",
+   "lat": 13.7192426,
+   "lon": 100.4859681,
+   "osm": "node/305693940",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phra-khanong",
+   "name": "Phra Khanong",
+   "mode": "rail",
+   "lat": 13.7151693,
+   "lon": 100.5912365,
+   "osm": "node/5391610985",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phra-nang-klao-bridge",
+   "name": "Phra Nang Klao Bridge",
+   "mode": "rail",
+   "lat": 13.8702897,
+   "lon": 100.4801284,
+   "osm": "node/5222843681",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phra-ram-9",
+   "name": "Phra Ram 9",
+   "mode": "rail",
+   "lat": 13.7578558,
+   "lon": 100.5652968,
+   "osm": "node/280179427",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phraek-sa",
+   "name": "Phraek Sa",
+   "mode": "rail",
+   "lat": 13.5841917,
+   "lon": 100.607905,
+   "osm": "node/6124793521",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "phrom-phong",
+   "name": "Phrom Phong",
+   "mode": "rail",
+   "lat": 13.7304345,
+   "lon": 100.5697129,
+   "osm": "node/5391626093",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "prachuap-khiri-khan",
+   "name": "Prachuap Khiri Khan",
+   "mode": "rail",
+   "lat": 11.8077762,
+   "lon": 99.7937417,
+   "osm": "node/259771009",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "pu-chao",
+   "name": "Pu Chao",
+   "mode": "rail",
+   "lat": 13.6372768,
+   "lon": 100.5920064,
+   "osm": "node/6124793513",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "punnawithi",
+   "name": "Punnawithi",
+   "mode": "rail",
+   "lat": 13.689279,
+   "lon": 100.6089963,
+   "osm": "node/5391616767",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "queen-sirikit-national-convention-centre",
+   "name": "Queen Sirikit National Convention Centre",
+   "mode": "rail",
+   "lat": 13.7226725,
+   "lon": 100.5599134,
+   "osm": "node/280179448",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ramkhamhaeng-arl",
+   "name": "Ramkhamhaeng",
+   "mode": "rail",
+   "lat": 13.7429933,
+   "lon": 100.6001541,
+   "osm": "node/6711009224",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ratchaburi",
+   "name": "Ratchaburi",
+   "mode": "rail",
+   "lat": 13.5298659,
+   "lon": 99.8240605,
+   "osm": "node/259729391",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ratchadamri",
+   "name": "Ratchadamri",
+   "mode": "rail",
+   "lat": 13.7394708,
+   "lon": 100.5394496,
+   "osm": "node/257066809",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ratchadaphisek",
+   "name": "Ratchadaphisek",
+   "mode": "rail",
+   "lat": 13.7990048,
+   "lon": 100.5745559,
+   "osm": "node/280239363",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ratchaprarop",
+   "name": "Ratchaprarop",
+   "mode": "rail",
+   "lat": 13.7551065,
+   "lon": 100.5421238,
+   "osm": "node/6711026524",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ratchathewi",
+   "name": "Ratchathewi",
+   "mode": "rail",
+   "lat": 13.7518605,
+   "lon": 100.5315534,
+   "osm": "node/5388611982",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ratchayothin",
+   "name": "Ratchayothin",
+   "mode": "rail",
+   "lat": 13.8297477,
+   "lon": 100.5697222,
+   "osm": "node/6681609029",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "river-kwai-bridge",
+   "name": "River Kwai Bridge (Saphan Kwae Yai)",
+   "mode": "rail",
+   "lat": 14.0431561,
+   "lon": 99.5049234,
+   "osm": "node/2683319014",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "royal-forest-department",
+   "name": "Royal Forest Department",
+   "mode": "rail",
+   "lat": 13.850326,
+   "lon": 100.5818158,
+   "osm": "node/6681609026",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "royal-thai-air-force-museum",
+   "name": "Royal Thai Air Force Museum",
+   "mode": "rail",
+   "lat": 13.9179713,
+   "lon": 100.621691,
+   "osm": "node/6681609016",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "royal-thai-naval-academy",
+   "name": "Royal Thai Naval Academy",
+   "mode": "rail",
+   "lat": 13.6084192,
+   "lon": 100.5949273,
+   "osm": "node/6124793515",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sai-luat",
+   "name": "Sai Luat",
+   "mode": "rail",
+   "lat": 13.5777755,
+   "lon": 100.6054607,
+   "osm": "node/6124793522",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sai-ma",
+   "name": "Sai Ma",
+   "mode": "rail",
+   "lat": 13.8705112,
+   "lon": 100.4666922,
+   "osm": "node/5222843680",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sai-yud",
+   "name": "Sai Yud",
+   "mode": "rail",
+   "lat": 13.888451,
+   "lon": 100.6042685,
+   "osm": "node/6681609019",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "saint-louis",
+   "name": "Saint Louis",
+   "mode": "rail",
+   "lat": 13.720816,
+   "lon": 100.5266863,
+   "osm": "node/7781158247",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sala-daeng",
+   "name": "Sala Daeng",
+   "mode": "rail",
+   "lat": 13.7285677,
+   "lon": 100.5343416,
+   "osm": "node/451697335",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sam-yaek-bang-yai",
+   "name": "Sam Yaek Bang Yai",
+   "mode": "rail",
+   "lat": 13.8746749,
+   "lon": 100.4193624,
+   "osm": "node/5222843676",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sam-yan",
+   "name": "Sam Yan",
+   "mode": "rail",
+   "lat": 13.7320608,
+   "lon": 100.5301206,
+   "osm": "node/12803915078",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sam-yot",
+   "name": "Sam Yot",
+   "mode": "rail",
+   "lat": 13.7470004,
+   "lon": 100.5023022,
+   "osm": "node/12803915076",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "samrong",
+   "name": "Samrong",
+   "mode": "rail",
+   "lat": 13.6464875,
+   "lon": 100.5957857,
+   "osm": "node/5391659126",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sanam-chai",
+   "name": "Sanam Chai",
+   "mode": "rail",
+   "lat": 13.7443259,
+   "lon": 100.4946239,
+   "osm": "node/12803915077",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sanam-pao",
+   "name": "Sanam Pao",
+   "mode": "rail",
+   "lat": 13.7726225,
+   "lon": 100.5420729,
+   "osm": "node/5388638318",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "saphan-khwai",
+   "name": "Saphan Khwai",
+   "mode": "rail",
+   "lat": 13.7938228,
+   "lon": 100.5497114,
+   "osm": "node/1285516977",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "saphan-mai",
+   "name": "Saphan Mai",
+   "mode": "rail",
+   "lat": 13.8966129,
+   "lon": 100.6090774,
+   "osm": "node/6681609018",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "saphan-taksin",
+   "name": "Saphan Taksin",
+   "mode": "rail",
+   "lat": 13.7187781,
+   "lon": 100.5142128,
+   "osm": "node/257067085",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "saraburi",
+   "name": "Saraburi",
+   "mode": "rail",
+   "lat": 14.5273879,
+   "lon": 100.916216,
+   "osm": "node/5394772572",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sena-nikhom",
+   "name": "Sena Nikhom",
+   "mode": "rail",
+   "lat": 13.8364057,
+   "lon": 100.5736286,
+   "osm": "node/6681609028",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "si-lom",
+   "name": "Si Lom",
+   "mode": "rail",
+   "lat": 13.7291982,
+   "lon": 100.5370702,
+   "osm": "node/12803589960",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "si-sa-ket",
+   "name": "Si Sa Ket",
+   "mode": "rail",
+   "lat": 15.1163243,
+   "lon": 104.3273597,
+   "osm": "node/9218290523",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "siam",
+   "name": "Siam",
+   "mode": "rail",
+   "lat": 13.7456236,
+   "lon": 100.5342199,
+   "osm": "node/1692209237",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sirindhorn",
+   "name": "Sirindhorn",
+   "mode": "rail",
+   "lat": 13.7838726,
+   "lon": 100.4933267,
+   "osm": "node/6563228219",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "srinagarindra",
+   "name": "Srinagarindra",
+   "mode": "rail",
+   "lat": 13.5919965,
+   "lon": 100.6090352,
+   "osm": "node/6124793517",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sukhumvit-mrt",
+   "name": "Sukhumvit (MRT)",
+   "mode": "rail",
+   "lat": 13.7374671,
+   "lon": 100.561498,
+   "osm": "node/5391691787",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "surasak",
+   "name": "Surasak",
+   "mode": "rail",
+   "lat": 13.7192683,
+   "lon": 100.5214619,
+   "osm": "node/257066779",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "surat-thani",
+   "name": "Surat Thani",
+   "mode": "rail",
+   "lat": 9.1041506,
+   "lon": 99.230419,
+   "osm": "node/8684768130",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "surin",
+   "name": "Surin",
+   "mode": "rail",
+   "lat": 14.8915918,
+   "lon": 103.4939967,
+   "osm": "node/3107829713",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "sutthisan",
+   "name": "Sutthisan",
+   "mode": "rail",
+   "lat": 13.7894929,
+   "lon": 100.5740802,
+   "osm": "node/280239362",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "suvarnabhumi",
+   "name": "Suvarnabhumi Airport",
+   "mode": "rail",
+   "lat": 13.6942952,
+   "lon": 100.7512954,
+   "osm": "node/6711003839",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "talad-bang-yai",
+   "name": "Talad Bang Yai",
+   "mode": "rail",
+   "lat": 13.8810117,
+   "lon": 100.409287,
+   "osm": "node/5222843675",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "talat-phlu",
+   "name": "Talat Phlu",
+   "mode": "rail",
+   "lat": 13.7142201,
+   "lon": 100.4766912,
+   "osm": "node/340133002",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "tao-poon-blue",
+   "name": "Tao Poon (Blue Line)",
+   "mode": "rail",
+   "lat": 13.8061627,
+   "lon": 100.5307752,
+   "osm": "node/7769639098",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "tao-poon-purple",
+   "name": "Tao Poon (Purple Line)",
+   "mode": "rail",
+   "lat": 13.8061627,
+   "lon": 100.5307752,
+   "osm": "node/7769639098",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "tha-phra-mrt",
+   "name": "Tha Phra (MRT, towards Tao Poon)",
+   "mode": "rail",
+   "lat": 13.7296466,
+   "lon": 100.4740422,
+   "osm": "node/2094758805",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "tha-phra-mrt-west",
+   "name": "Tha Phra (MRT, towards Lak Song)",
+   "mode": "rail",
+   "lat": 13.7296466,
+   "lon": 100.4740422,
+   "osm": "node/2094758805",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "thailand-cultural-centre",
+   "name": "Thailand Cultural Centre",
+   "mode": "rail",
+   "lat": 13.7661576,
+   "lon": 100.5701188,
+   "osm": "node/280240574",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "tham-krasae",
+   "name": "Tham Krasae Bridge (Saphan Tham Krasae)",
+   "mode": "rail",
+   "lat": 14.1001217,
+   "lon": 99.1695344,
+   "osm": "node/2683354072",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "thon-buri",
+   "name": "Thon Buri",
+   "mode": "rail",
+   "lat": 13.7606966,
+   "lon": 100.4787743,
+   "osm": "node/7769630267",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "thong-lo",
+   "name": "Thong Lo",
+   "mode": "rail",
+   "lat": 13.7242264,
+   "lon": 100.5785054,
+   "osm": "node/5391626092",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "thung-song",
+   "name": "Thung Song Junction",
+   "mode": "rail",
+   "lat": 8.1707443,
+   "lon": 99.6794995,
+   "osm": "node/999040784",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "trang",
+   "name": "Trang",
+   "mode": "rail",
+   "lat": 7.554436,
+   "lon": 99.6045348,
+   "osm": "node/3311473016",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "ubon-ratchathani",
+   "name": "Ubon Ratchathani",
+   "mode": "rail",
+   "lat": 15.2006718,
+   "lon": 104.8585546,
+   "osm": "node/324255698",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "udom-suk",
+   "name": "Udom Suk",
+   "mode": "rail",
+   "lat": 13.6798746,
+   "lon": 100.6094698,
+   "osm": "node/5391613497",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "udon-thani",
+   "name": "Udon Thani",
+   "mode": "rail",
+   "lat": 17.4041726,
+   "lon": 102.8055689,
+   "osm": "node/675458495",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "victory-monument",
+   "name": "Victory Monument",
+   "mode": "rail",
+   "lat": 13.7627589,
+   "lon": 100.5370529,
+   "osm": "node/5391611863",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "wat-mangkon",
+   "name": "Wat Mangkon",
+   "mode": "rail",
+   "lat": 13.7422095,
+   "lon": 100.5099097,
+   "osm": "node/12803915074",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "wat-phra-sri-mahathat",
+   "name": "Wat Phra Sri Mahathat",
+   "mode": "rail",
+   "lat": 13.8752766,
+   "lon": 100.5967316,
+   "osm": "node/3805378261",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "wong-sawang",
+   "name": "Wong Sawang",
+   "mode": "rail",
+   "lat": 13.8298636,
+   "lon": 100.526496,
+   "osm": "node/5222817655",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "wongwian-yai",
+   "name": "Wongwian Yai",
+   "mode": "rail",
+   "lat": 13.7210816,
+   "lon": 100.4951594,
+   "osm": "node/443815142",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "wutthakat",
+   "name": "Wutthakat",
+   "mode": "rail",
+   "lat": 13.7130228,
+   "lon": 100.4689032,
+   "osm": "node/1113055052",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "yaek-kor-por-aor",
+   "name": "Yaek Kor Por Aor",
+   "mode": "rail",
+   "lat": 13.9250126,
+   "lon": 100.6258374,
+   "osm": "node/6681609012",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "yaek-nonthaburi-1",
+   "name": "Yaek Nonthaburi 1",
+   "mode": "rail",
+   "lat": 13.865961,
+   "lon": 100.4940765,
+   "osm": "node/5222843682",
+   "position": "OpenStreetMap"
+  },
+  {
+   "id": "yaek-tiwanon",
+   "name": "Yaek Tiwanon",
+   "mode": "rail",
+   "lat": 13.8395295,
+   "lon": 100.5149681,
+   "osm": "node/5222817654",
+   "position": "OpenStreetMap"
+  }
+ ],
+ "services": [],
+ "lines": [
+  {
+   "id": "srt-eastern-main-hua-lamphong-down",
+   "mode": "rail",
+   "line": "SRT Eastern Line",
+   "stops": [
+    "hua-lamphong",
+    "chachoengsao"
+   ],
+   "trips": [
+    [
+     "05:55",
+     "07:45"
+    ],
+    [
+     "08:00",
+     "09:32"
+    ],
+    [
+     "10:10",
+     "11:45"
+    ],
+    [
+     "12:10",
+     "13:30"
+    ],
+    [
+     "13:05",
+     "14:21"
+    ],
+    [
+     "15:25",
+     "16:44"
+    ],
+    [
+     "16:35",
+     "18:05"
+    ],
+    [
+     "16:55",
+     "18:25"
+    ],
+    [
+     "17:40",
+     "19:24"
+    ],
+    [
+     "19:00",
+     "20:50"
+    ]
+   ],
+   "note": "SRT Eastern Line, from Hua Lamphong: 10 daily trains (Ordinary 275, Ordinary 281, Commuter 367, Commuter 389, Ordinary 279, Ordinary 277, Commuter 379, Commuter 391, Commuter 371, Commuter 383), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-eastern-main-hua-lamphong-up",
+   "mode": "rail",
+   "line": "SRT Eastern Line",
+   "stops": [
+    "chachoengsao",
+    "hua-lamphong"
+   ],
+   "trips": [
+    [
+     "05:20",
+     "07:10"
+    ],
+    [
+     "05:45",
+     "07:45"
+    ],
+    [
+     "06:19",
+     "08:15"
+    ],
+    [
+     "07:05",
+     "08:35"
+    ],
+    [
+     "08:31",
+     "10:15"
+    ],
+    [
+     "10:22",
+     "12:05"
+    ],
+    [
+     "12:35",
+     "14:10"
+    ],
+    [
+     "14:05",
+     "15:25"
+    ],
+    [
+     "15:34",
+     "17:15"
+    ],
+    [
+     "18:49",
+     "20:25"
+    ]
+   ],
+   "note": "SRT Eastern Line, to Hua Lamphong: 10 daily trains (Commuter 384, Commuter 380, Commuter 372, Commuter 388, Ordinary 278, Ordinary 280, Commuter 368, Commuter 390, Ordinary 282, Ordinary 276), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-eastern-pattaya-hua-lamphong-down",
+   "mode": "rail",
+   "line": "SRT Eastern Line (Pattaya)",
+   "stops": [
+    "hua-lamphong",
+    "chachoengsao",
+    "pattaya"
+   ],
+   "trips": [
+    [
+     "06:45",
+     "08:02",
+     "09:14"
+    ],
+    [
+     "06:55",
+     "08:59",
+     "10:35"
+    ]
+   ],
+   "note": "SRT Eastern Line (Pattaya), from Hua Lamphong: 2 daily trains (Ordinary 887, Ordinary 283), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-eastern-pattaya-hua-lamphong-up",
+   "mode": "rail",
+   "line": "SRT Eastern Line (Pattaya)",
+   "stops": [
+    "pattaya",
+    "chachoengsao",
+    "hua-lamphong"
+   ],
+   "trips": [
+    [
+     "14:21",
+     "16:20",
+     "18:15"
+    ],
+    [
+     "16:26",
+     "17:37",
+     "18:55"
+    ]
+   ],
+   "note": "SRT Eastern Line (Pattaya), to Hua Lamphong: 2 daily trains (Ordinary 284, Express 888), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-main-hua-lamphong-down",
+   "mode": "rail",
+   "line": "SRT Northeastern Line",
+   "stops": [
+    "hua-lamphong",
+    "don-mueang",
+    "ayutthaya",
+    "saraburi"
+   ],
+   "trips": [
+    [
+     "17:00",
+     "17:50",
+     "18:53",
+     "19:48"
+    ]
+   ],
+   "note": "SRT Northeastern Line, from Hua Lamphong: 1 daily trains (Commuter 341), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-main-hua-lamphong-up",
+   "mode": "rail",
+   "line": "SRT Northeastern Line",
+   "stops": [
+    "saraburi",
+    "ayutthaya",
+    "don-mueang",
+    "hua-lamphong"
+   ],
+   "trips": [
+    [
+     "05:43",
+     "06:38",
+     "07:42",
+     "08:30"
+    ]
+   ],
+   "note": "SRT Northeastern Line, to Hua Lamphong: 1 daily trains (Commuter 342), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-nong-khai-ktw-down",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Nong Khai branch)",
+   "stops": [
+    "krung-thep-aphiwat",
+    "don-mueang",
+    "ayutthaya",
+    "saraburi",
+    "khon-kaen",
+    "udon-thani",
+    "nong-khai"
+   ],
+   "trips": [
+    [
+     "08:45",
+     "09:02",
+     "09:42",
+     "10:18",
+     "15:32",
+     "16:58",
+     "17:30"
+    ],
+    [
+     "20:25",
+     "20:42",
+     "21:39",
+     "22:23",
+     "04:12",
+     "05:44",
+     "06:25"
+    ],
+    [
+     "21:25",
+     "21:42",
+     "22:30",
+     "23:12",
+     "05:13",
+     "07:09",
+     "08:35"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Nong Khai branch), from Krung Thep Aphiwat: 3 daily trains (Express 75, Special Express 25, Rapid 133), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-nong-khai-ktw-up",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Nong Khai branch)",
+   "stops": [
+    "nong-khai",
+    "udon-thani",
+    "khon-kaen",
+    "saraburi",
+    "ayutthaya",
+    "don-mueang",
+    "krung-thep-aphiwat"
+   ],
+   "trips": [
+    [
+     "06:30",
+     "07:11",
+     "08:49",
+     "13:51",
+     "14:24",
+     "15:06",
+     "15:20"
+    ],
+    [
+     "19:40",
+     "20:20",
+     "21:49",
+     "03:38",
+     "04:24",
+     "05:15",
+     "05:30"
+    ],
+    [
+     "20:15",
+     "20:59",
+     "22:51",
+     "05:29",
+     "06:14",
+     "07:05",
+     "07:20"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Nong Khai branch), to Krung Thep Aphiwat: 3 daily trains (Express 76, Special Express 26, Rapid 134), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-nong-khai-none-down",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Nong Khai branch)",
+   "stops": [
+    "pak-chong",
+    "nakhon-ratchasima",
+    "khon-kaen",
+    "udon-thani",
+    "nong-khai"
+   ],
+   "trips": [
+    [
+     "06:12",
+     "08:29",
+     "11:30",
+     null,
+     null
+    ],
+    [
+     null,
+     "06:20",
+     "09:30",
+     "11:22",
+     "12:05"
+    ],
+    [
+     null,
+     "15:55",
+     "19:04",
+     "20:50",
+     null
+    ]
+   ],
+   "note": "SRT Northeastern Line (Nong Khai branch), local trains away from Bangkok: 3 daily trains (Local 431, Local 415, Local 417), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-nong-khai-none-up",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Nong Khai branch)",
+   "stops": [
+    "nong-khai",
+    "udon-thani",
+    "khon-kaen",
+    "nakhon-ratchasima",
+    "pak-chong"
+   ],
+   "trips": [
+    [
+     null,
+     "05:55",
+     "07:50",
+     "10:55",
+     null
+    ],
+    [
+     "12:55",
+     "13:40",
+     "15:33",
+     "18:40",
+     null
+    ],
+    [
+     null,
+     null,
+     "14:30",
+     "17:40",
+     "19:14"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Nong Khai branch), local trains towards Bangkok: 3 daily trains (Local 416, Local 418, Local 432), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-ubon-hua-lamphong-down",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Ubon Ratchathani branch)",
+   "stops": [
+    "hua-lamphong",
+    "don-mueang",
+    "ayutthaya",
+    "saraburi",
+    "pak-chong",
+    "nakhon-ratchasima",
+    "buri-ram",
+    "surin"
+   ],
+   "trips": [
+    [
+     "12:00",
+     "12:51",
+     "13:39",
+     "14:26",
+     "15:51",
+     "17:34",
+     "19:45",
+     "20:40"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Ubon Ratchathani branch), from Hua Lamphong: 1 daily trains (Ordinary 233), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-ubon-hua-lamphong-up",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Ubon Ratchathani branch)",
+   "stops": [
+    "surin",
+    "buri-ram",
+    "nakhon-ratchasima",
+    "pak-chong",
+    "saraburi",
+    "ayutthaya",
+    "don-mueang",
+    "hua-lamphong"
+   ],
+   "trips": [
+    [
+     "05:40",
+     "06:30",
+     "08:37",
+     "10:30",
+     "11:56",
+     "12:52",
+     "13:47",
+     "14:35"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Ubon Ratchathani branch), to Hua Lamphong: 1 daily trains (Ordinary 234), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-ubon-ktw-down",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Ubon Ratchathani branch)",
+   "stops": [
+    "krung-thep-aphiwat",
+    "don-mueang",
+    "ayutthaya",
+    "saraburi",
+    "pak-chong",
+    "nakhon-ratchasima",
+    "buri-ram",
+    "surin",
+    "si-sa-ket",
+    "ubon-ratchathani"
+   ],
+   "trips": [
+    [
+     "06:10",
+     "06:27",
+     "06:59",
+     "07:34",
+     "08:44",
+     "10:11",
+     "11:37",
+     "12:11",
+     "13:20",
+     "14:00"
+    ],
+    [
+     "07:10",
+     "07:27",
+     "08:28",
+     "09:18",
+     "10:47",
+     "12:24",
+     "14:22",
+     "15:10",
+     "17:03",
+     "18:00"
+    ],
+    [
+     "10:35",
+     "10:52",
+     "11:31",
+     "12:06",
+     "13:19",
+     "14:40",
+     "16:17",
+     "17:11",
+     "18:43",
+     "19:35"
+    ],
+    [
+     "19:40",
+     "19:56",
+     "20:47",
+     "21:31",
+     "22:55",
+     "00:39",
+     "02:33",
+     "03:17",
+     "04:47",
+     "05:40"
+    ],
+    [
+     "21:05",
+     "21:22",
+     "22:02",
+     "22:36",
+     "00:01",
+     "01:35",
+     "03:12",
+     "03:48",
+     "05:10",
+     "06:00"
+    ],
+    [
+     "23:05",
+     "23:23",
+     "00:17",
+     "00:59",
+     "02:36",
+     "04:23",
+     "06:32",
+     "07:23",
+     "09:08",
+     "10:05"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Ubon Ratchathani branch), from Krung Thep Aphiwat: 6 daily trains (Special Express 21, Rapid 135, Express 71, Rapid 139, Special Express 23, Rapid 141), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-ubon-ktw-up",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Ubon Ratchathani branch)",
+   "stops": [
+    "ubon-ratchathani",
+    "si-sa-ket",
+    "surin",
+    "buri-ram",
+    "nakhon-ratchasima",
+    "pak-chong",
+    "saraburi",
+    "ayutthaya",
+    "don-mueang",
+    "krung-thep-aphiwat"
+   ],
+   "trips": [
+    [
+     "06:10",
+     "06:56",
+     "08:14",
+     "08:58",
+     "10:52",
+     "12:08",
+     "13:23",
+     "13:57",
+     "14:41",
+     "14:55"
+    ],
+    [
+     "07:30",
+     "08:25",
+     "09:59",
+     "10:43",
+     "12:52",
+     "14:32",
+     "16:04",
+     "16:55",
+     "17:45",
+     "18:00"
+    ],
+    [
+     "14:50",
+     "15:31",
+     "16:41",
+     "17:15",
+     "18:47",
+     "19:48",
+     "20:50",
+     "21:22",
+     "22:02",
+     "22:15"
+    ],
+    [
+     "17:35",
+     "18:41",
+     "20:22",
+     "21:17",
+     "23:25",
+     "01:06",
+     "02:30",
+     "03:07",
+     "03:55",
+     "04:10"
+    ],
+    [
+     "19:15",
+     "20:11",
+     "21:38",
+     "22:19",
+     "00:14",
+     "01:41",
+     "03:00",
+     "03:42",
+     "04:35",
+     "04:50"
+    ],
+    [
+     "20:30",
+     "21:24",
+     "22:56",
+     "23:44",
+     "01:42",
+     "03:12",
+     "04:42",
+     "05:36",
+     "06:35",
+     "06:50"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Ubon Ratchathani branch), to Krung Thep Aphiwat: 6 daily trains (Express 72, Rapid 136, Special Express 22, Rapid 142, Special Express 24, Rapid 140), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-ubon-none-down",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Ubon Ratchathani branch)",
+   "stops": [
+    "nakhon-ratchasima",
+    "buri-ram",
+    "surin",
+    "si-sa-ket",
+    "ubon-ratchathani"
+   ],
+   "trips": [
+    [
+     null,
+     null,
+     "05:38",
+     "07:19",
+     "08:35"
+    ],
+    [
+     "06:10",
+     "08:10",
+     "09:04",
+     "10:50",
+     "12:00"
+    ],
+    [
+     "11:15",
+     "13:17",
+     "14:03",
+     "15:50",
+     "16:45"
+    ],
+    [
+     "14:20",
+     "16:35",
+     "17:23",
+     "19:05",
+     "20:15"
+    ]
+   ],
+   "note": "SRT Northeastern Line (Ubon Ratchathani branch), local trains away from Bangkok: 4 daily trains (Local 425, Local 421, Local 419, Local 427), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northeastern-ubon-none-up",
+   "mode": "rail",
+   "line": "SRT Northeastern Line (Ubon Ratchathani branch)",
+   "stops": [
+    "ubon-ratchathani",
+    "si-sa-ket",
+    "surin",
+    "buri-ram",
+    "nakhon-ratchasima"
+   ],
+   "trips": [
+    [
+     "06:20",
+     "07:18",
+     "09:03",
+     "09:51",
+     "11:45"
+    ],
+    [
+     null,
+     null,
+     "07:01",
+     "07:49",
+     "09:45"
+    ],
+    [
+     "12:35",
+     "13:44",
+     "15:29",
+     "16:15",
+     "18:25"
+    ],
+    [
+     "15:15",
+     "16:14",
+     "18:04",
+     null,
+     null
+    ],
+    [
+     "18:10",
+     "19:30",
+     "21:00",
+     null,
+     null
+    ]
+   ],
+   "note": "SRT Northeastern Line (Ubon Ratchathani branch), local trains towards Bangkok: 5 daily trains (Local 428, Local 424, Local 426, Local 422, Local 420), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northern-main-hua-lamphong-down",
+   "mode": "rail",
+   "line": "SRT Northern Line",
+   "stops": [
+    "hua-lamphong",
+    "don-mueang",
+    "ayutthaya",
+    "lop-buri",
+    "nakhon-sawan",
+    "phitsanulok"
+   ],
+   "trips": [
+    [
+     "04:15",
+     "05:00",
+     "05:50",
+     "07:05",
+     null,
+     null
+    ],
+    [
+     "10:15",
+     "11:15",
+     "12:15",
+     "13:24",
+     "15:25",
+     "17:55"
+    ],
+    [
+     "11:15",
+     "12:00",
+     "12:58",
+     "14:17",
+     null,
+     null
+    ],
+    [
+     "12:55",
+     "13:43",
+     "14:35",
+     "15:40",
+     "17:41",
+     null
+    ],
+    [
+     "14:20",
+     "15:10",
+     "16:08",
+     "17:23",
+     "19:30",
+     null
+    ],
+    [
+     "16:45",
+     "17:35",
+     "18:39",
+     "19:55",
+     null,
+     null
+    ]
+   ],
+   "note": "SRT Northern Line, from Hua Lamphong: 6 daily trains (Commuter 303, Ordinary 201, Ordinary 209, Ordinary 211, Ordinary 207, Commuter 301), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northern-main-hua-lamphong-up",
+   "mode": "rail",
+   "line": "SRT Northern Line",
+   "stops": [
+    "phitsanulok",
+    "nakhon-sawan",
+    "lop-buri",
+    "ayutthaya",
+    "don-mueang",
+    "hua-lamphong"
+   ],
+   "trips": [
+    [
+     null,
+     null,
+     "04:30",
+     "05:46",
+     "06:47",
+     "07:35"
+    ],
+    [
+     null,
+     "05:00",
+     "07:06",
+     "08:18",
+     "09:22",
+     "10:10"
+    ],
+    [
+     "06:05",
+     "08:35",
+     "10:42",
+     "11:55",
+     "12:57",
+     "13:45"
+    ],
+    [
+     null,
+     "07:07",
+     "09:07",
+     "10:11",
+     "11:07",
+     "11:55"
+    ],
+    [
+     null,
+     null,
+     "08:00",
+     "09:00",
+     "09:47",
+     "10:30"
+    ],
+    [
+     null,
+     null,
+     "17:05",
+     "18:21",
+     "19:24",
+     "20:05"
+    ]
+   ],
+   "note": "SRT Northern Line, to Hua Lamphong: 6 daily trains (Commuter 302, Ordinary 208, Ordinary 202, Ordinary 212, Commuter 304, Ordinary 210), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northern-main-ktw-down",
+   "mode": "rail",
+   "line": "SRT Northern Line",
+   "stops": [
+    "krung-thep-aphiwat",
+    "don-mueang",
+    "ayutthaya",
+    "nakhon-sawan",
+    "phitsanulok",
+    "lampang",
+    "lamphun",
+    "chiang-mai"
+   ],
+   "trips": [
+    [
+     "07:30",
+     "07:45",
+     "08:23",
+     "10:19",
+     "11:58",
+     "15:59",
+     "17:32",
+     "17:50"
+    ],
+    [
+     "07:50",
+     "08:07",
+     "08:59",
+     "11:52",
+     "14:10",
+     null,
+     null,
+     null
+    ],
+    [
+     "09:05",
+     "09:20",
+     "10:20",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "14:15",
+     "14:32",
+     "15:20",
+     "18:22",
+     "20:37",
+     "01:57",
+     "03:36",
+     "04:00"
+    ],
+    [
+     "18:15",
+     "18:30",
+     "19:30",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "18:40",
+     "18:57",
+     "19:45",
+     "22:20",
+     "00:17",
+     "05:00",
+     "06:50",
+     "07:15"
+    ],
+    [
+     "20:05",
+     "20:22",
+     "21:09",
+     "23:47",
+     "01:59",
+     "06:38",
+     "08:21",
+     "08:45"
+    ],
+    [
+     "20:45",
+     "21:02",
+     "21:50",
+     "00:24",
+     "02:46",
+     null,
+     null,
+     null
+    ],
+    [
+     "22:30",
+     "22:47",
+     "23:38",
+     "02:20",
+     "04:30",
+     "09:31",
+     "11:16",
+     "11:40"
+    ]
+   ],
+   "note": "SRT Northern Line, from Krung Thep Aphiwat: 9 daily trains (Special Express 7, Rapid 111, SRT Bangkok Connex 9005, Rapid 109, SRT Bangkok Connex 9011, Special Express 9, Special Express 13, Rapid 107, Express 51), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northern-main-ktw-up",
+   "mode": "rail",
+   "line": "SRT Northern Line",
+   "stops": [
+    "chiang-mai",
+    "lamphun",
+    "lampang",
+    "phitsanulok",
+    "nakhon-sawan",
+    "ayutthaya",
+    "don-mueang",
+    "krung-thep-aphiwat"
+   ],
+   "trips": [
+    [
+     "06:25",
+     "06:51",
+     "08:32",
+     "13:42",
+     "15:54",
+     "18:59",
+     "19:50",
+     "20:05"
+    ],
+    [
+     "07:30",
+     "07:49",
+     "09:30",
+     "13:26",
+     "14:55",
+     "16:50",
+     "17:27",
+     "17:40"
+    ],
+    [
+     null,
+     null,
+     null,
+     "10:43",
+     "13:03",
+     "16:04",
+     "16:55",
+     "17:10"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "15:00",
+     "16:01",
+     "16:15"
+    ],
+    [
+     "15:30",
+     "15:55",
+     "17:52",
+     "23:03",
+     "01:14",
+     "04:01",
+     "04:55",
+     "05:10"
+    ],
+    [
+     "17:05",
+     "17:33",
+     "19:19",
+     "00:01",
+     "02:02",
+     "04:48",
+     "05:40",
+     "05:55"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "17:55",
+     "18:56",
+     "19:10"
+    ],
+    [
+     "18:20",
+     "18:43",
+     "20:24",
+     "01:01",
+     "02:52",
+     "05:25",
+     "06:15",
+     "06:30"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "19:50",
+     "20:41",
+     "20:55"
+    ],
+    [
+     null,
+     null,
+     null,
+     "22:05",
+     "00:38",
+     "03:25",
+     "04:15",
+     "04:30"
+    ]
+   ],
+   "note": "SRT Northern Line, to Krung Thep Aphiwat: 10 daily trains (Rapid 102, Special Express 8, Rapid 112, SRT Bangkok Connex 9008, Express 52, Special Express 14, SRT Bangkok Connex 9010, Special Express 10, SRT Bangkok Connex 9012, Rapid 108), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northern-main-none-down",
+   "mode": "rail",
+   "line": "SRT Northern Line",
+   "stops": [
+    "lop-buri",
+    "nakhon-sawan",
+    "phitsanulok",
+    "lampang",
+    "lamphun",
+    "chiang-mai"
+   ],
+   "trips": [
+    [
+     null,
+     "05:00",
+     "07:27",
+     "12:43",
+     "14:22",
+     "14:45"
+    ],
+    [
+     "06:00",
+     "08:05",
+     "10:35",
+     null,
+     null,
+     null
+    ]
+   ],
+   "note": "SRT Northern Line, local trains away from Bangkok: 2 daily trains (Local 407, Local 401), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-northern-main-none-up",
+   "mode": "rail",
+   "line": "SRT Northern Line",
+   "stops": [
+    "chiang-mai",
+    "lamphun",
+    "lampang",
+    "phitsanulok",
+    "nakhon-sawan",
+    "lop-buri"
+   ],
+   "trips": [
+    [
+     "09:35",
+     "10:02",
+     "11:54",
+     "17:12",
+     "19:45",
+     null
+    ],
+    [
+     null,
+     null,
+     null,
+     "14:10",
+     "16:46",
+     "18:50"
+    ]
+   ],
+   "note": "SRT Northern Line, local trains towards Bangkok: 2 daily trains (Local 408, Local 402), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-kanchanaburi-none-down",
+   "mode": "rail",
+   "line": "SRT Southern Line (Kanchanaburi and River Kwai)",
+   "stops": [
+    "kanchanaburi",
+    "river-kwai-bridge",
+    "tham-krasae",
+    "nam-tok"
+   ],
+   "trips": [
+    [
+     "06:02",
+     "06:07",
+     "07:28",
+     "08:00"
+    ]
+   ],
+   "note": "SRT Southern Line (Kanchanaburi and River Kwai), local trains away from Bangkok: 1 daily trains (Local 485), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-kanchanaburi-none-up",
+   "mode": "rail",
+   "line": "SRT Southern Line (Kanchanaburi and River Kwai)",
+   "stops": [
+    "nam-tok",
+    "tham-krasae",
+    "river-kwai-bridge",
+    "kanchanaburi"
+   ],
+   "trips": [
+    [
+     "15:30",
+     "16:00",
+     "17:22",
+     "17:26"
+    ]
+   ],
+   "note": "SRT Southern Line (Kanchanaburi and River Kwai), local trains towards Bangkok: 1 daily trains (Local 486), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-kanchanaburi-thon-buri-down",
+   "mode": "rail",
+   "line": "SRT Southern Line (Kanchanaburi and River Kwai)",
+   "stops": [
+    "thon-buri",
+    "nakhon-pathom",
+    "kanchanaburi",
+    "river-kwai-bridge",
+    "tham-krasae",
+    "nam-tok"
+   ],
+   "trips": [
+    [
+     "07:45",
+     "08:56",
+     "10:30",
+     "10:35",
+     "11:37",
+     "12:05"
+    ],
+    [
+     "13:55",
+     "15:03",
+     "16:21",
+     "16:26",
+     "17:45",
+     "18:15"
+    ]
+   ],
+   "note": "SRT Southern Line (Kanchanaburi and River Kwai), from Thon Buri: 2 daily trains (Ordinary 257, Ordinary 259), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-kanchanaburi-thon-buri-up",
+   "mode": "rail",
+   "line": "SRT Southern Line (Kanchanaburi and River Kwai)",
+   "stops": [
+    "nam-tok",
+    "tham-krasae",
+    "river-kwai-bridge",
+    "kanchanaburi",
+    "nakhon-pathom",
+    "thon-buri"
+   ],
+   "trips": [
+    [
+     "05:20",
+     "05:50",
+     "06:59",
+     "07:05",
+     "08:24",
+     "09:35"
+    ],
+    [
+     "13:00",
+     "13:29",
+     "14:35",
+     "14:43",
+     "16:24",
+     "17:40"
+    ]
+   ],
+   "note": "SRT Southern Line (Kanchanaburi and River Kwai), to Thon Buri: 2 daily trains (Ordinary 260, Ordinary 258), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-hua-lamphong-down",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "hua-lamphong",
+    "nakhon-pathom",
+    "ratchaburi",
+    "phetchaburi-srt",
+    "hua-hin"
+   ],
+   "trips": [
+    [
+     "09:20",
+     "10:57",
+     "12:03",
+     "12:48",
+     "13:53"
+    ]
+   ],
+   "note": "SRT Southern Line, from Hua Lamphong: 1 daily trains (Ordinary 261), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-hua-lamphong-up",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "hua-hin",
+    "phetchaburi-srt",
+    "ratchaburi",
+    "nakhon-pathom",
+    "hua-lamphong"
+   ],
+   "trips": [
+    [
+     "14:56",
+     "15:52",
+     "16:31",
+     "17:39",
+     "19:20"
+    ]
+   ],
+   "note": "SRT Southern Line, to Hua Lamphong: 1 daily trains (Ordinary 262), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-ktw-down",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "krung-thep-aphiwat",
+    "nakhon-pathom",
+    "ratchaburi",
+    "phetchaburi-srt",
+    "hua-hin",
+    "prachuap-khiri-khan",
+    "chumphon",
+    "surat-thani",
+    "thung-song",
+    "hat-yai"
+   ],
+   "trips": [
+    [
+     "07:30",
+     "08:23",
+     "09:08",
+     "09:46",
+     "10:36",
+     "11:41",
+     "14:05",
+     "16:20",
+     null,
+     null
+    ],
+    [
+     "15:10",
+     "16:06",
+     "17:07",
+     "17:55",
+     "18:49",
+     "20:04",
+     "22:27",
+     "01:14",
+     "03:09",
+     "06:30"
+    ],
+    [
+     "16:10",
+     "17:12",
+     "18:10",
+     "18:56",
+     "19:50",
+     "21:05",
+     "23:26",
+     "01:52",
+     "03:48",
+     "07:10"
+    ],
+    [
+     "16:10",
+     "17:12",
+     "18:10",
+     "18:56",
+     "19:50",
+     "21:05",
+     "23:26",
+     "01:52",
+     "03:48",
+     "07:20"
+    ],
+    [
+     "16:50",
+     "17:50",
+     "18:47",
+     "19:31",
+     "20:25",
+     "21:41",
+     "00:05",
+     "02:23",
+     "04:18",
+     "07:05"
+    ],
+    [
+     "17:30",
+     "18:31",
+     "19:33",
+     "20:25",
+     "21:25",
+     "22:48",
+     "01:35",
+     "04:09",
+     "06:09",
+     "09:28"
+    ],
+    [
+     "22:50",
+     "23:43",
+     "00:37",
+     "01:19",
+     "02:09",
+     "03:15",
+     "05:37",
+     "07:50",
+     null,
+     null
+    ]
+   ],
+   "note": "SRT Southern Line, from Krung Thep Aphiwat: 7 daily trains (Special Express 43, Rapid 171, Special Express 37, Special Express 45, Special Express 31, Rapid 169, Special Express 39), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-ktw-up",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "hat-yai",
+    "thung-song",
+    "surat-thani",
+    "chumphon",
+    "prachuap-khiri-khan",
+    "hua-hin",
+    "phetchaburi-srt",
+    "ratchaburi",
+    "nakhon-pathom",
+    "krung-thep-aphiwat"
+   ],
+   "trips": [
+    [
+     null,
+     null,
+     "09:00",
+     "11:18",
+     "13:25",
+     "14:36",
+     "15:25",
+     "16:09",
+     "17:07",
+     "18:05"
+    ],
+    [
+     "16:05",
+     "19:02",
+     "20:55",
+     "23:56",
+     "02:28",
+     "03:51",
+     "04:46",
+     "05:32",
+     "06:26",
+     "07:30"
+    ],
+    [
+     "17:45",
+     "20:37",
+     "22:24",
+     "00:54",
+     "03:08",
+     "04:27",
+     "05:23",
+     "06:08",
+     "07:06",
+     "08:10"
+    ],
+    [
+     "18:05",
+     "21:02",
+     "22:50",
+     "01:27",
+     "03:54",
+     "05:17",
+     "06:13",
+     "06:59",
+     "08:00",
+     "09:05"
+    ],
+    [
+     "18:05",
+     "21:02",
+     "22:50",
+     "01:27",
+     "03:54",
+     "05:17",
+     "06:13",
+     "06:59",
+     "08:00",
+     "09:05"
+    ],
+    [
+     "18:20",
+     "21:30",
+     "23:28",
+     "02:32",
+     "05:12",
+     "06:40",
+     "07:43",
+     "08:32",
+     "09:38",
+     "10:50"
+    ],
+    [
+     null,
+     null,
+     "18:25",
+     "20:51",
+     "23:00",
+     "00:14",
+     "01:03",
+     "01:45",
+     "02:42",
+     "03:45"
+    ]
+   ],
+   "note": "SRT Southern Line, to Krung Thep Aphiwat: 7 daily trains (Special Express 40, Rapid 172, Special Express 32, Special Express 38, Special Express 46, Rapid 170, Special Express 44), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-none-down",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "chumphon",
+    "surat-thani",
+    "thung-song",
+    "hat-yai"
+   ],
+   "trips": [
+    [
+     null,
+     "06:10",
+     "08:56",
+     "12:45"
+    ],
+    [
+     "06:15",
+     "09:38",
+     "12:42",
+     "16:45"
+    ]
+   ],
+   "note": "SRT Southern Line, local trains away from Bangkok: 2 daily trains (Local 447, Local 445), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-none-up",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "hat-yai",
+    "thung-song",
+    "surat-thani",
+    "chumphon"
+   ],
+   "trips": [
+    [
+     "06:20",
+     "10:49",
+     "13:31",
+     "17:05"
+    ],
+    [
+     "10:42",
+     "14:29",
+     "16:50",
+     null
+    ]
+   ],
+   "note": "SRT Southern Line, local trains towards Bangkok: 2 daily trains (Local 446, Local 448), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-thon-buri-down",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "thon-buri",
+    "nakhon-pathom",
+    "ratchaburi",
+    "phetchaburi-srt",
+    "hua-hin",
+    "prachuap-khiri-khan",
+    "chumphon"
+   ],
+   "trips": [
+    [
+     "06:15",
+     "07:20",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "07:20",
+     "08:37",
+     "09:51",
+     "10:41",
+     "11:49",
+     "13:28",
+     "16:50"
+    ],
+    [
+     "11:20",
+     "12:30",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "13:10",
+     "14:18",
+     "15:26",
+     "16:27",
+     "17:32",
+     "19:10",
+     null
+    ],
+    [
+     "14:15",
+     "15:20",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "17:00",
+     "18:05",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "18:15",
+     "19:23",
+     "20:25",
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "note": "SRT Southern Line, from Thon Buri: 7 daily trains (Commuter 9143, Ordinary 255, Commuter 9135, Ordinary 251, Commuter 9137, Commuter 9149, Commuter 351), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-main-thon-buri-up",
+   "mode": "rail",
+   "line": "SRT Southern Line",
+   "stops": [
+    "chumphon",
+    "prachuap-khiri-khan",
+    "hua-hin",
+    "phetchaburi-srt",
+    "ratchaburi",
+    "nakhon-pathom",
+    "thon-buri"
+   ],
+   "trips": [
+    [
+     null,
+     "04:40",
+     "06:14",
+     "07:17",
+     "08:14",
+     "09:24",
+     "10:30"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     "05:00",
+     "06:04",
+     "07:10"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "07:30",
+     "08:35"
+    ],
+    [
+     "07:50",
+     "11:02",
+     "12:47",
+     "13:54",
+     "14:52",
+     "16:05",
+     "17:25"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "12:45",
+     "13:50"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "15:35",
+     "16:40"
+    ],
+    [
+     null,
+     null,
+     null,
+     null,
+     null,
+     "20:30",
+     "21:35"
+    ]
+   ],
+   "note": "SRT Southern Line, to Thon Buri: 7 daily trains (Ordinary 252, Commuter 352, Commuter 9144, Ordinary 254, Commuter 9136, Commuter 9138, Commuter 9152), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-nakhon-si-thammarat-ktw-down",
+   "mode": "rail",
+   "line": "SRT Southern Line (Nakhon Si Thammarat branch)",
+   "stops": [
+    "krung-thep-aphiwat",
+    "nakhon-pathom",
+    "ratchaburi",
+    "phetchaburi-srt",
+    "hua-hin",
+    "prachuap-khiri-khan",
+    "chumphon",
+    "surat-thani",
+    "thung-song",
+    "nakhon-si-thammarat"
+   ],
+   "trips": [
+    [
+     "19:50",
+     "20:52",
+     "21:57",
+     "22:46",
+     "23:47",
+     "01:08",
+     "03:53",
+     "06:33",
+     "08:45",
+     "09:55"
+    ],
+    [
+     "20:10",
+     "21:12",
+     "22:16",
+     "23:09",
+     "00:10",
+     "01:29",
+     "04:12",
+     "06:51",
+     "09:14",
+     "10:20"
+    ]
+   ],
+   "note": "SRT Southern Line (Nakhon Si Thammarat branch), from Krung Thep Aphiwat: 2 daily trains (Express 85, Rapid 173), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-nakhon-si-thammarat-ktw-up",
+   "mode": "rail",
+   "line": "SRT Southern Line (Nakhon Si Thammarat branch)",
+   "stops": [
+    "nakhon-si-thammarat",
+    "thung-song",
+    "surat-thani",
+    "chumphon",
+    "prachuap-khiri-khan",
+    "hua-hin",
+    "phetchaburi-srt",
+    "ratchaburi",
+    "nakhon-pathom",
+    "krung-thep-aphiwat"
+   ],
+   "trips": [
+    [
+     "16:00",
+     "17:17",
+     "19:31",
+     "22:19",
+     "00:55",
+     "02:20",
+     "03:19",
+     "04:05",
+     "05:05",
+     "06:10"
+    ],
+    [
+     "16:30",
+     "17:47",
+     "20:02",
+     "22:50",
+     "01:22",
+     "02:45",
+     "03:41",
+     "04:27",
+     "05:35",
+     "06:45"
+    ]
+   ],
+   "note": "SRT Southern Line (Nakhon Si Thammarat branch), to Krung Thep Aphiwat: 2 daily trains (Express 86, Rapid 174), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-nakhon-si-thammarat-none-down",
+   "mode": "rail",
+   "line": "SRT Southern Line (Nakhon Si Thammarat branch)",
+   "stops": [
+    "nakhon-si-thammarat",
+    "hat-yai"
+   ],
+   "trips": [
+    [
+     "06:00",
+     "10:09"
+    ],
+    [
+     "10:20",
+     "14:36"
+    ]
+   ],
+   "note": "SRT Southern Line (Nakhon Si Thammarat branch), local trains away from Bangkok: 2 daily trains (Local 451, Local 455), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-nakhon-si-thammarat-none-up",
+   "mode": "rail",
+   "line": "SRT Southern Line (Nakhon Si Thammarat branch)",
+   "stops": [
+    "hat-yai",
+    "nakhon-si-thammarat"
+   ],
+   "trips": [
+    [
+     "08:54",
+     "13:20"
+    ],
+    [
+     "13:18",
+     "17:25"
+    ]
+   ],
+   "note": "SRT Southern Line (Nakhon Si Thammarat branch), local trains towards Bangkok: 2 daily trains (Local 456, Local 452), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-trang-ktw-down",
+   "mode": "rail",
+   "line": "SRT Southern Line (Trang branch)",
+   "stops": [
+    "krung-thep-aphiwat",
+    "nakhon-pathom",
+    "ratchaburi",
+    "phetchaburi-srt",
+    "hua-hin",
+    "prachuap-khiri-khan",
+    "chumphon",
+    "surat-thani",
+    "thung-song",
+    "trang"
+   ],
+   "trips": [
+    [
+     "18:50",
+     "19:50",
+     "20:48",
+     "21:37",
+     "22:34",
+     null,
+     "02:28",
+     "05:01",
+     "07:09",
+     "08:30"
+    ],
+    [
+     "20:30",
+     "21:32",
+     "22:34",
+     "23:24",
+     "00:23",
+     "01:45",
+     "04:35",
+     "07:26",
+     "09:49",
+     "11:05"
+    ]
+   ],
+   "note": "SRT Southern Line (Trang branch), from Krung Thep Aphiwat: 2 daily trains (Express 83, Rapid 167), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "srt-southern-trang-ktw-up",
+   "mode": "rail",
+   "line": "SRT Southern Line (Trang branch)",
+   "stops": [
+    "trang",
+    "thung-song",
+    "surat-thani",
+    "chumphon",
+    "prachuap-khiri-khan",
+    "hua-hin",
+    "phetchaburi-srt",
+    "ratchaburi",
+    "nakhon-pathom",
+    "krung-thep-aphiwat"
+   ],
+   "trips": [
+    [
+     "14:45",
+     "16:11",
+     "18:32",
+     "21:20",
+     "23:59",
+     "01:26",
+     "02:23",
+     "03:09",
+     "04:05",
+     "05:10"
+    ],
+    [
+     "17:00",
+     "18:28",
+     "20:23",
+     "23:18",
+     null,
+     "03:07",
+     "04:02",
+     "04:48",
+     "05:54",
+     "07:05"
+    ]
+   ],
+   "note": "SRT Southern Line (Trang branch), to Krung Thep Aphiwat: 2 daily trains (Rapid 168, Express 84), each at its own time, from the Thai Tracks timetable file (updated 2026-12-03)."
+  },
+  {
+   "id": "bts-sukhumvit",
+   "mode": "rail",
+   "line": "BTS Sukhumvit Line",
+   "stops": [
+    "khu-khot",
+    "yaek-kor-por-aor",
+    "royal-thai-air-force-museum",
+    "bhumibol-adulyadej-hospital",
+    "saphan-mai",
+    "sai-yud",
+    "phahon-yothin-59",
+    "wat-phra-sri-mahathat",
+    "11th-infantry-regiment",
+    "bang-bua",
+    "royal-forest-department",
+    "kasetsart-university",
+    "sena-nikhom",
+    "ratchayothin",
+    "phahon-yothin-24",
+    "ha-yaek-lat-phrao",
+    "mo-chit",
+    "saphan-khwai",
+    "ari",
+    "sanam-pao",
+    "victory-monument",
+    "phaya-thai-bts",
+    "ratchathewi",
+    "siam",
+    "chit-lom",
+    "phloen-chit",
+    "nana",
+    "asok",
+    "phrom-phong",
+    "thong-lo",
+    "ekkamai",
+    "phra-khanong",
+    "on-nut",
+    "bang-chak",
+    "punnawithi",
+    "udom-suk",
+    "bang-na",
+    "bearing",
+    "samrong",
+    "pu-chao",
+    "chang-erawan",
+    "royal-thai-naval-academy",
+    "pak-nam",
+    "srinagarindra",
+    "phraek-sa",
+    "sai-luat",
+    "kheha"
+   ],
+   "minutes": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    11,
+    13,
+    15,
+    17,
+    19,
+    21,
+    22,
+    24,
+    25,
+    27,
+    31,
+    32,
+    35,
+    36,
+    39,
+    41,
+    43,
+    47,
+    48,
+    50,
+    52,
+    54,
+    56,
+    58,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    72,
+    75,
+    77,
+    80,
+    82,
+    84,
+    87,
+    89,
+    91,
+    93
+   ],
+   "both_ways": true,
+   "window": [
+    "05:15",
+    "23:15"
+   ],
+   "window_back": [
+    "05:15",
+    "23:15"
+   ],
+   "every_min": [
+    5,
+    8
+   ],
+   "max_access_m": 1500,
+   "note": "Khu Khot-Kheha, 93 min. Weekdays every 2:30-5:00 in peaks (07:00-09:00, 17:00-20:00), 5:00-6:30 by day, 8:00 after 22:00; weekends 4:30-8:00. First trains 05:15 from both ends, last 23:15 from both ends (supplementary trains run later to Samrong and Ha Yaek Lat Phrao); last train from Siam 00:02. Minutes per stop from the last-train times at each station. bts.co.th timetable page (effective 1 January 2026), read 2026-12-07."
+  },
+  {
+   "id": "bts-silom",
+   "mode": "rail",
+   "line": "BTS Silom Line",
+   "stops": [
+    "national-stadium",
+    "siam",
+    "ratchadamri",
+    "sala-daeng",
+    "chong-nonsi",
+    "saint-louis",
+    "surasak",
+    "saphan-taksin",
+    "krung-thon-buri",
+    "wongwian-yai",
+    "pho-nimit",
+    "talat-phlu",
+    "wutthakat",
+    "bang-wa-bts"
+   ],
+   "minutes": [
+    0,
+    2,
+    4,
+    7,
+    9,
+    11,
+    12,
+    14,
+    17,
+    18,
+    20,
+    22,
+    24,
+    26
+   ],
+   "both_ways": true,
+   "window": [
+    "05:30",
+    "00:00"
+   ],
+   "window_back": [
+    "05:30",
+    "23:35"
+   ],
+   "every_min": [
+    6,
+    8
+   ],
+   "max_access_m": 1500,
+   "note": "National Stadium-Bang Wa, 26 min. Weekdays every 3:45 in peaks, 6:00 by day, 8:00 after 22:00; weekends 6:00-8:00. First trains 05:30; last 00:00 from National Stadium, 23:35 from Bang Wa. Minutes per stop from the last-train times. bts.co.th timetable page (effective 1 January 2026), read 2026-12-07."
+  },
+  {
+   "id": "mrt-blue",
+   "mode": "rail",
+   "line": "MRT Blue Line",
+   "stops": [
+    "tha-phra-mrt",
+    "charan-13",
+    "fai-chai",
+    "bang-khun-non",
+    "bang-yi-khan",
+    "sirindhorn",
+    "bang-phlat",
+    "bang-o",
+    "bang-pho",
+    "tao-poon-blue",
+    "bang-sue-mrt",
+    "kamphaeng-phet",
+    "chatuchak-park",
+    "phahon-yothin",
+    "lat-phrao",
+    "ratchadaphisek",
+    "sutthisan",
+    "huai-khwang",
+    "thailand-cultural-centre",
+    "phra-ram-9",
+    "phetchaburi-mrt",
+    "sukhumvit-mrt",
+    "queen-sirikit-national-convention-centre",
+    "khlong-toei",
+    "lumphini",
+    "si-lom",
+    "sam-yan",
+    "hua-lamphong-mrt",
+    "wat-mangkon",
+    "sam-yot",
+    "sanam-chai",
+    "itsaraphap",
+    "tha-phra-mrt-west",
+    "bang-phai",
+    "bang-wa-mrt",
+    "phetkasem-48",
+    "phasi-charoen",
+    "bang-khae",
+    "lak-song"
+   ],
+   "minutes": [
+    0,
+    2,
+    5,
+    7,
+    10,
+    12,
+    15,
+    17,
+    20,
+    22,
+    24,
+    26,
+    28,
+    31,
+    33,
+    35,
+    37,
+    39,
+    41,
+    43,
+    45,
+    47,
+    50,
+    52,
+    53,
+    55,
+    57,
+    59,
+    61,
+    63,
+    65,
+    67,
+    69,
+    71,
+    73,
+    75,
+    77,
+    79,
+    81
+   ],
+   "both_ways": true,
+   "window": [
+    "05:56",
+    "23:11"
+   ],
+   "window_back": [
+    "05:57",
+    "23:08"
+   ],
+   "every_min": [
+    4,
+    7
+   ],
+   "max_access_m": 1500,
+   "note": "Tha Phra-Tao Poon-Bang Sue-Sukhumvit-Hua Lamphong-Tha Phra-Lak Song, 81 min; trains run through Tha Phra, listed twice (platforms 3-4 and 1-2). Service 06:00-24:00, headway at most 4 min in peaks (07:00-09:00, 16:30-19:30) and 7 min otherwise. Minutes per stop and first/last trains from BEM's first-last train table (metro.bemplc.co.th, read 2026-12-07)."
+  },
+  {
+   "id": "mrt-purple",
+   "mode": "rail",
+   "line": "MRT Purple Line",
+   "stops": [
+    "khlong-bang-phai",
+    "talad-bang-yai",
+    "sam-yaek-bang-yai",
+    "bang-phlu",
+    "bang-rak-yai",
+    "bang-rak-noi-tha-it",
+    "sai-ma",
+    "phra-nang-klao-bridge",
+    "yaek-nonthaburi-1",
+    "bang-krasor",
+    "nonthaburi-civic-center",
+    "ministry-of-public-health",
+    "yaek-tiwanon",
+    "wong-sawang",
+    "bang-son",
+    "tao-poon-purple"
+   ],
+   "minutes": [
+    0,
+    2,
+    5,
+    7,
+    9,
+    11,
+    13,
+    16,
+    18,
+    20,
+    22,
+    25,
+    28,
+    30,
+    33,
+    35
+   ],
+   "both_ways": true,
+   "window": [
+    "06:00",
+    "22:56"
+   ],
+   "window_back": [
+    "06:00",
+    "23:35"
+   ],
+   "every_min": [
+    6,
+    9
+   ],
+   "max_access_m": 1500,
+   "note": "Khlong Bang Phai-Tao Poon, 35 min. Service 05:30-24:00 weekdays, 06:00-24:00 weekends; headway at most 6 min in peaks and 9 min otherwise. First and last trains and minutes per stop from BEM's first-last train table (metro.bemplc.co.th, read 2026-12-07)."
+  },
+  {
+   "id": "airport-rail-link",
+   "mode": "rail",
+   "line": "Airport Rail Link",
+   "stops": [
+    "phaya-thai-arl",
+    "ratchaprarop",
+    "makkasan",
+    "ramkhamhaeng-arl",
+    "hua-mak-arl",
+    "ban-thap-chang",
+    "lat-krabang-arl",
+    "suvarnabhumi"
+   ],
+   "minutes": [
+    0,
+    1,
+    3,
+    7,
+    12,
+    17,
+    23,
+    27
+   ],
+   "both_ways": true,
+   "window": [
+    "05:30",
+    "00:00"
+   ],
+   "window_back": [
+    "05:30",
+    "00:00"
+   ],
+   "every_min": [
+    10,
+    13
+   ],
+   "max_access_m": 1500,
+   "note": "Phaya Thai-Suvarnabhumi, 27 min (Wikipedia) and no more than 30 min (Thai government portal thailand.go.th). Daily 05:30-24:00, first and last trains from both ends (thailand.go.th; Thairath, July 2026); every 10-11 min in peaks and 12-13 min off peak and at weekends (Wikipedia). The operator's site could not be reached; minutes between stops are the 27 minutes shared out by distance, not published times."
+  }
+ ],
+ "interchanges": [
+  {
+   "stations": [
+    "krung-thep-aphiwat",
+    "bang-sue-mrt"
+   ],
+   "walk_min": 4
+  },
+  {
+   "stations": [
+    "hua-lamphong",
+    "hua-lamphong-mrt"
+   ],
+   "walk_min": 4
+  },
+  {
+   "stations": [
+    "asok",
+    "sukhumvit-mrt"
+   ],
+   "walk_min": 3
+  },
+  {
+   "stations": [
+    "sala-daeng",
+    "si-lom"
+   ],
+   "walk_min": 6
+  },
+  {
+   "stations": [
+    "mo-chit",
+    "chatuchak-park"
+   ],
+   "walk_min": 3
+  },
+  {
+   "stations": [
+    "bang-wa-bts",
+    "bang-wa-mrt"
+   ],
+   "walk_min": 3
+  },
+  {
+   "stations": [
+    "tao-poon-blue",
+    "tao-poon-purple"
+   ],
+   "walk_min": 3
+  },
+  {
+   "stations": [
+    "phaya-thai-bts",
+    "phaya-thai-arl"
+   ],
+   "walk_min": 3
+  },
+  {
+   "stations": [
+    "makkasan",
+    "phetchaburi-mrt"
+   ],
+   "walk_min": 6
+  },
+  {
+   "stations": [
+    "tha-phra-mrt",
+    "tha-phra-mrt-west"
+   ],
+   "walk_min": 3
+  }
+ ]
+}
