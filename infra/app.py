@@ -72,7 +72,11 @@ def main() -> None:
             )
             name = project.function_name(region)
             # Image tags start with the stack name, so old images of this region can be found and deleted.
-            RegionStack(app, name, options, synthesizer=cdk.DefaultStackSynthesizer(docker_tag_prefix=f"{name}-"))
+            stack = RegionStack(app, name, options, synthesizer=cdk.DefaultStackSynthesizer(docker_tag_prefix=f"{name}-"))
+            # Cost-allocation tags on every taggable resource (function, table, log group, keep-warm rule), so Cost Explorer
+            # can group the engines once the owner activates `project` and `region-id` as cost-allocation tags.
+            cdk.Tags.of(stack).add("project", project.slug)
+            cdk.Tags.of(stack).add("region-id", region)
         if served:
             subdomain = context("subdomain") or project.subdomain
             hosted_zone_id = context("hostedZoneId")
